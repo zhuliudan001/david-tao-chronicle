@@ -4,7 +4,15 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="apple-touch-icon" href="assets/favicon.png" />
+<meta name="description" content="陶喆 DAVID TAO 作品年表：从 1993 年幕后写歌，到 1997 年同名专辑、《黑色柳丁》、Soul Power 巡演，再到 2025 年《STUPID POP SONGS》。点开封面，抽出黑胶听一首。" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="陶喆 DAVID TAO · 1997—2025" />
+<meta property="og:description" content="从幕后写歌到 Soul Power II 百场：一镜到底走完陶喆的唱片与舞台。点开封面，抽出黑胶听一首。" />
+<meta property="og:url" content="https://zhuliudan001.github.io/david-tao-chronicle/" />
+<meta property="og:image" content="https://zhuliudan001.github.io/david-tao-chronicle/assets/cover-2002.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
 <title>陶喆 DAVID TAO · 1997—2025</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,20 +26,21 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;overflow-x:clip}
-  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.85;overflow-x:hidden}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.85;overflow-x:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
   ::selection{background:var(--amber);color:#16211f}
   img{display:block}
   img.cover,.hero-eye,.finale .eye{cursor:pointer}
   .cover-wrap{transition:transform .8s cubic-bezier(.22,.8,.24,1)}
-  .cover-wrap:hover{transform:translateY(-6px)}
+  @media (hover:hover){.cover-wrap:hover{transform:translateY(-6px)}}
+  :focus-visible{outline:1px solid var(--amber);outline-offset:4px}
   button{font-family:inherit;background:none;border:0;color:inherit;cursor:pointer}
 
   body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opacity:.05;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");}
 
   .stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--bg)}
-  .layer{position:absolute;inset:-6%;opacity:0;will-change:opacity}
-  .layer img{width:100%;height:100%;object-fit:cover;filter:blur(38px) saturate(.72) brightness(.62);transform:scale(1.18);will-change:transform}
+  .layer{position:absolute;inset:-4%;opacity:0;will-change:opacity;transform:translateZ(0)}
+  .layer img{width:100%;height:100%;object-fit:cover;filter:blur(28px) saturate(.74) brightness(.62);transform:scale(1.18);will-change:transform}
   .layer .shade{position:absolute;inset:0;background:
     radial-gradient(120% 90% at 50% 42%,transparent 0%,rgba(10,26,24,.55) 78%,rgba(8,20,19,.88) 100%),
     linear-gradient(to bottom,rgba(10,26,24,.5),rgba(10,26,24,.18) 30%,rgba(10,26,24,.22) 70%,rgba(8,20,19,.72));}
@@ -47,7 +56,7 @@
     padding:14svh 24px 14svh;overflow:hidden;margin-top:-7svh}
   .inner{width:100%;max-width:1120px;margin:0 auto;position:relative}
   .ghost{position:absolute;font-family:var(--cond);font-weight:600;line-height:.9;color:transparent;
-    -webkit-text-stroke:1px rgba(245,243,241,.13);pointer-events:none;user-select:none;white-space:nowrap;will-change:transform}
+    -webkit-text-stroke:1px rgba(245,243,241,.10);pointer-events:none;user-select:none;white-space:nowrap;will-change:transform}
 
   .rv{opacity:1}
   .scene .inner,.hero-text{will-change:transform,opacity}
@@ -79,19 +88,24 @@
   .cover{width:min(88vw,520px);aspect-ratio:1;object-fit:cover;margin:0 auto;
     -webkit-mask-image:radial-gradient(ellipse 92% 92% at 50% 50%,#000 58%,transparent 97%);
             mask-image:radial-gradient(ellipse 92% 92% at 50% 50%,#000 58%,transparent 97%)}
-  .album-text{position:relative;margin-top:-9vw}
+  .album-text{position:relative;margin-top:-9vw;isolation:isolate}
+  .album-text::before{content:"";position:absolute;inset:-6% -14%;z-index:-1;pointer-events:none;background:radial-gradient(78% 72% at 42% 46%,rgba(6,16,15,.46),rgba(6,16,15,.18) 62%,transparent 82%)}
+  .desc,.prose p,.freeze p,.singles figcaption p,.tour-lines p,.chapter p{text-wrap:pretty;hanging-punctuation:first last}
+  .album-text h2,.prose .lead,.chapter h2{text-wrap:balance}
+  .meta,ol.tracks li,.playlist li button{font-variant-numeric:tabular-nums}
+  .prose p,.chapter p,.freeze p{text-shadow:0 2px 18px rgba(6,16,15,.55)}
   .album-text h2{font-family:var(--serif);font-weight:900;font-size:clamp(46px,10vw,84px);line-height:1.15;text-shadow:0 6px 44px rgba(0,0,0,.65)}
   .album-text h2.en{font-family:var(--cond);font-weight:600;letter-spacing:.03em}
   .meta{font-size:13px;color:var(--muted);letter-spacing:.06em;margin-top:14px}
   .desc{color:var(--ink2);font-size:16px;max-width:580px;margin-top:16px}
   .desc b{color:var(--ink);font-weight:500}
   ol.tracks{list-style:none;counter-reset:t;margin-top:30px;max-width:640px}
-  ol.tracks li{counter-increment:t;display:flex;align-items:baseline;gap:14px;padding:6px 2px;
+  ol.tracks li{counter-increment:t;display:flex;align-items:center;gap:14px;padding:2px;
     border-bottom:1px solid rgba(195,194,186,.08);font-size:15px;color:var(--ink2)}
   ol.tracks li::before{content:counter(t,decimal-leading-zero);font-family:var(--cond);font-size:11px;
     letter-spacing:.1em;color:#7d8078;flex:none;width:22px}
   ol.tracks li button{display:flex;align-items:baseline;gap:10px;text-align:left;font-size:15px;color:var(--ink);
-    padding:4px 0;min-height:2rem;transition:color .25s}
+    padding:7px 0;min-height:2.75rem;transition:color .25s}
   ol.tracks li button .tri{flex:none;width:0;height:0;border-left:7px solid var(--amber);
     border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;opacity:.85;transform:translateY(-1px)}
   ol.tracks li button:hover{color:var(--amber)}
@@ -174,6 +188,8 @@
     html{scroll-behavior:auto}
     .rv{opacity:1;transform:none;transition:none}
     .hero h1 i{animation:none}
+    .cover-wrap{transition:none}
+    .cover-wrap:hover{transform:none}
   }
 
   /* ---------- listening room ---------- */
@@ -196,7 +212,7 @@
     filter:blur(18px);transform:translateZ(-60px)}
   .sleeve-back{position:absolute;inset:0;background:linear-gradient(135deg,#2b2f2c,#171a19 70%);
     box-shadow:inset 0 0 0 1px rgba(245,243,241,.07),inset 14px 0 28px rgba(0,0,0,.5)}
-  .sleeve-page{position:absolute;inset:0;padding:9% 10%;color:#d8d4c9;
+  .sleeve-page{position:absolute;inset:0;padding:9% 10%;color:#d8d4c9;opacity:.12;transition:opacity 1s ease .18s;
     background:linear-gradient(120deg,#232825,#141817 75%)}
   .sleeve-page::before{content:"";position:absolute;inset:0;opacity:.5;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E")}
@@ -212,7 +228,7 @@
   .paper .paper-hole{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;border-radius:50%;
     transform:translate(-50%,-50%);background:radial-gradient(circle,#191c1b 58%,rgba(0,0,0,.25) 72%,transparent 74%);
     box-shadow:inset 0 2px 10px rgba(0,0,0,.6)}
-  .room.phase-extract .paper,.room.phase-extracted .paper{transform:translateX(34%) rotate(1.6deg)}
+  .room.phase-extract .paper,.room.phase-extracted .paper{transform:translateX(34%) rotate(1.6deg);transition-delay:.1s}
   .sleeve-cover{position:absolute;inset:0;z-index:2;transform-origin:0% 50%;transform-style:preserve-3d;
     transition:transform 1.05s cubic-bezier(.34,.72,.22,1)}
   .sleeve-cover .face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;
@@ -224,6 +240,8 @@
     background:linear-gradient(245deg,#1d2120,#0e1110 72%);box-shadow:inset -16px 0 30px rgba(0,0,0,.55)}
   .sleeve-cover .spine{position:absolute;left:-9px;top:0;width:9px;height:100%;
     background:linear-gradient(to right,#0c0f0e,#2c302d);transform:rotateY(-90deg);transform-origin:100% 50%}
+  .room.phase-open .sleeve-page,.room.phase-extract .sleeve-page,
+  .room.phase-extracted .sleeve-page,.room.phase-playing .sleeve-page{opacity:1}
   .room.phase-open .sleeve-cover,.room.phase-extract .sleeve-cover,
   .room.phase-extracted .sleeve-cover,.room.phase-playing .sleeve-cover{transform:rotateY(-112deg)}
   .sleeve{transition:opacity 1.1s ease}
@@ -240,7 +258,7 @@
       repeating-linear-gradient(2deg,rgba(0,0,0,.15) 0 2px,transparent 2px 10px),
       repeating-linear-gradient(178deg,rgba(255,214,160,.04) 0 1px,transparent 1px 15px),
       linear-gradient(128deg,#4a3423,#2c1e13 46%,#1c130c 78%,#120c07);
-    box-shadow:0 44px 80px rgba(0,0,0,.66),0 12px 28px rgba(0,0,0,.55),
+    box-shadow:24px 44px 80px rgba(0,0,0,.66),10px 14px 28px rgba(0,0,0,.55),
       inset 0 1px 0 rgba(255,226,180,.22),inset 0 0 0 1px rgba(0,0,0,.6),inset 0 -18px 34px rgba(0,0,0,.5)}
   .plinth::before{content:"";position:absolute;inset:2.6% 2.2%;border-radius:12px;
     background:linear-gradient(125deg,rgba(255,232,190,.07),transparent 42%,rgba(0,0,0,.34));
@@ -276,7 +294,9 @@
     background:linear-gradient(to right,#3c403d,#171918);box-shadow:0 8px 16px rgba(0,0,0,.6)}
   .tonearm{position:absolute;left:38%;top:14.5%;width:47%;height:14px;margin-top:-7px;z-index:5;
     transform-origin:100% 50%;transform:rotate(-78deg);
-    transition:transform 1.15s cubic-bezier(.3,1.25,.42,1);will-change:transform}
+    transition:transform .95s cubic-bezier(.28,1.28,.4,1),filter .45s ease;will-change:transform}
+  .tonearm.tracking{transition:transform .3s linear,filter .45s ease}
+  .tonearm.lifted{filter:drop-shadow(7px 12px 7px rgba(0,0,0,.5))}
   .tonearm .tube{position:absolute;left:4%;right:0;top:50%;height:7px;margin-top:-3.5px;border-radius:4px;
     background:linear-gradient(to bottom,#eef1ee,#9aa19c 42%,#565b57 72%,#2c2f2d);
     box-shadow:0 7px 13px rgba(0,0,0,.55)}
@@ -300,11 +320,9 @@
   .vinyl-disc{position:absolute;inset:0;border-radius:50%;
     background:
       repeating-radial-gradient(circle,#0b0b0c 0 2px,#1d1e1f 2px 3px,#080809 3px 5px);
-    box-shadow:0 30px 54px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,255,255,.14),
+    box-shadow:20px 32px 54px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,255,255,.14),
       inset 0 0 42px rgba(0,0,0,.85)}
-  .vinyl.spinning .vinyl-disc{animation:vspin 1.8s linear infinite}
-  .vinyl.paused .vinyl-disc{animation-play-state:paused}
-  @keyframes vspin{to{transform:rotate(360deg)}}
+  .vinyl-disc{will-change:transform}
   .vinyl-label{position:absolute;left:50%;top:50%;width:35%;aspect-ratio:1;border-radius:50%;
     transform:translate(-50%,-50%);overflow:hidden;
     box-shadow:0 0 0 2px rgba(0,0,0,.65),0 0 0 3px rgba(245,243,241,.14),inset 0 0 18px rgba(0,0,0,.4)}
@@ -316,15 +334,17 @@
     box-shadow:inset 0 1px 3px rgba(0,0,0,.9),0 0 0 1.5px rgba(230,234,230,.4)}
   .vinyl-shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
     background:
-      conic-gradient(from 218deg,transparent 0deg,rgba(255,244,214,.20) 26deg,transparent 62deg,
-        transparent 178deg,rgba(190,220,214,.13) 206deg,transparent 244deg,transparent 360deg),
+      conic-gradient(from 218deg,transparent 0deg,rgba(255,244,214,.16) 26deg,transparent 62deg,
+        transparent 178deg,rgba(190,220,214,.10) 206deg,transparent 244deg,transparent 360deg),
       radial-gradient(circle at 32% 26%,rgba(255,255,255,.13),transparent 44%)}
-  .vinyl.on-platter .vinyl-disc{box-shadow:0 10px 24px rgba(0,0,0,.58),inset 0 0 0 1px rgba(255,255,255,.13),inset 0 0 42px rgba(0,0,0,.85)}
+  .vinyl.on-platter .vinyl-disc{box-shadow:8px 12px 24px rgba(0,0,0,.58),inset 0 0 0 1px rgba(255,255,255,.13),inset 0 0 42px rgba(0,0,0,.85)}
 
   /* room meta / controls */
   .room-meta{position:absolute;left:0;right:0;bottom:0;z-index:8;padding:0 26px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease;pointer-events:none}
   .room.phase-playing .room-meta,.room.phase-extracted .room-meta{opacity:1;transform:none;pointer-events:auto}
+  .room-hint{font-size:13.5px;color:var(--ink2);letter-spacing:.04em;margin-bottom:12px}
+  .room-hint[hidden]{display:none}
   .room-progress{height:1px;background:rgba(245,243,241,.16);margin-bottom:16px;position:relative}
   .room-progress i{position:absolute;left:0;top:0;height:1px;width:0;background:var(--amber);
     box-shadow:0 0 10px rgba(224,162,63,.75)}
@@ -345,9 +365,14 @@
     .room-row{gap:8px 18px}
     .room-btns{gap:18px}
   }
+  @media (max-height:540px){
+    .sleeve{left:7vw;top:6svh;width:min(27vw,240px)}
+    .turntable{right:4vw;bottom:16svh;width:min(54vw,560px)}
+    .room-title{font-size:19px}
+    .room-meta{padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
   @media (prefers-reduced-motion:reduce){
-    .room,.turntable,.sleeve-cover,.paper,.tonearm{transition:none}
-    .vinyl.spinning .vinyl-disc{animation:none}
+    .room,.turntable,.sleeve-cover,.paper,.tonearm,.sleeve-page,.room-meta{transition:none}
   }
 </style>
 </head>
@@ -362,7 +387,7 @@
 <main>
 
   <section class="scene hero" data-bg="assets/cover-2002.jpg" data-tint="#0e2422">
-    <img class="hero-eye" src="assets/cover-2002.jpg" alt="《黑色柳丁》专辑封面：黑白眼睛特写，瞳孔是一颗橙色柳丁" />
+    <img class="hero-eye" src="assets/cover-2002.jpg" fetchpriority="high" decoding="async" alt="《黑色柳丁》专辑封面：黑白眼睛特写，瞳孔是一颗橙色柳丁" />
     <div class="hero-shade"></div>
     <div class="hero-text">
       <h1>陶喆<i>.</i></h1>
@@ -403,7 +428,7 @@
   <section class="scene" data-bg="assets/cover-1997.jpg" data-tint="#16292b">
     <div class="ghost" style="font-size:clamp(150px,32vw,400px);top:2%;left:-2%">1997</div>
     <div class="inner"><div class="album-grid">
-      <div class="cover-wrap rv"><img class="cover" src="assets/cover-1997.jpg" alt="《陶喆》同名专辑封面" loading="lazy" /></div>
+      <div class="cover-wrap rv"><img class="cover" src="assets/cover-1997.jpg" alt="《陶喆》同名专辑封面" loading="lazy" decoding="async" /></div>
       <div class="album-text">
         <h2 class="rv">陶喆</h2>
         <div class="meta rv d1">1997 年 12 月 6 日 · 侠客唱片</div>
@@ -423,7 +448,7 @@
   <section class="scene" data-bg="assets/cover-1999.jpg" data-tint="#232b20">
     <div class="ghost" style="font-size:clamp(150px,32vw,400px);top:2%;right:-2%">1999</div>
     <div class="inner"><div class="album-grid flip">
-      <div class="cover-wrap rv"><img class="cover" src="assets/cover-1999.jpg" alt="《I'm OK》专辑封面" loading="lazy" /></div>
+      <div class="cover-wrap rv"><img class="cover" src="assets/cover-1999.jpg" alt="《I'm OK》专辑封面" loading="lazy" decoding="async" /></div>
       <div class="album-text">
         <h2 class="en rv">I'm OK</h2>
         <div class="meta rv d1">1999 年 12 月 10 日 · 侠客唱片</div>
@@ -454,7 +479,7 @@
   <section class="scene" data-bg="assets/cover-2002.jpg" data-tint="#0e2422">
     <div class="ghost" style="font-size:clamp(150px,32vw,400px);top:2%;left:-2%">2002</div>
     <div class="inner"><div class="album-grid">
-      <div class="cover-wrap rv"><img class="cover" src="assets/cover-2002.jpg" alt="《黑色柳丁》专辑封面" loading="lazy" /></div>
+      <div class="cover-wrap rv"><img class="cover" src="assets/cover-2002.jpg" alt="《黑色柳丁》专辑封面" loading="lazy" decoding="async" /></div>
       <div class="album-text">
         <h2 class="rv">黑色柳丁</h2>
         <div class="meta rv d1">2002 年 8 月 9 日 · 侠客唱片</div>
@@ -488,11 +513,11 @@
     <div class="inner">
       <div class="duo rv">
         <figure>
-          <img class="cover" src="assets/cover-2003-yueluzhi.jpg" alt="《乐之路》精选辑封面" loading="lazy" />
+          <img class="cover" src="assets/cover-2003-yueluzhi.jpg" alt="《乐之路》精选辑封面" loading="lazy" decoding="async" />
           <figcaption>乐之路<span>2003 年 8 月 · 双 CD 精选，新歌《寂寞的季节》成了现场固定曲目</span></figcaption>
         </figure>
         <figure>
-          <img class="cover" src="assets/cover-2003-soulpower.jpg" alt="《Soul Power 现场原音专辑》封面" loading="lazy" />
+          <img class="cover" src="assets/cover-2003-soulpower.jpg" alt="《Soul Power 现场原音专辑》封面" loading="lazy" decoding="async" />
           <figcaption>Soul Power 现场<span>第一次大型巡演的现场录音，Talking 完整保留</span></figcaption>
         </figure>
       </div>
@@ -505,11 +530,11 @@
   <section class="scene" data-bg="assets/cover-2005.jpg" data-tint="#16282a">
     <div class="ghost" style="font-size:clamp(150px,32vw,400px);top:2%;left:-2%">2005</div>
     <div class="inner"><div class="album-grid">
-      <div class="cover-wrap rv"><img class="cover" src="assets/cover-2005.jpg" alt="《太平盛世》专辑封面" loading="lazy" /></div>
+      <div class="cover-wrap rv"><img class="cover" src="assets/cover-2005.jpg" alt="《太平盛世》专辑封面" loading="lazy" decoding="async" /></div>
       <div class="album-text">
         <h2 class="rv">太平盛世</h2>
         <div class="meta rv d1">2005 年 1 月 21 日 · 伊世代娱乐</div>
-        <p class="desc rv d1">《Susan 说》用中国小调的旋律走 R&amp;B 的律动，《孙子兵法》把民族乐器和西洋乐队放在一起，《就是爱你》后来成了婚礼常用曲。《Catherine》是写给母亲的——她的英文名就叫 Catherine。发行首周，亚洲销量报称九十万张。</p>
+        <p class="desc rv d1">《Susan 说》用中国小调的旋律走 R&amp;B 的律动，《孙子兵法》把民族乐器和西洋乐队放在一起，《就是爱你》后来成了婚礼常用曲。《Catherine》是写给母亲的——她的英文名就叫 Catherine。发行首周，亚洲销量据称九十万张。</p>
         <ol class="tracks rv d2">
           <li>鬼 - Overture</li><li>鬼</li><li>Catherine</li>
           <li><button data-t="10"><span class="tri"></span>就是爱你</button></li>
@@ -524,7 +549,7 @@
   <section class="scene" data-bg="assets/cover-2006.jpg" data-tint="#241e22">
     <div class="ghost" style="font-size:clamp(150px,32vw,400px);top:2%;right:-2%">2006</div>
     <div class="inner"><div class="album-grid flip">
-      <div class="cover-wrap rv"><img class="cover" src="assets/cover-2006.jpg" alt="《太美丽》专辑封面" loading="lazy" /></div>
+      <div class="cover-wrap rv"><img class="cover" src="assets/cover-2006.jpg" alt="《太美丽》专辑封面" loading="lazy" decoding="async" /></div>
       <div class="album-text">
         <h2 class="rv">太美丽</h2>
         <div class="meta rv d1">2006 年 8 月 4 日 · 伊世代娱乐</div>
@@ -544,7 +569,7 @@
   <section class="scene" data-bg="assets/cover-2009.jpg" data-tint="#14262a">
     <div class="ghost" style="font-size:clamp(150px,32vw,400px);top:2%;left:-2%">2009</div>
     <div class="inner"><div class="album-grid">
-      <div class="cover-wrap rv"><img class="cover" src="assets/cover-2009.jpg" alt="《六九乐章》专辑封面" loading="lazy" /></div>
+      <div class="cover-wrap rv"><img class="cover" src="assets/cover-2009.jpg" alt="《六九乐章》专辑封面" loading="lazy" decoding="async" /></div>
       <div class="album-text">
         <h2 class="rv">六九乐章</h2>
         <div class="meta rv d1">2009 年 8 月 21 日 · 金牌大风</div>
@@ -572,7 +597,7 @@
   <section class="scene" data-bg="assets/cover-2013.jpg" data-tint="#1a2726">
     <div class="ghost" style="font-size:clamp(150px,32vw,400px);top:2%;right:-2%">2013</div>
     <div class="inner"><div class="album-grid flip">
-      <div class="cover-wrap rv"><img class="cover" src="assets/cover-2013.jpg" alt="《再见你好吗》专辑封面" loading="lazy" /></div>
+      <div class="cover-wrap rv"><img class="cover" src="assets/cover-2013.jpg" alt="《再见你好吗》专辑封面" loading="lazy" decoding="async" /></div>
       <div class="album-text">
         <h2 class="rv">再见你好吗</h2>
         <div class="meta rv d1">2013 年 6 月 11 日 · 种子音乐</div>
@@ -595,32 +620,32 @@
       </div>
       <div class="singles">
         <figure class="rv">
-          <img class="cover" src="assets/single-2017-heise.jpg" alt="《黑色星期二》单曲封面" loading="lazy" />
+          <img class="cover" src="assets/single-2017-heise.jpg" alt="《黑色星期二》单曲封面" loading="lazy" decoding="async" />
           <figcaption><div class="sy">2017</div><div class="st">黑色星期二</div>
           <p>出道二十年的单曲。同年还有《爱，很简单》二十周年版，和现场专辑《小人物狂想曲》——父亲当年的节目名。</p></figcaption>
         </figure>
         <figure class="rv d1">
-          <img class="cover" src="assets/single-2017-marsbaby.jpg" alt="《Mars Baby》单曲封面" loading="lazy" />
+          <img class="cover" src="assets/single-2017-marsbaby.jpg" alt="《Mars Baby》单曲封面" loading="lazy" decoding="async" />
           <figcaption><div class="sy">2017</div><div class="st">Mars Baby</div>
           <p>同年的第二支单曲。</p></figcaption>
         </figure>
         <figure class="rv d2">
-          <img class="cover" src="assets/single-2020-shengdan.jpg" alt="《圣诞之吻》单曲封面" loading="lazy" />
+          <img class="cover" src="assets/single-2020-shengdan.jpg" alt="《圣诞之吻》单曲封面" loading="lazy" decoding="async" />
           <figcaption><div class="sy">2020</div><div class="st">圣诞之吻</div>
           <p>圣诞节前发行的单曲。</p></figcaption>
         </figure>
         <figure class="rv">
-          <img class="cover" src="assets/single-2023-liusha.jpg" alt="《流沙 (Reimagined)》单曲封面" loading="lazy" />
+          <img class="cover" src="assets/single-2023-liusha.jpg" alt="《流沙 (Reimagined)》单曲封面" loading="lazy" decoding="async" />
           <figcaption><div class="sy">2023</div><div class="st">流沙 (Reimagined)</div>
           <p>重唱 1997 年的《流沙》，编曲和唱法都换成现在的样子。</p></figcaption>
         </figure>
         <figure class="rv d1">
-          <img class="cover" src="assets/single-2023-imok.jpg" alt="《I'm OK (Reimagined)》单曲封面" loading="lazy" />
+          <img class="cover" src="assets/single-2023-imok.jpg" alt="《I'm OK (Reimagined)》单曲封面" loading="lazy" decoding="async" />
           <figcaption><div class="sy">2023</div><div class="st">I'm OK (Reimagined)</div>
           <p>同年重唱《I'm OK》；新歌《全世界会唱的歌》《活该》也先行发行——新专辑在路上了。</p></figcaption>
         </figure>
         <figure class="rv d2">
-          <img class="cover" src="assets/single-2024-xiaozi.jpg" alt="《小子》单曲封面" loading="lazy" />
+          <img class="cover" src="assets/single-2024-xiaozi.jpg" alt="《小子》单曲封面" loading="lazy" decoding="async" />
           <figcaption><div class="sy">2024</div><div class="st">小子</div>
           <p>《星心》同年先行发行，巡演也在这年开跑。</p></figcaption>
         </figure>
@@ -657,7 +682,7 @@
   <section class="scene" data-bg="assets/cover-2025.jpg" data-tint="#1c2a26">
     <div class="ghost" style="font-size:clamp(150px,32vw,400px);top:2%;left:-2%">2025</div>
     <div class="inner"><div class="album-grid">
-      <div class="cover-wrap rv"><img class="cover" src="assets/cover-2025.jpg" alt="《STUPID POP SONGS》专辑封面" loading="lazy" /></div>
+      <div class="cover-wrap rv"><img class="cover" src="assets/cover-2025.jpg" alt="《STUPID POP SONGS》专辑封面" loading="lazy" decoding="async" /></div>
       <div class="album-text">
         <h2 class="en rv">STUPID POP SONGS</h2>
         <div class="meta rv d1">普普愚乐 · 2025 年 4 月 15 日 · 伟大文化</div>
@@ -669,14 +694,14 @@
           <li>Lonely is the Night（与 A-Lin）</li><li>陪你</li><li>让爱再继续</li>
           <li>全世界会唱的歌</li><li>Do I Do I (reprise)</li>
         </ol>
-        <div class="freeze rv d3"><div class="fy">2025</div><p>睽违十二年的新专辑。上一张出来时，听众还在用 CD 随身听的尾巴。</p></div>
+        <div class="freeze rv d3"><div class="fy">2025</div><p>隔了十二年。上一张发行时，听这张的人还小一轮。</p></div>
       </div>
     </div></div>
   </section>
 
   <section class="scene finale" data-bg="assets/cover-2002.jpg" data-tint="#0e2422">
     <div class="inner">
-      <img class="eye rv" src="assets/cover-2002.jpg" alt="《黑色柳丁》封面的眼睛特写" loading="lazy" />
+      <img class="eye rv" src="assets/cover-2002.jpg" alt="《黑色柳丁》封面的眼睛特写" loading="lazy" decoding="async" />
       <p class="closing rv d1">黑色会去掉，橙色会回来。</p>
       <div class="playlist rv d2">
         <p class="pl-note">十五首，点开听 30 秒试听</p>
@@ -692,7 +717,7 @@
     <a href="https://zh.wikipedia.org/wiki/%E9%99%B6%E5%96%86%E9%9F%B3%E6%A8%82%E4%BD%9C%E5%93%81%E5%88%97%E8%A1%A8" target="_blank" rel="noopener">维基百科「陶喆音乐作品列表」</a>。</p>
 </footer>
 
-<div class="room" id="room" role="dialog" aria-modal="true" aria-label="黑胶播放" aria-hidden="true">
+<div class="room" id="room" role="dialog" aria-modal="true" aria-label="黑胶播放" aria-hidden="true" tabindex="-1">
   <div class="room-bg"><img id="roomBg" alt="" /></div>
   <div class="room-floor"></div>
   <button class="room-close" id="roomClose">收起</button>
@@ -731,6 +756,7 @@
     </div>
   </div>
   <div class="room-meta">
+    <div class="room-hint" id="roomHint" role="status" hidden></div>
     <div class="room-progress"><i id="roomBar"></i></div>
     <div class="room-row">
       <div class="room-title" id="roomTitle"></div>
@@ -753,10 +779,21 @@
   var scenes = Array.prototype.slice.call(document.querySelectorAll(".scene[data-bg]"));
   var layerA = document.getElementById("layerA"), layerB = document.getElementById("layerB");
   var pupil = document.getElementById("pupil");
-  scenes.forEach(function(s){ var im = new Image(); im.src = s.getAttribute("data-bg"); });
+  var seenBg = {};
+  scenes.forEach(function(s){
+    var src = s.getAttribute("data-bg");
+    if (seenBg[src]) return; seenBg[src] = 1;
+    var im = new Image(); im.src = src;
+    if (im.decode) im.decode().catch(function(){});
+  });
+  var heroEye = document.querySelector(".hero-eye");
+  var pupilRail = document.querySelector(".pupil-rail"), railH = 0;
+  var layerImgs = [layerA.querySelector("img"), layerB.querySelector("img")];
+  var layerTints = [layerA.querySelector(".tint"), layerB.querySelector(".tint")];
 
   var centers = [], ghosts = [], inners = [];
   function measure(){
+    railH = pupilRail.offsetHeight;
     centers = scenes.map(function(s){ return s.offsetTop + s.offsetHeight / 2; });
     inners = scenes.map(function(sc){ return sc.querySelector(".inner") || sc.querySelector(".hero-text"); });
     ghosts = Array.prototype.slice.call(document.querySelectorAll(".ghost")).map(function(g){
@@ -764,10 +801,11 @@
       return { el: g, center: sc.offsetTop + sc.offsetHeight / 2 };
     });
   }
-  function setLayer(layer, scene){
-    var img = layer.querySelector("img"), src = scene.getAttribute("data-bg");
+  function setLayer(n, scene){
+    var img = layerImgs[n], src = scene.getAttribute("data-bg");
     if (img.getAttribute("src") !== src) img.setAttribute("src", src);
-    layer.querySelector(".tint").style.background = scene.getAttribute("data-tint") || "#0e2422";
+    var tint = scene.getAttribute("data-tint") || "#0e2422";
+    if (layerTints[n].style.background !== tint) layerTints[n].style.background = tint;
   }
   function smooth(t){ return t * t * (3 - 2 * t); }
 
@@ -783,22 +821,23 @@
       blend = Math.max(0, Math.min(1, blend));
     }
     var b = reduced ? (blend > .5 ? 1 : 0) : smooth(blend);
-    setLayer(layerA, scenes[i]);
+    setLayer(0, scenes[i]);
     layerA.style.opacity = String(1 - b);
     if (i < centers.length - 1 && b > 0){
-      setLayer(layerB, scenes[i + 1]);
+      setLayer(1, scenes[i + 1]);
       layerB.style.opacity = String(b);
     } else {
       layerB.style.opacity = "0";
     }
     if (!reduced){
-      var imgA = layerA.querySelector("img"), imgB = layerB.querySelector("img");
+      var imgA = layerImgs[0], imgB = layerImgs[1];
       imgA.style.transform = "scale(" + (1.14 + blend * .1).toFixed(4) + ") translateY(" + (blend * -1.6).toFixed(3) + "%)";
       imgB.style.transform = "scale(" + (1.24 - blend * .1).toFixed(4) + ") translateY(" + ((1 - blend) * 1.6).toFixed(3) + "%)";
       scenes.forEach(function(sc, k){
         var el = inners[k]; if (!el) return;
         var d = (cy - centers[k]) / vh;
-        if (Math.abs(d) > 1.7) return;
+        if (Math.abs(d) > 1.7){ if (!el._off){ el._off = 1; el.style.opacity = "0"; } return; }
+        el._off = 0;
         var ad = Math.abs(d);
         var op = ad < .42 ? 1 : Math.max(0, 1 - (ad - .42) / .75);
         op = smooth(Math.max(0, Math.min(1, op)));
@@ -812,13 +851,12 @@
       });
     }
     if (!reduced){
-      var eye = document.querySelector(".hero-eye");
-      if (eye && window.scrollY < vh * 1.4)
-        eye.style.transform = "translateY(" + (window.scrollY * .22).toFixed(1) + "px) scale(" + (1 + window.scrollY / vh * .06).toFixed(4) + ")";
+      if (heroEye && window.scrollY < vh * 1.4)
+        heroEye.style.transform = "translateY(" + (window.scrollY * .22).toFixed(1) + "px) scale(" + (1 + window.scrollY / vh * .06).toFixed(4) + ")";
     }
     var max = document.documentElement.scrollHeight - vh;
     var p = max > 0 ? window.scrollY / max : 0;
-    pupil.style.top = (p * 100).toFixed(2) + "%";
+    pupil.style.transform = "translate(-50%,-50%) translateY(" + (p * railH).toFixed(1) + "px)";
   }
   function requestFrame(){ if (!ticking){ ticking = true; requestAnimationFrame(frame); } }
   window.addEventListener("scroll", requestFrame, { passive: true });
@@ -874,7 +912,8 @@
       roomTitle = document.getElementById("roomTitle"), roomSub = document.getElementById("roomSub"),
       roomBar = document.getElementById("roomBar"), roomToggle = document.getElementById("roomToggle"),
       spAlbum = document.getElementById("spAlbum"), spTrack = document.getElementById("spTrack"),
-      spYear = document.getElementById("spYear");
+      spYear = document.getElementById("spYear"), roomHint = document.getElementById("roomHint"),
+      disc = vinyl.querySelector(".vinyl-disc"), turntable = document.getElementById("turntable");
   var cur = 0, state = "closed", timers = [], savedScroll = 0, originRect = null, fadeTimer = null;
   var ARM_REST = -78, ARM_START = -60, ARM_END = -40;
 
@@ -889,15 +928,35 @@
     playlistEl.appendChild(li);
   });
 
+  var roomPhase = "", armDeg = ARM_REST, audioFailed = false, resumeTimer = null, lastFocus = null;
+  var spinAngle = 0, spinSpeed = 0, spinTarget = 0, spinRaf = null, spinT = 0;
+  function spinLoop(t){
+    var dt = Math.min(50, t - spinT || 16); spinT = t;
+    var tau = spinTarget > spinSpeed ? 850 : 1500;
+    spinSpeed += (spinTarget - spinSpeed) * Math.min(1, dt / tau);
+    if (Math.abs(spinTarget - spinSpeed) < .6) spinSpeed = spinTarget;
+    spinAngle = (spinAngle + spinSpeed * dt / 1000) % 360;
+    disc.style.transform = "rotate(" + spinAngle.toFixed(2) + "deg)";
+    if (spinTarget > 0 || spinSpeed > .6){ spinRaf = requestAnimationFrame(spinLoop); }
+    else { spinRaf = null; spinSpeed = 0; }
+  }
+  function setSpin(on){
+    spinTarget = on && !reduced ? 200 : 0;
+    if (spinTarget > 0 && !spinRaf){ spinT = performance.now(); spinRaf = requestAnimationFrame(spinLoop); }
+    else if (!spinTarget && spinSpeed > .6 && !spinRaf){ spinT = performance.now(); spinRaf = requestAnimationFrame(spinLoop); }
+  }
   function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
-  function clearTimers(){ timers.forEach(clearTimeout); timers = []; if (fadeTimer){ clearInterval(fadeTimer); fadeTimer = null; } }
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; if (fadeTimer){ clearInterval(fadeTimer); fadeTimer = null; } if (resumeTimer){ clearTimeout(resumeTimer); resumeTimer = null; } }
   function setPhase(p){
+    roomPhase = p;
     room.className = "room open" + (p ? " phase-" + p : "");
   }
   function albumParts(q){
     var parts = q.a.split(" · ");
     return { album: parts[0], year: parts[1] || "" };
   }
+  function showHint(msg){ roomHint.textContent = msg; roomHint.hidden = false; }
+  function hideHint(){ roomHint.hidden = true; roomHint.textContent = ""; }
   function dress(idx){
     cur = idx;
     var q = QUEUE[cur], ap = albumParts(q);
@@ -909,6 +968,7 @@
     roomSub.textContent = q.a + " · 30 秒试听";
     roomBar.style.width = "0%";
     roomToggle.textContent = "暂停";
+    hideHint();
   }
   function sleeveRect(){ return sleeve.getBoundingClientRect(); }
   function placeVinylAtSleeve(){
@@ -927,37 +987,77 @@
       scale: target / size
     };
   }
+  function outDist(){ return Math.min(window.innerWidth * .16, sleeveRect().width * .52); }
   function fadeAudio(to, done){
     if (fadeTimer) clearInterval(fadeTimer);
-    var from = audio.volume, t0 = Date.now(), dur = 850;
+    var from = audio.volume, t0 = Date.now(), dur = 600;
     fadeTimer = setInterval(function(){
       var k = Math.min(1, (Date.now() - t0) / dur);
       audio.volume = from + (to - from) * k;
       if (k >= 1){ clearInterval(fadeTimer); fadeTimer = null; if (done) done(); }
-    }, 40);
+    }, 30);
+  }
+  function loadAudio(){
+    audioFailed = false;
+    audio.preload = "auto";
+    audio.src = QUEUE[cur].u;
+    audio.load();
+  }
+  function failAudio(){
+    if (state === "closed" || state === "closing") return;
+    audioFailed = true;
+    if (resumeTimer){ clearTimeout(resumeTimer); resumeTimer = null; }
+    setSpin(false);
+    tonearm.classList.remove("lifted");
+    armSwing(ARM_REST);
+    roomToggle.textContent = "重试";
+    showHint("试听没能加载，点「重试」再试一次。");
+    syncRows();
   }
   function startAudio(){
-    audio.src = QUEUE[cur].u;
+    if (audioFailed){ failAudio(); return; }
     audio.volume = 0;
     var pr = audio.play();
-    if (pr && pr.catch) pr.catch(function(){});
+    if (pr && pr.catch) pr.catch(function(e){ if (!e || e.name !== "AbortError") failAudio(); });
     fadeAudio(1);
   }
-  function armTo(deg){ tonearm.style.transform = "rotate(" + deg + "deg)"; }
+  function armSwing(deg){
+    armDeg = deg;
+    tonearm.classList.remove("tracking");
+    tonearm.style.transform = "rotate(" + deg + "deg)";
+  }
+  function armTrack(deg){
+    armDeg = deg;
+    tonearm.classList.add("tracking");
+    tonearm.style.transform = "rotate(" + deg + "deg)";
+  }
+  function progressDeg(){
+    var d = audio.duration || 30;
+    return ARM_START + (ARM_END - ARM_START) * Math.min(1, audio.currentTime / d);
+  }
+  function dropNeedle(){
+    if (audioFailed){ failAudio(); return; }
+    tonearm.classList.remove("lifted");
+    armSwing(progressDeg());
+    setSpin(true);
+    later(startAudio, reduced ? 0 : 950);
+  }
 
   function openRoom(idx, fromEl){
     if (state !== "closed") return;
     state = "opening";
     savedScroll = window.scrollY;
+    lastFocus = fromEl || null;
     originRect = fromEl ? fromEl.getBoundingClientRect() : null;
     dress(idx);
+    loadAudio();
     document.body.classList.add("locked");
     room.setAttribute("aria-hidden", "false");
     vinyl.className = "vinyl"; vinyl.style.opacity = "0"; vinyl.style.transform = "";
     vinyl.getAnimations().forEach(function(a){ a.cancel(); });
-    armTo(ARM_REST);
+    tonearm.classList.remove("lifted");
+    armSwing(ARM_REST);
     setPhase("");
-    /* FLIP: sleeve from clicked cover to its room position */
     sleeve.style.transition = "none"; sleeve.style.opacity = "1";
     sleeve.style.transform = "none";
     var r = sleeveRect();
@@ -968,8 +1068,9 @@
       var sc = Math.max(.08, originRect.width / r.width);
       sleeve.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + sc + ")";
     }
+    if (room.focus) room.focus({ preventScroll: true });
     requestAnimationFrame(function(){ requestAnimationFrame(function(){
-      sleeve.style.transition = "transform .85s cubic-bezier(.3,.72,.22,1),opacity 1.1s ease";
+      sleeve.style.transition = "transform .85s cubic-bezier(.24,1.14,.34,1),opacity 1.1s ease";
       sleeve.style.transform = "rotateY(-7deg) rotateX(2deg)";
       if (reduced){ finishOpen(); return; }
       later(function(){
@@ -980,28 +1081,32 @@
       }, 880);
       later(function(){
         setPhase("extract");
-        var out = Math.min(window.innerWidth * .16, sleeveRect().width * .52);
+        var out = outDist();
         vinyl.animate([
-          { transform: "translate(0,0) rotate(0deg)" },
-          { transform: "translate(" + out + "px," + (-out * .14) + "px) rotate(-7deg)" }
-        ], { duration: 920, easing: "cubic-bezier(.3,.72,.24,1)", fill: "forwards" });
+          { transform: "translate(0,0) rotate(0deg)", offset: 0 },
+          { transform: "translate(" + (out * .12) + "px," + (-out * .02) + "px) rotate(-1deg)", offset: .2 },
+          { transform: "translate(" + out + "px," + (-out * .14) + "px) rotate(-7deg)", offset: 1 }
+        ], { duration: 980, easing: "cubic-bezier(.45,.05,.3,1)", fill: "forwards" });
       }, 1720);
       later(function(){
         setPhase("extracted");
-        var t = platterTarget();
-        var out = Math.min(window.innerWidth * .16, sleeveRect().width * .52);
+        var t = platterTarget(), out = outDist();
         vinyl.animate([
           { transform: "translate(" + out + "px," + (-out * .14) + "px) rotate(-7deg) scale(1)", offset: 0 },
           { transform: "translate(" + (t.dx * .55) + "px," + (t.dy * .5 - 72) + "px) rotate(-16deg) scale(" + ((1 + t.scale) / 2) + ")", offset: .55 },
           { transform: "translate(" + t.dx + "px," + t.dy + "px) rotate(0deg) scale(" + t.scale + ") scaleY(.97)", offset: 1 }
-        ], { duration: 1080, easing: "cubic-bezier(.32,.72,.24,1)", fill: "forwards" });
-      }, 2680);
+        ], { duration: 1020, easing: "cubic-bezier(.32,.72,.24,1)", fill: "forwards" });
+      }, 2740);
       later(function(){
         vinyl.classList.add("on-platter", "spinning");
         setPhase("playing");
-        armTo(ARM_START);
-        later(startAudio, 720);
+        turntable.animate([
+          { transform: "translateY(0) rotateX(7deg)" },
+          { transform: "translateY(5px) rotateX(7deg)", offset: .35 },
+          { transform: "translateY(0) rotateX(7deg)" }
+        ], { duration: 540, easing: "ease-out" });
         state = "playing";
+        dropNeedle();
       }, 3800);
     }); });
   }
@@ -1012,61 +1117,77 @@
     vinyl.style.opacity = "1";
     vinyl.style.transform = "translate(" + t.dx + "px," + t.dy + "px) scale(" + t.scale + ") scaleY(.97)";
     vinyl.classList.add("on-platter", "spinning");
-    armTo(ARM_START);
-    startAudio();
     state = "playing";
+    dropNeedle();
   }
 
+  function flySleeveBack(){
+    sleeve.style.opacity = "1";
+    if (originRect && !reduced){
+      var r = sleeveRect();
+      var dx = (originRect.left + originRect.width / 2) - (r.left + r.width / 2);
+      var dy = (originRect.top + originRect.height / 2) - (r.top + r.height / 2);
+      var sc = Math.max(.08, originRect.width / r.width);
+      sleeve.style.transition = "transform .85s cubic-bezier(.5,0,.8,.4),opacity .85s ease";
+      sleeve.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + sc + ")";
+    }
+    room.style.opacity = "0";
+  }
   function closeRoom(){
     if (state === "closed" || state === "closing") return;
+    var phase = roomPhase;
     state = "closing";
     clearTimers();
     fadeAudio(0, function(){ audio.pause(); });
-    vinyl.classList.add("paused");
-    armTo(ARM_REST);
+    setSpin(false);
+    tonearm.classList.remove("lifted");
+    armSwing(ARM_REST);
+    hideHint();
     if (reduced){ endClose(); return; }
+    sleeve.style.opacity = "";
+    if (phase === "" || phase === "open"){
+      vinyl.style.transition = "opacity .3s ease";
+      vinyl.style.opacity = "0";
+      later(function(){ setPhase(""); }, 140);
+      later(flySleeveBack, 820);
+      later(endClose, 1720);
+      return;
+    }
+    var curT = window.getComputedStyle(vinyl).transform;
+    vinyl.getAnimations().forEach(function(a){ a.cancel(); });
+    vinyl.style.transition = "none";
+    vinyl.style.transform = curT === "none" ? "" : curT;
+    vinyl.style.opacity = "1";
+    vinyl.classList.remove("on-platter", "spinning", "paused");
+    setPhase("extracted");
+    var out = outDist();
     later(function(){
-      vinyl.classList.remove("on-platter", "spinning", "paused");
-      setPhase("extracted");
-      var t = platterTarget();
-      var out = Math.min(window.innerWidth * .16, sleeveRect().width * .52);
       vinyl.animate([
-        { transform: "translate(" + t.dx + "px," + t.dy + "px) scale(" + t.scale + ") scaleY(.97)", offset: 0 },
-        { transform: "translate(" + (t.dx * .55) + "px," + (t.dy * .5 - 72) + "px) rotate(-14deg) scale(" + ((1 + t.scale) / 2) + ")", offset: .45 },
+        { transform: curT === "none" ? "translate(0,0)" : curT, offset: 0 },
         { transform: "translate(" + out + "px," + (-out * .14) + "px) rotate(-7deg) scale(1)", offset: 1 }
-      ], { duration: 1050, easing: "cubic-bezier(.32,.72,.24,1)", fill: "forwards" });
-    }, 650);
+      ], { duration: 800, easing: "cubic-bezier(.32,.72,.24,1)", fill: "forwards" });
+    }, 400);
     later(function(){
-      setPhase("open");
-      var out = Math.min(window.innerWidth * .16, sleeveRect().width * .52);
       vinyl.animate([
         { transform: "translate(" + out + "px," + (-out * .14) + "px) rotate(-7deg)" },
         { transform: "translate(0,0) rotate(0deg)" }
-      ], { duration: 900, easing: "cubic-bezier(.3,.72,.24,1)", fill: "forwards" });
-    }, 1750);
+      ], { duration: 780, easing: "cubic-bezier(.45,.05,.3,1)", fill: "forwards" });
+    }, 1240);
     later(function(){
-      vinyl.style.transition = "opacity .4s ease";
+      vinyl.style.transition = "opacity .35s ease";
       vinyl.style.opacity = "0";
       setPhase("");
-    }, 2680);
-    later(function(){
-      sleeve.style.opacity = "1";
-      if (originRect){
-        var r = sleeveRect();
-        var dx = (originRect.left + originRect.width / 2) - (r.left + r.width / 2);
-        var dy = (originRect.top + originRect.height / 2) - (r.top + r.height / 2);
-        var sc = Math.max(.08, originRect.width / r.width);
-        sleeve.style.transition = "transform .85s cubic-bezier(.34,.72,.22,1),opacity .85s ease";
-        sleeve.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + sc + ")";
-      }
-      room.style.opacity = "0";
-    }, 3780);
-    later(endClose, 4650);
+    }, 2060);
+    later(flySleeveBack, 2720);
+    later(endClose, 3620);
   }
   function endClose(){
     clearTimers();
     audio.pause();
+    setSpin(false); spinSpeed = 0;
+    roomPhase = "";
     room.className = "room"; room.style.opacity = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
     room.setAttribute("aria-hidden", "true");
     document.body.classList.remove("locked");
     window.scrollTo(0, savedScroll);
@@ -1079,9 +1200,11 @@
     state = "changing";
     var nxt = cur < 14 ? cur + 1 : 0;
     fadeAudio(0, function(){ audio.pause(); });
-    armTo(ARM_REST);
-    vinyl.classList.add("paused");
-    if (reduced){ dress(nxt); armTo(ARM_START); startAudio(); state = "playing"; return; }
+    setSpin(false);
+    tonearm.classList.remove("lifted");
+    armSwing(ARM_REST);
+    hideHint();
+    if (reduced){ dress(nxt); loadAudio(); state = "playing"; dropNeedle(); syncRows(); return; }
     later(function(){
       var t = platterTarget();
       vinyl.animate([
@@ -1091,6 +1214,7 @@
     }, 620);
     later(function(){
       dress(nxt);
+      loadAudio();
       placeVinylAtSleeve();
       var t = platterTarget();
       vinyl.classList.remove("paused");
@@ -1100,11 +1224,39 @@
       ], { duration: 780, easing: "cubic-bezier(.3,.8,.3,1.12)", fill: "forwards" });
     }, 1380);
     later(function(){
-      armTo(ARM_START);
-      later(startAudio, 780);
       state = "playing";
+      dropNeedle();
       syncRows();
-    }, 2200);
+    }, 2220);
+  }
+
+  function togglePlay(){
+    if (state !== "playing") return;
+    if (audioFailed){
+      hideHint();
+      roomToggle.textContent = "暂停";
+      loadAudio();
+      dropNeedle();
+      return;
+    }
+    if (audio.paused){
+      tonearm.classList.remove("lifted");
+      armSwing(progressDeg());
+      setSpin(true);
+      roomToggle.textContent = "暂停";
+      resumeTimer = setTimeout(function(){
+        resumeTimer = null;
+        if (state === "playing" && audio.paused) startAudio();
+      }, reduced ? 0 : 620);
+    } else {
+      if (resumeTimer){ clearTimeout(resumeTimer); resumeTimer = null; }
+      fadeAudio(0, function(){ audio.pause(); });
+      setSpin(false);
+      tonearm.classList.add("lifted");
+      armSwing(armDeg - 2.2);
+      roomToggle.textContent = "继续";
+    }
+    syncRows();
   }
 
   function syncRows(){
@@ -1132,29 +1284,25 @@
   });
   document.getElementById("roomClose").addEventListener("click", closeRoom);
   document.getElementById("roomNext").addEventListener("click", nextTrack);
-  roomToggle.addEventListener("click", function(){
-    if (state !== "playing") return;
-    if (audio.paused){
-      audio.volume = 0; audio.play(); fadeAudio(1);
-      vinyl.classList.remove("paused");
-      roomToggle.textContent = "暂停";
-    } else {
-      fadeAudio(0, function(){ audio.pause(); });
-      vinyl.classList.add("paused");
-      roomToggle.textContent = "继续";
-    }
-    syncRows();
-  });
+  roomToggle.addEventListener("click", togglePlay);
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape" && state !== "closed") closeRoom();
+    if (e.key === "Escape" && state !== "closed"){ closeRoom(); return; }
+    if ((e.code === "Space" || e.key === " ") && state === "playing" &&
+        !(e.target && e.target.closest && e.target.closest("button"))){
+      e.preventDefault();
+      togglePlay();
+    }
   });
+  audio.addEventListener("error", function(){
+    if (audio.getAttribute("src") && state !== "closed") failAudio();
+  }, true);
   audio.addEventListener("play", syncRows);
   audio.addEventListener("pause", syncRows);
   audio.addEventListener("ended", function(){ if (state === "playing") nextTrack(); });
   audio.addEventListener("timeupdate", function(){
     var d = audio.duration || 30, k = Math.min(1, audio.currentTime / d);
     roomBar.style.width = (k * 100).toFixed(2) + "%";
-    if (state === "playing" && !audio.paused) armTo(ARM_START + (ARM_END - ARM_START) * k);
+    if (state === "playing" && !audio.paused) armTrack(ARM_START + (ARM_END - ARM_START) * k);
   });
   window.addEventListener("resize", function(){
     if (state === "playing" || state === "changing"){
