@@ -77,11 +77,6 @@
   .hero .years{font-family:var(--cond);letter-spacing:.42em;font-size:13px;color:var(--muted);margin-top:30px;text-shadow:0 2px 14px rgba(0,0,0,.8)}
   .scroll-cue{margin-top:44px;width:1px;height:52px;background:linear-gradient(to bottom,var(--amber),transparent);opacity:.8}
 
-  .chapter{align-items:center;text-align:center}
-  .chapter .c-years{font-family:var(--cond);letter-spacing:.5em;font-size:14px;color:var(--muted);text-indent:.5em}
-  .chapter h2{font-family:var(--serif);font-weight:600;font-size:clamp(38px,7vw,64px);line-height:1.2;letter-spacing:.3em;text-indent:.3em;margin-top:16px}
-  .chapter .c-line{width:44px;height:1px;background:var(--amber);margin:34px auto 0;box-shadow:0 0 16px rgba(224,162,63,.6)}
-  .chapter p{color:var(--ink2);font-size:16px;max-width:520px;margin:26px auto 0}
 
   .album-grid{display:grid;grid-template-columns:1fr;gap:8px}
   .cover-wrap{position:relative}
@@ -90,10 +85,10 @@
             mask-image:radial-gradient(ellipse 92% 92% at 50% 50%,#000 58%,transparent 97%)}
   .album-text{position:relative;margin-top:-9vw;isolation:isolate}
   .album-text::before{content:"";position:absolute;inset:-6% -14%;z-index:-1;pointer-events:none;background:radial-gradient(78% 72% at 42% 46%,rgba(6,16,15,.46),rgba(6,16,15,.18) 62%,transparent 82%)}
-  .desc,.prose p,.freeze p,.singles figcaption p,.tour-lines p,.chapter p{text-wrap:pretty;hanging-punctuation:first last}
-  .album-text h2,.prose .lead,.chapter h2{text-wrap:balance}
+  .desc,.prose p,.freeze p,.singles figcaption p,.tour-lines p{text-wrap:pretty;hanging-punctuation:first last}
+  .album-text h2,.prose .lead{text-wrap:balance}
   .meta,ol.tracks li,.playlist li button{font-variant-numeric:tabular-nums}
-  .prose p,.chapter p,.freeze p{text-shadow:0 2px 18px rgba(6,16,15,.55)}
+  .prose p,.freeze p{text-shadow:0 2px 18px rgba(6,16,15,.55)}
   .album-text h2{font-family:var(--serif);font-weight:900;font-size:clamp(46px,10vw,84px);line-height:1.15;text-shadow:0 6px 44px rgba(0,0,0,.65)}
   .album-text h2.en{font-family:var(--cond);font-weight:600;letter-spacing:.03em}
   .meta{font-size:13px;color:var(--muted);letter-spacing:.06em;margin-top:14px}
@@ -123,6 +118,20 @@
   .prose p b{color:var(--ink);font-weight:500}
   .prose .yr-in{font-family:var(--cond);color:var(--amber);letter-spacing:.06em}
 
+  .spread{display:grid;grid-template-columns:1fr;gap:44px}
+  .pull,.prose .pull{font-family:var(--serif);font-weight:600;font-size:clamp(24px,4.6vw,36px);line-height:1.6;
+    margin-top:44px;max-width:600px;text-shadow:0 4px 30px rgba(6,16,15,.6)}
+  .pull i{font-style:normal;color:var(--amber);text-shadow:0 0 22px rgba(224,162,63,.5)}
+  .smallprint{font-size:13.5px;line-height:1.9;color:var(--ink2);text-shadow:0 2px 14px rgba(6,16,15,.55)}
+  .smallprint .sp-row{display:flex;gap:18px;padding:9px 0;border-bottom:1px solid rgba(195,194,186,.1)}
+  .smallprint .sp-y{font-family:var(--cond);letter-spacing:.1em;color:var(--amber);flex:none;width:76px;font-size:13px;padding-top:2px}
+  .smallprint b{color:var(--ink);font-weight:500}
+  @media (min-width:900px){
+    .spread{grid-template-columns:1.25fr .75fr;gap:6vw;align-items:start}
+    .spread .smallprint{margin-top:10px}
+    .tour-lines{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;max-width:none}
+  }
+
   .duo{display:grid;grid-template-columns:1fr 1fr;gap:6vw;max-width:760px;margin-bottom:8px}
   .duo .cover{width:100%}
   .duo figcaption{margin-top:-14%;position:relative;font-family:var(--serif);font-weight:600;font-size:20px;text-shadow:0 4px 30px rgba(0,0,0,.7)}
@@ -130,6 +139,9 @@
 
   .singles{display:grid;grid-template-columns:repeat(2,1fr);gap:7vw 6vw;max-width:860px}
   .singles figure:nth-child(odd){transform:translateY(5vw)}
+  .singles figure:nth-child(2) .cover{width:92%}
+  .singles figure:nth-child(4) .cover{width:94%}
+  .singles figure:nth-child(5){transform:translateY(2.5vw)}
   .singles .cover{width:100%}
   .singles figcaption{margin-top:-16%;position:relative;text-shadow:0 4px 30px rgba(0,0,0,.75)}
   .singles figcaption .sy{font-family:var(--cond);font-size:13px;letter-spacing:.24em;color:var(--amber)}
@@ -177,6 +189,7 @@
     .singles{grid-template-columns:repeat(3,1fr);gap:4.5vw 4vw}
     .singles figure:nth-child(odd){transform:none}
     .singles figure:nth-child(3n+2){transform:translateY(3.2vw)}
+    .singles figure:nth-child(5){transform:translateY(1.4vw)}
     .pupil-rail{right:26px}
   }
   @media (max-width:560px){
@@ -206,21 +219,30 @@
   .room-floor{position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(to bottom,transparent,rgba(4,10,9,.55));pointer-events:none}
 
   /* sleeve */
-  .sleeve{position:absolute;left:13vw;top:12svh;width:min(30vw,344px);aspect-ratio:1;z-index:3;
+  .sleeve{position:absolute;left:calc(6vw + 176px);top:13svh;width:min(29vw,360px);aspect-ratio:1;z-index:3;
     transform-style:preserve-3d;will-change:transform,opacity}
   .sleeve-shadow{position:absolute;inset:6% -4% -7% 8%;background:radial-gradient(closest-side,rgba(0,0,0,.62),transparent);
     filter:blur(18px);transform:translateZ(-60px)}
   .sleeve-back{position:absolute;inset:0;background:linear-gradient(135deg,#2b2f2c,#171a19 70%);
     box-shadow:inset 0 0 0 1px rgba(245,243,241,.07),inset 14px 0 28px rgba(0,0,0,.5)}
-  .sleeve-page{position:absolute;inset:0;padding:9% 10%;color:#d8d4c9;opacity:.12;transition:opacity 1s ease .18s;
-    background:linear-gradient(120deg,#232825,#141817 75%)}
+  .sleeve-page{position:absolute;inset:0;padding:8% 9% 8% 11%;color:#d8d4c9;opacity:.12;transition:opacity 1s ease .18s;overflow:hidden;
+    background:linear-gradient(100deg,rgba(0,0,0,.55),rgba(0,0,0,.12) 14%,transparent 30%),radial-gradient(120% 100% at 70% 40%,#2a2f2b,#141817 78%)}
+  .sleeve-page::after{content:"";position:absolute;left:0;top:0;bottom:0;width:12%;
+    background:linear-gradient(to right,rgba(0,0,0,.72),rgba(0,0,0,.28) 55%,transparent);pointer-events:none}
   .sleeve-page::before{content:"";position:absolute;inset:0;opacity:.5;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E")}
   .sleeve-page .sp-album{position:relative;font-family:var(--serif);font-weight:600;font-size:clamp(19px,2.4vw,27px);line-height:1.4}
-  .sleeve-page .sp-track{position:relative;margin-top:14px;font-size:13px;color:#a9a79c;line-height:2}
+  .sleeve-page .sp-tracks{position:relative;margin-top:12px;list-style:none;counter-reset:sp;
+    font-size:clamp(9.5px,1.05vw,12px);color:#b3b1a5;line-height:1.95}
+  .sleeve-page .sp-tracks.many{columns:2;column-gap:18px}
+  .sleeve-page .sp-tracks li{counter-increment:sp;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;break-inside:avoid}
+  .sleeve-page .sp-tracks li::before{content:counter(sp,decimal-leading-zero);font-family:var(--cond);
+    font-size:9px;letter-spacing:.08em;color:#7d8078;margin-right:8px}
+  .sleeve-page .sp-tracks li.now{color:var(--amber)}
+  .sleeve-page .sp-tracks li.now::before{color:var(--amber)}
   .sleeve-page .sp-year{position:absolute;left:10%;bottom:8%;font-family:var(--cond);letter-spacing:.34em;font-size:11px;color:#8b8d84}
   .paper{position:absolute;inset:1.6% 1.6% 1.6% 3.4%;z-index:1;
-    background:linear-gradient(115deg,#9a917e,#7d7666 58%,#655e50);
+    background:linear-gradient(115deg,#7e7663,#655e4f 58%,#4c463a);
     box-shadow:6px 10px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(90,80,55,.18);
     transition:transform 1.05s cubic-bezier(.3,.72,.24,1),opacity .8s ease}
   .paper::before{content:"";position:absolute;inset:0;opacity:.55;
@@ -229,27 +251,33 @@
     transform:translate(-50%,-50%);background:radial-gradient(circle,#191c1b 58%,rgba(0,0,0,.25) 72%,transparent 74%);
     box-shadow:inset 0 2px 10px rgba(0,0,0,.6)}
   .room.phase-extract .paper,.room.phase-extracted .paper{transform:translateX(34%) rotate(1.6deg);transition-delay:.1s}
-  .sleeve-cover{position:absolute;inset:0;z-index:2;transform-origin:0% 50%;transform-style:preserve-3d;
-    transition:transform 1.05s cubic-bezier(.34,.72,.22,1)}
+  .sleeve-cover{position:absolute;inset:0;z-index:2;transform-origin:0% 50%;transform-style:preserve-3d;will-change:transform}
   .sleeve-cover .face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;
     box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 3px 0 10px rgba(0,0,0,.28)}
   .sleeve-cover .face img{width:100%;height:100%;object-fit:cover}
   .sleeve-cover .face::after{content:"";position:absolute;inset:0;
     background:linear-gradient(112deg,rgba(255,250,235,.16),transparent 34%,transparent 72%,rgba(0,0,0,.3))}
-  .sleeve-cover .inside{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;
-    background:linear-gradient(245deg,#1d2120,#0e1110 72%);box-shadow:inset -16px 0 30px rgba(0,0,0,.55)}
+  .sleeve-cover .inside{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;overflow:hidden;
+    padding:8% 12% 8% 9%;color:#d8d4c9;
+    background:linear-gradient(260deg,rgba(0,0,0,.55),rgba(0,0,0,.12) 14%,transparent 30%),radial-gradient(120% 100% at 30% 40%,#272c29,#121514 78%);
+    box-shadow:inset -16px 0 30px rgba(0,0,0,.55)}
+  .sleeve-cover .inside::after{content:"";position:absolute;right:0;top:0;bottom:0;width:12%;
+    background:linear-gradient(to left,rgba(0,0,0,.72),rgba(0,0,0,.28) 55%,transparent);pointer-events:none}
+  .sp-left{position:relative}
+  .sp-left .sp-album2{font-family:var(--serif);font-weight:600;font-size:clamp(17px,2vw,24px);line-height:1.4}
+  .sp-left .sp-intro{margin-top:14px;font-size:clamp(11px,1.15vw,13.5px);line-height:2.05;color:#b9b7ab;text-wrap:pretty}
+  .fold-shade{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:3;
+    background:linear-gradient(100deg,rgba(0,0,0,.65),transparent 55%,rgba(255,244,214,.14))}
   .sleeve-cover .spine{position:absolute;left:-9px;top:0;width:9px;height:100%;
     background:linear-gradient(to right,#0c0f0e,#2c302d);transform:rotateY(-90deg);transform-origin:100% 50%}
   .room.phase-open .sleeve-page,.room.phase-extract .sleeve-page,
   .room.phase-extracted .sleeve-page,.room.phase-playing .sleeve-page{opacity:1}
-  .room.phase-open .sleeve-cover,.room.phase-extract .sleeve-cover,
-  .room.phase-extracted .sleeve-cover,.room.phase-playing .sleeve-cover{transform:rotateY(-112deg)}
   .sleeve{transition:opacity 1.1s ease}
-  .room.phase-playing .sleeve{opacity:.42}
-  .room.phase-playing .paper{transform:translateX(6%) rotate(.6deg)}
+  .room.phase-playing .sleeve{opacity:.97}
+  .room.phase-playing .paper{transform:translate(16%,64%) rotate(3.5deg);opacity:.06;transition:transform 1.3s cubic-bezier(.3,.72,.24,1),opacity 1.3s ease}
 
   /* turntable */
-  .turntable{position:absolute;right:5vw;bottom:9svh;width:min(55vw,660px);aspect-ratio:1.3;z-index:2;
+  .turntable{position:absolute;right:calc(340px + 2.5vw);bottom:9svh;width:min(44vw,620px);aspect-ratio:1.3;z-index:2;
     opacity:0;transform:translateY(46px) rotateX(7deg);transform-style:preserve-3d;
     transition:opacity 1.1s ease,transform 1.3s cubic-bezier(.22,.8,.24,1)}
   .room.open .turntable{opacity:1;transform:translateY(0) rotateX(7deg)}
@@ -280,19 +308,19 @@
     transform:translate(-50%,-50%);z-index:4;
     background:radial-gradient(circle at 36% 30%,#f2f4f2,#9aa19c 55%,#4c514e);
     box-shadow:0 2px 6px rgba(0,0,0,.7)}
-  .knob{position:absolute;left:5.5%;bottom:6.5%;width:7.5%;aspect-ratio:1;border-radius:50%;
+  .knob{position:absolute;left:15.5%;bottom:5.5%;width:7.5%;aspect-ratio:1;border-radius:50%;
     background:radial-gradient(circle at 36% 30%,#6a6e6b,#2b2d2c 58%,#131514);
     box-shadow:0 6px 14px rgba(0,0,0,.65),inset 0 1px 2px rgba(255,255,255,.35)}
   .knob::after{content:"";position:absolute;left:50%;top:8%;width:2px;height:26%;background:#e8e4d8;transform:translateX(-50%)}
-  .power-dot{position:absolute;left:15.5%;bottom:9.5%;width:7px;height:7px;border-radius:50%;
+  .power-dot{position:absolute;left:24.8%;bottom:8.5%;width:7px;height:7px;border-radius:50%;
     background:radial-gradient(circle at 42% 40%,#f6d08a,var(--amber) 65%,#9a6a24);
     box-shadow:0 0 12px rgba(224,162,63,.85)}
   .arm-base{position:absolute;right:7.5%;top:7%;width:15%;aspect-ratio:1;border-radius:50%;
     background:radial-gradient(circle at 38% 30%,#5c605d,#262826 58%,#111312);
     box-shadow:0 12px 24px rgba(0,0,0,.62),inset 0 1px 3px rgba(255,255,255,.32),inset 0 0 0 5px rgba(0,0,0,.28)}
-  .arm-rest{position:absolute;right:9.2%;top:44%;width:3.4%;aspect-ratio:.62;border-radius:6px;
+  .arm-rest{position:absolute;right:15.2%;top:37%;width:3.4%;aspect-ratio:.62;border-radius:6px;
     background:linear-gradient(to right,#3c403d,#171918);box-shadow:0 8px 16px rgba(0,0,0,.6)}
-  .tonearm{position:absolute;left:38%;top:14.5%;width:47%;height:14px;margin-top:-7px;z-index:5;
+  .tonearm{position:absolute;left:38%;top:calc(16.75% - 7px);width:47%;height:14px;z-index:5;
     transform-origin:100% 50%;transform:rotate(-78deg);
     transition:transform .95s cubic-bezier(.28,1.28,.4,1),filter .45s ease;will-change:transform}
   .tonearm.tracking{transition:transform .3s linear,filter .45s ease}
@@ -314,6 +342,27 @@
     background:linear-gradient(to bottom,#d8dcd8,#7c817c);transform:rotate(9deg)}
   .tonearm .lift{position:absolute;right:2%;top:-13px;width:34px;height:3px;border-radius:2px;
     background:linear-gradient(to right,#c9cec9,#6d726d);transform:rotate(-16deg);transform-origin:100% 50%}
+
+  .turntable::before{content:"";position:absolute;left:4%;right:2%;bottom:-7%;height:9%;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(0,0,0,.72),transparent);filter:blur(14px);z-index:-1}
+  .speed{position:absolute;left:4.2%;top:4.6%;width:8.5%;aspect-ratio:1.9;border-radius:5px;
+    background:linear-gradient(150deg,#3a3e3b,#171918 72%);box-shadow:0 5px 12px rgba(0,0,0,.6),inset 0 1px 2px rgba(255,255,255,.3)}
+  .speed i{position:absolute;left:12%;top:50%;width:34%;aspect-ratio:1;border-radius:50%;transform:translateY(-50%);
+    background:radial-gradient(circle at 38% 30%,#d8dcd8,#7c817c 60%,#3c403d);box-shadow:0 2px 5px rgba(0,0,0,.6)}
+  .speed::after{content:"33";position:absolute;right:10%;top:50%;transform:translateY(-50%);
+    font-family:var(--cond);font-size:9px;letter-spacing:.08em;color:#c9c6ba}
+  .start-btn{position:absolute;left:4.2%;bottom:5.2%;width:9%;aspect-ratio:1.55;border-radius:6px;
+    background:linear-gradient(150deg,#454a47,#1b1d1c 70%);box-shadow:0 7px 16px rgba(0,0,0,.62),inset 0 1px 2px rgba(255,255,255,.34)}
+  .start-btn::after{content:"";position:absolute;inset:18% 14%;border-radius:4px;
+    background:linear-gradient(150deg,rgba(255,255,255,.14),transparent 55%)}
+  .cue{position:absolute;right:4.6%;top:29%;width:7%;height:4px;border-radius:2px;transform:rotate(-18deg);transform-origin:100% 50%;
+    background:linear-gradient(to right,#c9cec9,#6d726d);box-shadow:0 5px 10px rgba(0,0,0,.55)}
+  .pitch{position:absolute;right:4.4%;top:50%;width:1.1%;height:32%;border-radius:4px;
+    background:linear-gradient(to right,#0c0e0d,#2c2f2d,#0c0e0d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+  .pitch i{position:absolute;left:50%;top:38%;width:340%;aspect-ratio:1.7;transform:translate(-50%,-50%);border-radius:3px;
+    background:linear-gradient(to bottom,#d8dcd8,#7c817c 55%,#3c403d);box-shadow:0 4px 9px rgba(0,0,0,.6)}
+  .badge{position:absolute;right:5.4%;bottom:6%;width:11%;aspect-ratio:2.6;border-radius:3px;
+    background:linear-gradient(130deg,#8f8a7a,#5c574a 60%,#3a372e);box-shadow:0 4px 10px rgba(0,0,0,.55),inset 0 1px 1px rgba(255,246,220,.5)}
 
   /* vinyl */
   .vinyl{position:absolute;left:0;top:0;z-index:6;opacity:0;pointer-events:none;will-change:transform,opacity}
@@ -339,40 +388,67 @@
       radial-gradient(circle at 32% 26%,rgba(255,255,255,.13),transparent 44%)}
   .vinyl.on-platter .vinyl-disc{box-shadow:8px 12px 24px rgba(0,0,0,.58),inset 0 0 0 1px rgba(255,255,255,.13),inset 0 0 42px rgba(0,0,0,.85)}
 
-  /* room meta / controls */
-  .room-meta{position:absolute;left:0;right:0;bottom:0;z-index:8;padding:0 26px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease;pointer-events:none}
-  .room.phase-playing .room-meta,.room.phase-extracted .room-meta{opacity:1;transform:none;pointer-events:auto}
+  /* room panel: intro + tracklist + controls */
+  .room-panel{position:absolute;right:0;top:0;bottom:0;width:340px;z-index:8;display:flex;flex-direction:column;
+    padding:64px 26px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:linear-gradient(to left,rgba(6,16,15,.72),rgba(6,16,15,.42) 78%,transparent);
+    opacity:0;transform:translateX(18px);transition:opacity .9s ease,transform .9s ease;pointer-events:none}
+  .room.phase-playing .room-panel,.room.phase-extracted .room-panel{opacity:1;transform:none;pointer-events:auto}
+  .rp-album{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.6vw,30px);line-height:1.3}
+  .rp-year{font-family:var(--cond);letter-spacing:.34em;font-size:12px;color:var(--muted);margin-top:6px}
+  .rp-scroll{flex:1;overflow-y:auto;min-height:0;margin-top:16px;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(195,194,186,.35) transparent}
+  .rp-intro{font-size:14px;line-height:1.95;color:var(--ink2);text-wrap:pretty}
+  .rp-list{list-style:none;counter-reset:rp;margin-top:20px}
+  .rp-list li{counter-increment:rp;border-bottom:1px solid rgba(195,194,186,.08)}
+  .rp-list button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 2px;min-height:2.6rem;
+    font-size:14.5px;color:var(--ink2);transition:color .25s}
+  .rp-list button::before{content:counter(rp,decimal-leading-zero);font-family:var(--cond);font-size:10.5px;
+    letter-spacing:.1em;color:#7d8078;width:20px;flex:none}
+  .rp-list button:hover{color:var(--ink)}
+  .rp-list li.now button{color:var(--amber)}
+  .rp-list li.now button::after{content:"";margin-left:auto;width:7px;height:7px;border-radius:50%;flex:none;
+    background:radial-gradient(circle at 42% 40%,#f6d08a,var(--amber) 62%,#b5845c);
+    box-shadow:0 0 12px rgba(224,162,63,.85),0 0 30px rgba(224,162,63,.4)}
+  .rp-foot{flex:none;padding-top:14px}
   .room-hint{font-size:13.5px;color:var(--ink2);letter-spacing:.04em;margin-bottom:12px}
   .room-hint[hidden]{display:none}
-  .room-progress{height:1px;background:rgba(245,243,241,.16);margin-bottom:16px;position:relative}
+  .room-progress{height:1px;background:rgba(245,243,241,.16);margin-bottom:14px;position:relative}
   .room-progress i{position:absolute;left:0;top:0;height:1px;width:0;background:var(--amber);
     box-shadow:0 0 10px rgba(224,162,63,.75)}
-  .room-row{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
-  .room-title{font-family:var(--serif);font-weight:600;font-size:clamp(21px,3.4vw,30px);line-height:1.3}
-  .room-sub{font-size:13px;color:var(--ink2);letter-spacing:.05em}
-  .room-btns{margin-left:auto;display:flex;gap:26px;align-items:baseline}
-  .room-btns button{font-size:14px;color:var(--ink2);letter-spacing:.22em;padding:10px 2px;min-height:44px;transition:color .25s}
+  .room-title{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.35}
+  .room-sub{font-size:12.5px;color:var(--muted);letter-spacing:.05em;margin-top:2px}
+  .room-btns{display:flex;gap:8px;align-items:baseline;margin-top:8px}
+  .room-btns button{font-size:14px;color:var(--ink2);letter-spacing:.2em;padding:10px 8px 10px 2px;min-height:44px;transition:color .25s}
   .room-btns button:hover{color:var(--amber)}
+  .room-btns button:first-child{padding-left:0}
   .room-close{position:absolute;right:18px;top:calc(14px + env(safe-area-inset-top,0px));z-index:9;
     font-size:13px;letter-spacing:.3em;color:var(--ink2);padding:12px 6px;min-height:44px;transition:color .25s}
   .room-close:hover{color:var(--amber)}
 
-  @media (max-width:760px){
-    .sleeve{left:50%;margin-left:-27vw;top:7svh;width:54vw}
-    .turntable{right:50%;margin-right:-47vw;bottom:15svh;width:94vw}
-    .room.phase-playing .sleeve{opacity:.3}
-    .room-row{gap:8px 18px}
-    .room-btns{gap:18px}
+  @media (max-width:1023px){
+    .sleeve{left:50%;margin-left:-24vw;top:4svh;width:48vw}
+    .turntable{right:50%;margin-right:-47vw;bottom:calc(46svh + 8px);width:min(94vw,49svh)}
+    .room.phase-playing .sleeve{opacity:.92}
+    .room-panel{left:0;right:0;top:auto;bottom:0;width:auto;height:46svh;padding:14px 22px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      background:linear-gradient(to top,rgba(6,16,15,.88),rgba(6,16,15,.62) 72%,transparent);
+      transform:translateY(18px)}
+    .rp-album{font-size:21px}
+    .rp-year{margin-top:2px}
+    .rp-scroll{margin-top:10px}
+    .rp-intro{font-size:13px;line-height:1.78}
+    .rp-list{margin-top:14px}
+    .rp-foot{padding-top:10px}
+    .room-title{font-size:17px}
+    .room-btns{margin-top:2px}
   }
-  @media (max-height:540px){
-    .sleeve{left:7vw;top:6svh;width:min(27vw,240px)}
-    .turntable{right:4vw;bottom:16svh;width:min(54vw,560px)}
-    .room-title{font-size:19px}
-    .room-meta{padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  @media (max-height:540px) and (min-width:760px){
+    .sleeve{left:12vw;top:8svh;width:min(24vw,230px)}
+    .turntable{right:calc(300px + 2vw);bottom:8svh;width:min(50vw,520px)}
+    .room-panel{width:300px;padding-top:52px}
+    .rp-album{font-size:20px}
   }
   @media (prefers-reduced-motion:reduce){
-    .room,.turntable,.sleeve-cover,.paper,.tonearm,.sleeve-page,.room-meta{transition:none}
+    .room,.turntable,.paper,.tonearm,.sleeve-page,.room-panel{transition:none}
   }
 </style>
 </head>
@@ -397,33 +473,28 @@
     </div>
   </section>
 
-  <section class="scene chapter" data-bg="assets/cover-1997.jpg" data-tint="#122a28">
-    <div class="inner">
-      <div class="c-years rv">1993</div>
-      <h2 class="rv d1">幕后</h2>
-      <div class="c-line rv d2"></div>
-      <p class="rv d3">出道之前，他先在别人的专辑里出现了很多年。</p>
-    </div>
-  </section>
 
   <section class="scene" data-bg="assets/cover-1997.jpg" data-tint="#122a28">
     <div class="ghost" style="font-size:clamp(150px,34vw,420px);top:4%;right:-2%">1969</div>
-    <div class="inner"><div class="prose">
-      <p class="lead rv">父亲陶大伟是歌手，母亲王复蓉唱京剧，外祖父王振祖创办了复兴剧校。他在这样的家里长大，十五岁去了美国。</p>
-      <p class="rv d1">在 UCLA 读心理学，也读电影。<span class="yr-in">1988</span> 年，他在好莱坞电影《黑雨》里客串过一个日本警察——站在迈克尔·道格拉斯身后，几秒钟。</p>
-      <p class="rv d2"><span class="yr-in">1993</span> 年，洛杉矶一家乐器行里，制作人王治平听见他弹琴唱歌，邀他回台北。此后几年，他为陈淑桦、杨采妮、郑中基、张惠妹写歌、编曲、制作，名字印在内页的小字里。</p>
-      <p class="rv d3">直到 1997 年冬天，第一张以自己名字命名的专辑出来。</p>
+    <div class="inner"><div class="spread">
+      <div class="prose">
+        <p class="lead rv">父亲陶大伟是歌手，母亲王复蓉唱京剧，外祖父王振祖创办了复兴剧校。他在这样的家里长大，十五岁去了美国。</p>
+        <p class="rv d1">在 UCLA 读心理学，也读电影。<span class="yr-in">1988</span> 年，他在好莱坞电影《黑雨》里客串过一个日本警察——站在迈克尔·道格拉斯身后，几秒钟。那时候没人知道，这个站在镜头边缘的人，后来会把华语 R&amp;B 的地基打完。</p>
+        <p class="rv d2"><span class="yr-in">1993</span> 年，洛杉矶一家乐器行里，制作人王治平听见他弹琴唱歌，邀他回台北。此后几年，他为陈淑桦、杨采妮、郑中基、张惠妹写歌、编曲、制作。歌是别人唱红的，名字印在内页的小字里。</p>
+        <p class="rv d3">直到 1997 年冬天，第一张以自己名字命名的专辑出来。机场广播声一响，《飞机场的 10:30》——幕后的人，走到台前了。</p>
+        <p class="pull rv d3">名字印在内页的小字里，<br/>一印就是四年<i>。</i></p>
+      </div>
+      <div class="smallprint rv d2">
+        <div class="sp-row"><div class="sp-y">1969</div><p>生于音乐与京剧的家里，父亲<b>陶大伟</b>，母亲<b>王复蓉</b>。</p></div>
+        <div class="sp-row"><div class="sp-y">十五岁</div><p>赴美国读书，后来在 <b>UCLA</b> 读心理学与电影。</p></div>
+        <div class="sp-row"><div class="sp-y">1988</div><p>电影《黑雨》客串，站在迈克尔·道格拉斯身后几秒钟。</p></div>
+        <div class="sp-row"><div class="sp-y">1993</div><p>洛杉矶乐器行里被<b>王治平</b>听见，受邀回台北。</p></div>
+        <div class="sp-row"><div class="sp-y">1993—97</div><p>为<b>陈淑桦、杨采妮、郑中基、张惠妹</b>写歌、编曲、制作。</p></div>
+        <div class="sp-row"><div class="sp-y">1997</div><p>首张同名专辑发行，台湾五十万张。</p></div>
+      </div>
     </div></div>
   </section>
 
-  <section class="scene chapter" data-bg="assets/cover-1999.jpg" data-tint="#1a2b26">
-    <div class="inner">
-      <div class="c-years rv">1997 — 2002</div>
-      <h2 class="rv d1">三部曲</h2>
-      <div class="c-line rv d2"></div>
-      <p class="rv d3">三张专辑，把华语 R&amp;B 的地基打完。</p>
-    </div>
-  </section>
 
   <section class="scene" data-bg="assets/cover-1997.jpg" data-tint="#16292b">
     <div class="ghost" style="font-size:clamp(150px,32vw,400px);top:2%;left:-2%">1997</div>
@@ -434,11 +505,21 @@
         <div class="meta rv d1">1997 年 12 月 6 日 · 侠客唱片</div>
         <p class="desc rv d1">机场广播声开场，《飞机场的 10:30》《爱，很简单》《流沙》都在里面；《望春风》把闽南语老歌改成了 R&amp;B。首专在台湾卖了 <b>五十万张</b>。</p>
         <ol class="tracks rv d2">
-          <li>Airport Take Off</li><li>飞机场的 10:30</li><li>Airport Arrival</li>
-          <li><button data-t="0"><span class="tri"></span>爱，很简单</button></li>
-          <li>沙滩</li><li>十七岁</li><li>望春风</li><li>王八蛋</li><li>是是非非</li>
-          <li><button data-t="1"><span class="tri"></span>流沙</button></li>
-          <li>Take 6 Minus 3</li><li>心乱飞</li><li>再见以前先说再见</li><li>沙滩（钢琴版）</li><li>Answering Machine</li>
+          <li><button data-album="a1997" data-idx="0"><span class="tri"></span>Airport Take Off</button></li>
+          <li><button data-album="a1997" data-idx="1"><span class="tri"></span>飞机场的 10:30</button></li>
+          <li><button data-album="a1997" data-idx="2"><span class="tri"></span>Airport Arrival</button></li>
+          <li><button data-album="a1997" data-idx="3"><span class="tri"></span>爱，很简单</button></li>
+          <li><button data-album="a1997" data-idx="4"><span class="tri"></span>沙滩</button></li>
+          <li><button data-album="a1997" data-idx="5"><span class="tri"></span>十七岁</button></li>
+          <li><button data-album="a1997" data-idx="6"><span class="tri"></span>望春风</button></li>
+          <li><button data-album="a1997" data-idx="7"><span class="tri"></span>王八蛋</button></li>
+          <li><button data-album="a1997" data-idx="8"><span class="tri"></span>是是非非</button></li>
+          <li><button data-album="a1997" data-idx="9"><span class="tri"></span>流沙</button></li>
+          <li><button data-album="a1997" data-idx="10"><span class="tri"></span>Take 6 Minus 3</button></li>
+          <li><button data-album="a1997" data-idx="11"><span class="tri"></span>心乱飞</button></li>
+          <li><button data-album="a1997" data-idx="12"><span class="tri"></span>再见以前先说再见</button></li>
+          <li><button data-album="a1997" data-idx="13"><span class="tri"></span>沙滩（钢琴版）</button></li>
+          <li><button data-album="a1997" data-idx="14"><span class="tri"></span>Answering Machine</button></li>
         </ol>
         <div class="freeze rv d3"><div class="fy">1998</div><p>金曲奖那一晚，最佳新人与最佳唱片制作人，两个奖一起拿。</p></div>
       </div>
@@ -454,14 +535,19 @@
         <div class="meta rv d1">1999 年 12 月 10 日 · 侠客唱片</div>
         <p class="desc rv d1">黄色封面，网点人像。《小镇姑娘》写离乡的年轻人，《普通朋友》把话说到朋友为止，《找自己》干脆出走。台湾 <b>42.5 万张</b>，全亚洲 <b>两百万张</b>。</p>
         <ol class="tracks rv d2">
-          <li>Doxology</li>
-          <li><button data-t="5"><span class="tri"></span>找自己</button></li>
-          <li><button data-t="2"><span class="tri"></span>小镇姑娘</button></li>
-          <li>夜来香</li>
-          <li><button data-t="3"><span class="tri"></span>普通朋友</button></li>
-          <li>I'm O.K.</li><li>不一样</li><li>说走就走</li><li>多谢你</li><li>马戏团</li>
-          <li><button data-t="4"><span class="tri"></span>天天</button></li>
-          <li>Angeline</li><li>Amen</li>
+          <li><button data-album="a1999" data-idx="0"><span class="tri"></span>Doxology</button></li>
+          <li><button data-album="a1999" data-idx="1"><span class="tri"></span>找自己</button></li>
+          <li><button data-album="a1999" data-idx="2"><span class="tri"></span>小镇姑娘</button></li>
+          <li><button data-album="a1999" data-idx="3"><span class="tri"></span>夜来香</button></li>
+          <li><button data-album="a1999" data-idx="4"><span class="tri"></span>普通朋友</button></li>
+          <li><button data-album="a1999" data-idx="5"><span class="tri"></span>I'm O.K.</button></li>
+          <li><button data-album="a1999" data-idx="6"><span class="tri"></span>不一样</button></li>
+          <li><button data-album="a1999" data-idx="7"><span class="tri"></span>说走就走</button></li>
+          <li><button data-album="a1999" data-idx="8"><span class="tri"></span>多谢你</button></li>
+          <li><button data-album="a1999" data-idx="9"><span class="tri"></span>马戏团</button></li>
+          <li><button data-album="a1999" data-idx="10"><span class="tri"></span>天天</button></li>
+          <li><button data-album="a1999" data-idx="11"><span class="tri"></span>Angeline</button></li>
+          <li><button data-album="a1999" data-idx="12"><span class="tri"></span>Amen</button></li>
         </ol>
       </div>
     </div></div>
@@ -469,10 +555,19 @@
 
   <section class="scene" data-bg="assets/cover-2002.jpg" data-tint="#122a28">
     <div class="ghost" style="font-size:clamp(150px,32vw,400px);bottom:2%;left:-2%">2001</div>
-    <div class="inner"><div class="prose">
-      <p class="lead rv">成名之后，他还是继续给别人写歌。</p>
-      <p class="rv d1">陈奕迅、梁朝伟的专辑里都有他的作品；他还组了男子组合 Tension，亲自制作。同年，他和张惠妹为迪士尼动画《亚特兰蒂斯：失落的帝国》中文版配音，并写下主题曲《I Believe》。</p>
-      <p class="rv d2">然后 911 发生了。他在美国写下第三张专辑，封面是一只眼睛。</p>
+    <div class="inner"><div class="spread">
+      <div class="prose">
+        <p class="lead rv">成名之后，他还是继续给别人写歌。</p>
+        <p class="rv d1">陈奕迅、梁朝伟的专辑里都有他的作品；他还组了男子组合 <b>Tension</b>，亲自制作。同年，他和张惠妹为迪士尼动画《亚特兰蒂斯：失落的帝国》中文版配音，并写下主题曲《I Believe》——幕后那几年练出来的手艺，一样没丢。</p>
+        <p class="rv d2">然后 911 发生了。他在美国写下第三张专辑。柳丁是台湾，也是太阳和希望；他把柳丁涂黑，因为那个秋天之后，世界看起来是暗的。他说希望有一天黑色被去掉，橙色重新露出来。</p>
+        <p class="pull rv d3">一只黑白的眼睛，<br/>瞳孔里一颗橙色的柳丁<i>。</i></p>
+      </div>
+      <div class="smallprint rv d2">
+        <div class="sp-row"><div class="sp-y">幕后</div><p>为<b>陈奕迅、梁朝伟</b>写歌，制作男子组合 <b>Tension</b>。</p></div>
+        <div class="sp-row"><div class="sp-y">2001</div><p>与<b>张惠妹</b>为迪士尼《亚特兰蒂斯：失落的帝国》中文版配音，写下主题曲《I Believe》。</p></div>
+        <div class="sp-row"><div class="sp-y">2001.09</div><p>911。他在美国开始写第三张专辑。</p></div>
+        <div class="sp-row"><div class="sp-y">2002.08</div><p>《黑色柳丁》发行，爵士、电子、乡村、蓝调都往里放。</p></div>
+      </div>
     </div></div>
   </section>
 
@@ -485,28 +580,25 @@
         <div class="meta rv d1">2002 年 8 月 9 日 · 侠客唱片</div>
         <p class="desc rv d1">柳丁象征台湾，也象征太阳和希望；涂黑，是因为 911 之后的世界让他觉得黑暗。他希望有一天黑色被去掉，橙色重新露出来。《今天晚间新闻》《Dear God》火气很大，《Angel》《Melody》《二十二》又安静下来——爵士、电子、乡村、蓝调都往里放，是他编曲最密的一张。</p>
         <ol class="tracks rv d2">
-          <li><button data-t="6"><span class="tri"></span>黑色柳丁</button></li>
-          <li>今天晚间新闻</li><li>Dear God</li>
-          <li><button data-t="7"><span class="tri"></span>Angel</button></li>
-          <li>讨厌红楼梦</li><li>蝴蝶</li><li>宫保鸡丁</li>
-          <li><button data-t="8"><span class="tri"></span>Melody</button></li>
-          <li>月亮代表谁的心</li>
-          <li><button data-t="9"><span class="tri"></span>二十二</button></li>
-          <li>My Anata</li><li>摇篮曲</li><li>Katrina</li>
+          <li><button data-album="a2002" data-idx="0"><span class="tri"></span>黑色柳丁</button></li>
+          <li><button data-album="a2002" data-idx="1"><span class="tri"></span>今天晚间新闻</button></li>
+          <li><button data-album="a2002" data-idx="2"><span class="tri"></span>Dear God</button></li>
+          <li><button data-album="a2002" data-idx="3"><span class="tri"></span>Angel</button></li>
+          <li><button data-album="a2002" data-idx="4"><span class="tri"></span>讨厌红楼梦</button></li>
+          <li><button data-album="a2002" data-idx="5"><span class="tri"></span>蝴蝶</button></li>
+          <li><button data-album="a2002" data-idx="6"><span class="tri"></span>宫保鸡丁</button></li>
+          <li><button data-album="a2002" data-idx="7"><span class="tri"></span>Melody</button></li>
+          <li><button data-album="a2002" data-idx="8"><span class="tri"></span>月亮代表谁的心</button></li>
+          <li><button data-album="a2002" data-idx="9"><span class="tri"></span>二十二</button></li>
+          <li><button data-album="a2002" data-idx="10"><span class="tri"></span>My Anata</button></li>
+          <li><button data-album="a2002" data-idx="11"><span class="tri"></span>摇篮曲</button></li>
+          <li><button data-album="a2002" data-idx="12"><span class="tri"></span>Katrina</button></li>
         </ol>
         <div class="freeze rv d3"><div class="fy">2002</div><p>一只黑白的眼睛，瞳孔里一颗橙色的柳丁——这张封面，后来成了他的图腾。</p></div>
       </div>
     </div></div>
   </section>
 
-  <section class="scene chapter" data-bg="assets/cover-2005.jpg" data-tint="#16282a">
-    <div class="inner">
-      <div class="c-years rv">2003 — 2009</div>
-      <h2 class="rv d1">盛世</h2>
-      <div class="c-line rv d2"></div>
-      <p class="rv d3">从阴郁里走出来，歌越写越亮，舞台越开越大。</p>
-    </div>
-  </section>
 
   <section class="scene" data-bg="assets/cover-2003-soulpower.jpg" data-tint="#1c2622">
     <div class="ghost" style="font-size:clamp(150px,32vw,400px);top:2%;right:-2%">2003</div>
@@ -521,8 +613,18 @@
           <figcaption>Soul Power 现场<span>第一次大型巡演的现场录音，Talking 完整保留</span></figcaption>
         </figure>
       </div>
-      <div class="prose">
-        <p class="rv d1">这一年他加盟伊世代娱乐，<b>Soul Power</b> 巡演开跑，唱进香港红馆——出道六年，第一次开个人巡演。同年 SARS，他和王力宏合写了《手牵手》。</p>
+      <div class="spread" style="margin-top:6svh">
+        <div class="prose">
+          <p class="lead rv">从阴郁里走出来，歌越写越亮，舞台越开越大。</p>
+          <p class="rv d1">这一年他加盟伊世代娱乐，<b>Soul Power</b> 巡演开跑，唱进香港红馆——出道六年，第一次开个人巡演。现场录音把 Talking 完整保留下来，听得见他站在台上喘气、说笑、把《寂寞的季节》唱成固定曲目。同年 SARS，他和王力宏合写了《手牵手》。</p>
+          <p class="rv d2">《乐之路》是双 CD 精选，后半张收了 Demo 和不同版本——像把工作带也一起交出来，让人听见一首歌长成之前的样子。</p>
+        </div>
+        <div class="smallprint rv d2">
+          <div class="sp-row"><div class="sp-y">2003.08</div><p>《乐之路》双 CD 精选，新歌《寂寞的季节》。</p></div>
+          <div class="sp-row"><div class="sp-y">2003</div><p><b>Soul Power</b> 巡演开跑，香港红馆。</p></div>
+          <div class="sp-row"><div class="sp-y">2003</div><p>SARS，与<b>王力宏</b>合写《手牵手》。</p></div>
+          <div class="sp-row"><div class="sp-y">2003</div><p>加盟伊世代娱乐，下一张是《太平盛世》。</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -536,11 +638,19 @@
         <div class="meta rv d1">2005 年 1 月 21 日 · 伊世代娱乐</div>
         <p class="desc rv d1">《Susan 说》用中国小调的旋律走 R&amp;B 的律动，《孙子兵法》把民族乐器和西洋乐队放在一起，《就是爱你》后来成了婚礼常用曲。《Catherine》是写给母亲的——她的英文名就叫 Catherine。发行首周，亚洲销量据称九十万张。</p>
         <ol class="tracks rv d2">
-          <li>鬼 - Overture</li><li>鬼</li><li>Catherine</li>
-          <li><button data-t="10"><span class="tri"></span>就是爱你</button></li>
-          <li>孙子兵法</li><li>爱我还是他</li><li>Susan 说</li><li>无缘</li>
-          <li>Sula 与 Lampa 的寓言</li><li>2Night.藏爱</li><li>她的歌</li>
-          <li>爱是个什么东西</li><li>祷告良辰歌</li>
+          <li><button data-album="a2005" data-idx="0"><span class="tri"></span>鬼 - Overture</button></li>
+          <li><button data-album="a2005" data-idx="1"><span class="tri"></span>鬼</button></li>
+          <li><button data-album="a2005" data-idx="2"><span class="tri"></span>Catherine</button></li>
+          <li><button data-album="a2005" data-idx="3"><span class="tri"></span>就是爱你</button></li>
+          <li><button data-album="a2005" data-idx="4"><span class="tri"></span>孙子兵法</button></li>
+          <li><button data-album="a2005" data-idx="5"><span class="tri"></span>爱我还是他</button></li>
+          <li><button data-album="a2005" data-idx="6"><span class="tri"></span>Susan 说</button></li>
+          <li><button data-album="a2005" data-idx="7"><span class="tri"></span>无缘</button></li>
+          <li><button data-album="a2005" data-idx="8"><span class="tri"></span>Sula 与 Lampa 的寓言</button></li>
+          <li><button data-album="a2005" data-idx="9"><span class="tri"></span>2Night.藏爱</button></li>
+          <li><button data-album="a2005" data-idx="10"><span class="tri"></span>她的歌</button></li>
+          <li><button data-album="a2005" data-idx="11"><span class="tri"></span>爱是个什么东西</button></li>
+          <li><button data-album="a2005" data-idx="12"><span class="tri"></span>祷告良辰歌</button></li>
         </ol>
       </div>
     </div></div>
@@ -555,12 +665,19 @@
         <div class="meta rv d1">2006 年 8 月 4 日 · 伊世代娱乐</div>
         <p class="desc rv d1">旋律最顺口的一张。《忘不了》翻唱童安格，《追》翻唱张国荣；和蔡依林合唱的《今天你要嫁给我》传唱最广。封面上，他咬着一朵深红玫瑰。这一年 <b>Love Can</b> 世界巡演开跑。</p>
         <ol class="tracks rv d2">
-          <li>太美丽广播电台</li><li>忘不了</li>
-          <li><button data-t="11"><span class="tri"></span>太美丽</button></li>
-          <li>追</li><li>那一瞬间</li><li>Walk On</li><li>自导自演的悲剧</li>
-          <li>祝你幸福</li><li>似曾相识</li>
-          <li><button data-t="12"><span class="tri"></span>今天你要嫁给我（与蔡依林）</button></li>
-          <li>每一面都美</li><li>不爱</li><li>Olia</li>
+          <li><button data-album="a2006" data-idx="0"><span class="tri"></span>太美丽广播电台</button></li>
+          <li><button data-album="a2006" data-idx="1"><span class="tri"></span>忘不了</button></li>
+          <li><button data-album="a2006" data-idx="2"><span class="tri"></span>太美丽</button></li>
+          <li><button data-album="a2006" data-idx="3"><span class="tri"></span>追</button></li>
+          <li><button data-album="a2006" data-idx="4"><span class="tri"></span>那一瞬间</button></li>
+          <li><button data-album="a2006" data-idx="5"><span class="tri"></span>Walk On</button></li>
+          <li><button data-album="a2006" data-idx="6"><span class="tri"></span>自导自演的悲剧</button></li>
+          <li><button data-album="a2006" data-idx="7"><span class="tri"></span>祝你幸福</button></li>
+          <li><button data-album="a2006" data-idx="8"><span class="tri"></span>似曾相识</button></li>
+          <li><button data-album="a2006" data-idx="9"><span class="tri"></span>今天你要嫁给我（与蔡依林）</button></li>
+          <li><button data-album="a2006" data-idx="10"><span class="tri"></span>每一面都美</button></li>
+          <li><button data-album="a2006" data-idx="11"><span class="tri"></span>不爱</button></li>
+          <li><button data-album="a2006" data-idx="12"><span class="tri"></span>Olia</button></li>
         </ol>
       </div>
     </div></div>
@@ -575,24 +692,25 @@
         <div class="meta rv d1">2009 年 8 月 21 日 · 金牌大风</div>
         <p class="desc rv d1">摇滚比重最高的一张，吉他推得很前。《暗恋》他自编、自导、自演，拍成了一部音乐电影——UCLA 的电影课没白读。前一年他刚开完「1.2.3 我们都是木头人」巡演。</p>
         <ol class="tracks rv d2">
-          <li>愿主怜悯</li><li>乱七∞糟</li>
-          <li><button data-t="13"><span class="tri"></span>暗恋</button></li>
-          <li>Play</li><li>火鸟功</li><li>雪豹</li><li>我太傻</li><li>请继续，任性</li>
-          <li>中国姑娘</li><li>谁的奥斯卡？</li><li>应征爱</li><li>你的歌</li><li>桂冠英雄</li>
+          <li><button data-album="a2009" data-idx="0"><span class="tri"></span>愿主怜悯</button></li>
+          <li><button data-album="a2009" data-idx="1"><span class="tri"></span>乱七∞糟</button></li>
+          <li><button data-album="a2009" data-idx="2"><span class="tri"></span>暗恋</button></li>
+          <li><button data-album="a2009" data-idx="3"><span class="tri"></span>Play</button></li>
+          <li><button data-album="a2009" data-idx="4"><span class="tri"></span>火鸟功</button></li>
+          <li><button data-album="a2009" data-idx="5"><span class="tri"></span>雪豹</button></li>
+          <li><button data-album="a2009" data-idx="6"><span class="tri"></span>我太傻</button></li>
+          <li><button data-album="a2009" data-idx="7"><span class="tri"></span>请继续，任性</button></li>
+          <li><button data-album="a2009" data-idx="8"><span class="tri"></span>中国姑娘</button></li>
+          <li><button data-album="a2009" data-idx="9"><span class="tri"></span>谁的奥斯卡？</button></li>
+          <li><button data-album="a2009" data-idx="10"><span class="tri"></span>应征爱</button></li>
+          <li><button data-album="a2009" data-idx="11"><span class="tri"></span>你的歌</button></li>
+          <li><button data-album="a2009" data-idx="12"><span class="tri"></span>桂冠英雄</button></li>
         </ol>
         <div class="freeze rv d3"><div class="fy">2010</div><p>金曲奖最佳国语男歌手——出道十二年后的第一个歌王。</p></div>
       </div>
     </div></div>
   </section>
 
-  <section class="scene chapter" data-bg="assets/cover-2013.jpg" data-tint="#1a2726">
-    <div class="inner">
-      <div class="c-years rv">2013 — 2023</div>
-      <h2 class="rv d1">沉淀</h2>
-      <div class="c-line rv d2"></div>
-      <p class="rv d3">专辑慢下来，歌还是一首一首来。</p>
-    </div>
-  </section>
 
   <section class="scene" data-bg="assets/cover-2013.jpg" data-tint="#1a2726">
     <div class="ghost" style="font-size:clamp(150px,32vw,400px);top:2%;right:-2%">2013</div>
@@ -601,13 +719,21 @@
       <div class="album-text">
         <h2 class="rv">再见你好吗</h2>
         <div class="meta rv d1">2013 年 6 月 11 日 · 种子音乐</div>
-        <p class="desc rv d1">和卢广仲合作《逗阵兄弟》《那个女孩》，和蔡健雅合唱《真爱等一下》。《小小虫》轻快，《因为爱》沉下来。此后十二年，没有新专辑。2014 年他为电影《寒蝉效应》写了《爱是凝望又离开》。</p>
+        <p class="desc rv d1">和卢广仲合作《逗阵兄弟》《那个女孩》，和蔡健雅合唱《真爱等一下》。《小小的你》轻快，《因为爱》沉下来。此后十二年，没有新专辑。</p>
         <ol class="tracks rv d2">
-          <li>Hello</li><li>勿忘我</li><li>一念之间</li>
-          <li>逗阵兄弟（与卢广仲）</li><li>真爱等一下（与蔡健雅）</li>
-          <li>好好说再见（与关诗敏）</li><li>上爱丽丝</li>
-          <li>那个女孩（与卢广仲）</li><li>The Promise</li><li>因为爱</li>
-          <li>小小虫</li><li>All for Joy（与关诗敏）</li><li>逗阵兄弟（独唱版）</li>
+          <li><button data-album="a2013" data-idx="0"><span class="tri"></span>Hello</button></li>
+          <li><button data-album="a2013" data-idx="1"><span class="tri"></span>勿忘我</button></li>
+          <li><button data-album="a2013" data-idx="2"><span class="tri"></span>一念之间</button></li>
+          <li><button data-album="a2013" data-idx="3"><span class="tri"></span>逗阵兄弟（与卢广仲）</button></li>
+          <li><button data-album="a2013" data-idx="4"><span class="tri"></span>真爱等一下（与蔡健雅）</button></li>
+          <li><button data-album="a2013" data-idx="5"><span class="tri"></span>好好说再见（与关诗敏）</button></li>
+          <li><button data-album="a2013" data-idx="6"><span class="tri"></span>上爱唱的歌</button></li>
+          <li><button data-album="a2013" data-idx="7"><span class="tri"></span>那个女孩（与卢广仲）</button></li>
+          <li><button data-album="a2013" data-idx="8"><span class="tri"></span>The Promise</button></li>
+          <li><button data-album="a2013" data-idx="9"><span class="tri"></span>因为爱</button></li>
+          <li><button data-album="a2013" data-idx="10"><span class="tri"></span>小小的你</button></li>
+          <li><button data-album="a2013" data-idx="11"><span class="tri"></span>All for Joy（与关诗敏）</button></li>
+          <li><button data-album="a2013" data-idx="12"><span class="tri"></span>逗阵兄弟（独唱版）</button></li>
         </ol>
       </div>
     </div></div>
@@ -617,6 +743,7 @@
     <div class="inner">
       <div class="prose" style="margin-bottom:7svh">
         <p class="lead rv">没有专辑的那些年，单曲一张一张漂过来。</p>
+        <p class="rv d1">2014 年他为电影《寒蝉效应》写了《爱是凝望又离开》；2017 年出道二十年，现场专辑《小人物狂想曲》——那是父亲当年的节目名。2023 年他把《流沙》和《I'm OK》重新唱了一遍，编曲和唱法都换成现在的样子，像回头跟年轻时的自己打招呼。</p>
       </div>
       <div class="singles">
         <figure class="rv">
@@ -653,29 +780,26 @@
     </div>
   </section>
 
-  <section class="scene chapter" data-bg="assets/cover-2025.jpg" data-tint="#1c2a26">
-    <div class="inner">
-      <div class="c-years rv">2024 — 2025</div>
-      <h2 class="rv d1">回归</h2>
-      <div class="c-line rv d2"></div>
-      <p class="rv d3">二十年前的巡演名字，重新挂上灯牌。</p>
-    </div>
-  </section>
 
   <section class="scene" data-bg="assets/cover-2003-soulpower.jpg" data-tint="#1c2622">
     <div class="ghost" style="font-size:clamp(180px,38vw,480px);top:0;right:-2%">100</div>
     <div class="inner">
       <div class="prose" style="margin-bottom:5svh">
-        <p class="lead rv">Soul Power II，从武汉出发。</p>
-        <p class="rv d1">他此前所有演唱会加起来是 72 场。这一轮巡演，一口气开到第 100 场。</p>
+        <p class="lead rv">二十年前的巡演名字，重新挂上灯牌。</p>
+        <p class="rv d1">Soul Power II 从武汉出发。此前他所有演唱会加起来是 72 场；这一轮，一口气开到第 100 场。台北小巨蛋睽违十年，秒杀加场；香港红馆四度登台，他唱了方大同的《爱爱爱》致敬；北京鸟巢连开三场。</p>
+        <p class="rv d2">收官在上海——父亲长大的城市。《就是爱你》全场合唱时，他落了泪。</p>
       </div>
       <div class="tour-lines">
-        <div class="tl-row rv"><div class="ty">2024.03</div><p><b>武汉</b>启程，Soul Power II 开跑。</p></div>
-        <div class="tl-row rv d1"><div class="ty">2024.11</div><p><b>台北小巨蛋</b>，睽违十年，秒杀加场。</p></div>
-        <div class="tl-row rv d2"><div class="ty">2025.03</div><p><b>香港红馆</b>四度登台，唱了方大同的《爱爱爱》致敬。</p></div>
-        <div class="tl-row rv d3"><div class="ty">2025.09</div><p><b>北京鸟巢</b>连开三场。</p></div>
-        <div class="tl-row rv d4"><div class="ty">上海</div><p>第 <b>100 场</b>收官。父亲在上海长大；《就是爱你》全场合唱时，他落了泪。</p></div>
+        <div class="tl-row rv"><div class="ty">2003</div><p><b>Soul Power</b>，第一次个人巡演，香港红馆。</p></div>
+        <div class="tl-row rv d1"><div class="ty">2006</div><p><b>Love Can</b> 世界巡演开跑，《太美丽》同年发行。</p></div>
+        <div class="tl-row rv d2"><div class="ty">2008</div><p>「1.2.3 我们都是木头人」巡演。</p></div>
+        <div class="tl-row rv d3"><div class="ty">2024.03</div><p><b>Soul Power II</b>，武汉启程。</p></div>
+        <div class="tl-row rv"><div class="ty">2024.11</div><p><b>台北小巨蛋</b>，睽违十年，秒杀加场。</p></div>
+        <div class="tl-row rv d1"><div class="ty">2025.03</div><p><b>香港红馆</b>四度登台，唱方大同《爱爱爱》致敬。</p></div>
+        <div class="tl-row rv d2"><div class="ty">2025.09</div><p><b>北京鸟巢</b>连开三场。</p></div>
+        <div class="tl-row rv d3"><div class="ty">上海</div><p>第 <b>100 场</b>收官，《就是爱你》全场合唱。</p></div>
       </div>
+      <p class="pull rv d3">此前所有演唱会加起来 72 场，<br/>这一轮开到第 100 场<i>。</i></p>
     </div>
   </section>
 
@@ -688,11 +812,21 @@
         <div class="meta rv d1">普普愚乐 · 2025 年 4 月 15 日 · 伟大文化</div>
         <p class="desc rv d1">隔了十二年的第八张，十五首歌。先行单曲《星心》《活该》《全世界会唱的歌》这次收齐，和 A-Lin 合唱《Lonely is the Night》。标题自嘲是「愚蠢的流行歌」——写了二十八年，他还是在写流行歌。</p>
         <ol class="tracks rv d2">
-          <li><button data-t="14"><span class="tri"></span>Stupid Pop Song</button></li>
-          <li>Moonchild</li><li>星心</li><li>一点点</li><li>路上</li><li>半晴天</li>
-          <li>活该</li><li>In the Morning</li><li>微尘</li><li>千言万语</li>
-          <li>Lonely is the Night（与 A-Lin）</li><li>陪你</li><li>让爱再继续</li>
-          <li>全世界会唱的歌</li><li>Do I Do I (reprise)</li>
+          <li><button data-album="a2025" data-idx="0"><span class="tri"></span>Stupid Pop Song</button></li>
+          <li><button data-album="a2025" data-idx="1"><span class="tri"></span>Moonchild</button></li>
+          <li><button data-album="a2025" data-idx="2"><span class="tri"></span>星心</button></li>
+          <li><button data-album="a2025" data-idx="3"><span class="tri"></span>一点点</button></li>
+          <li><button data-album="a2025" data-idx="4"><span class="tri"></span>路上</button></li>
+          <li><button data-album="a2025" data-idx="5"><span class="tri"></span>半晴天</button></li>
+          <li><button data-album="a2025" data-idx="6"><span class="tri"></span>活该</button></li>
+          <li><button data-album="a2025" data-idx="7"><span class="tri"></span>In the Morning</button></li>
+          <li><button data-album="a2025" data-idx="8"><span class="tri"></span>微尘</button></li>
+          <li><button data-album="a2025" data-idx="9"><span class="tri"></span>千言万语</button></li>
+          <li><button data-album="a2025" data-idx="10"><span class="tri"></span>Lonely is the Night（与 A-Lin）</button></li>
+          <li><button data-album="a2025" data-idx="11"><span class="tri"></span>陪你</button></li>
+          <li><button data-album="a2025" data-idx="12"><span class="tri"></span>让爱再继续</button></li>
+          <li><button data-album="a2025" data-idx="13"><span class="tri"></span>全世界会唱的歌</button></li>
+          <li><button data-album="a2025" data-idx="14"><span class="tri"></span>Do I Do I (reprise)</button></li>
         </ol>
         <div class="freeze rv d3"><div class="fy">2025</div><p>隔了十二年。上一张发行时，听这张的人还小一轮。</p></div>
       </div>
@@ -704,7 +838,7 @@
       <img class="eye rv" src="assets/cover-2002.jpg" alt="《黑色柳丁》封面的眼睛特写" loading="lazy" decoding="async" />
       <p class="closing rv d1">黑色会去掉，橙色会回来。</p>
       <div class="playlist rv d2">
-        <p class="pl-note">十五首，点开听 30 秒试听</p>
+        <p class="pl-note">十五首，点开从那首听起，整张专辑顺序循环</p>
         <ol id="playlist"></ol>
       </div>
     </div>
@@ -725,7 +859,9 @@
     <div class="turntable" id="turntable">
       <div class="plinth"></div>
       <div class="platter" id="platter"><div class="mat"></div><div class="spindle"></div></div>
+      <div class="speed"><i></i></div><div class="start-btn"></div>
       <div class="knob"></div><div class="power-dot"></div>
+      <div class="cue"></div><div class="pitch"><i></i></div><div class="badge"></div>
       <div class="arm-base"></div><div class="arm-rest"></div>
       <div class="tonearm" id="tonearm">
         <div class="stub"></div><div class="counter"></div><div class="tube"></div>
@@ -737,14 +873,18 @@
       <div class="sleeve-back"></div>
       <div class="sleeve-page">
         <div class="sp-album" id="spAlbum"></div>
-        <div class="sp-track" id="spTrack"></div>
+        <ol class="sp-tracks" id="spTracks"></ol>
         <div class="sp-year" id="spYear"></div>
       </div>
       <div class="paper"><div class="paper-hole"></div></div>
       <div class="sleeve-cover" id="sleeveCover">
         <div class="spine"></div>
         <div class="face"><img id="sleeveImg" alt="" /></div>
-        <div class="inside"></div>
+        <div class="inside"><div class="sp-left">
+          <div class="sp-album2" id="spAlbum2"></div>
+          <p class="sp-intro" id="spIntro"></p>
+        </div></div>
+        <div class="fold-shade" id="foldShade"></div>
       </div>
     </div>
     <div class="vinyl" id="vinyl">
@@ -755,20 +895,30 @@
       <div class="vinyl-shine"></div>
     </div>
   </div>
-  <div class="room-meta">
-    <div class="room-hint" id="roomHint" role="status" hidden></div>
-    <div class="room-progress"><i id="roomBar"></i></div>
-    <div class="room-row">
+  <aside class="room-panel" id="roomPanel">
+    <div class="rp-head">
+      <div class="rp-album" id="roomAlbum"></div>
+      <div class="rp-year" id="roomYear"></div>
+    </div>
+    <div class="rp-scroll" id="rpScroll">
+      <p class="rp-intro" id="roomIntro"></p>
+      <ol class="rp-list" id="roomList"></ol>
+    </div>
+    <div class="rp-foot">
+      <div class="room-hint" id="roomHint" role="status" hidden></div>
+      <div class="room-progress"><i id="roomBar"></i></div>
       <div class="room-title" id="roomTitle"></div>
       <div class="room-sub" id="roomSub"></div>
       <div class="room-btns">
+        <button id="roomPrev">上一首</button>
         <button id="roomToggle">暂停</button>
         <button id="roomNext">下一首</button>
       </div>
     </div>
-  </div>
+  </aside>
 </div>
 <audio id="audio" preload="none"></audio>
+<audio id="audioNext" preload="none" aria-hidden="true"></audio>
 
 <script>
 (function(){
@@ -836,14 +986,14 @@
       scenes.forEach(function(sc, k){
         var el = inners[k]; if (!el) return;
         var d = (cy - centers[k]) / vh;
-        if (Math.abs(d) > 1.7){ if (!el._off){ el._off = 1; el.style.opacity = "0"; } return; }
+        if (Math.abs(d) > 1.7){ if (!el._off){ el._off = 1; el.style.opacity = "0.02"; el.style.pointerEvents = "none"; } return; }
         el._off = 0;
         var ad = Math.abs(d);
-        var op = ad < .42 ? 1 : Math.max(0, 1 - (ad - .42) / .75);
+        var op = ad < .42 ? 1 : Math.max(0.02, 1 - (ad - .42) / .75);
+        el.style.pointerEvents = op > .25 ? "" : "none";
         op = smooth(Math.max(0, Math.min(1, op)));
         el.style.opacity = op.toFixed(3);
-        var sc2 = sc.classList.contains("chapter") ? (1 - Math.min(ad,1) * .045) : 1;
-        el.style.transform = "translateY(" + (d * -38).toFixed(1) + "px) scale(" + sc2.toFixed(4) + ")";
+        el.style.transform = "translateY(" + (d * -38).toFixed(1) + "px)";
       });
       ghosts.forEach(function(g){
         var d = (cy - g.center) / vh;
@@ -866,69 +1016,73 @@
 
 
   /* ---------- listening room ---------- */
-  var QUEUE = [
-    { t:"爱，很简单", a:"陶喆 · 1997", c:"assets/cover-1997.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/41/71/fc/4171fc82-29c0-628c-1210-5aa772c24dd4/mzaf_15001781148470870809.plus.aac.p.m4a" },
-    { t:"流沙", a:"陶喆 · 1997", c:"assets/cover-1997.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5a/b2/b6/5ab2b625-9fd0-d42a-21b7-a98521b0be7a/mzaf_7229703037116237999.plus.aac.p.m4a" },
-    { t:"小镇姑娘", a:"I'm OK · 1999", c:"assets/cover-1999.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d6/43/04/d643044d-08f9-6a8b-e492-6991c4de42e3/mzaf_14007467303393948716.plus.aac.p.m4a" },
-    { t:"普通朋友", a:"I'm OK · 1999", c:"assets/cover-1999.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4c/02/8e/4c028e61-72a8-2711-f0e2-9ebe4ae72f62/mzaf_13507378831979637287.plus.aac.p.m4a" },
-    { t:"天天", a:"I'm OK · 1999", c:"assets/cover-1999.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d7/9e/dd/d79eddef-d4a6-33ae-e731-2701000fffc6/mzaf_2080107737912672656.plus.aac.p.m4a" },
-    { t:"找自己", a:"I'm OK · 1999", c:"assets/cover-1999.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8d/8e/a0/8d8ea06f-43ab-594a-bd45-4707764cc56c/mzaf_8354408880393567480.plus.aac.p.m4a" },
-    { t:"黑色柳丁", a:"黑色柳丁 · 2002", c:"assets/cover-2002.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/12/c8/a5/12c8a5d7-4af8-0028-ebbc-a8554952330c/mzaf_15810752807673167380.plus.aac.p.m4a" },
-    { t:"Angel", a:"黑色柳丁 · 2002", c:"assets/cover-2002.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8f/3f/20/8f3f208f-2088-877c-5e96-e2d4e316b164/mzaf_7445362846824882101.plus.aac.p.m4a" },
-    { t:"Melody", a:"黑色柳丁 · 2002", c:"assets/cover-2002.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/10/c9/e1/10c9e1e8-3b60-24ab-b66d-0304e547c979/mzaf_6531172121075294780.plus.aac.p.m4a" },
-    { t:"二十二", a:"黑色柳丁 · 2002", c:"assets/cover-2002.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e0/6e/94/e06e9412-c993-331c-ea1b-23f39e42950c/mzaf_5792743204545532972.plus.aac.p.m4a" },
-    { t:"就是爱你", a:"太平盛世 · 2005", c:"assets/cover-2005.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/48/bc/ba48bc57-3dff-1670-c025-b0f751dcb4ee/mzaf_5332294480655763216.plus.aac.p.m4a" },
-    { t:"太美丽", a:"太美丽 · 2006", c:"assets/cover-2006.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7e/2c/5a/7e2c5a92-d37e-8d54-9ac7-f3236b06ce31/mzaf_16578842365589158932.plus.aac.p.m4a" },
-    { t:"今天你要嫁给我", a:"太美丽 · 2006", c:"assets/cover-2006.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2d/ec/c6/2decc6a4-8784-9fca-fc1a-3e153308aba3/mzaf_5026520525821255410.plus.aac.p.m4a" },
-    { t:"暗恋", a:"六九乐章 · 2009", c:"assets/cover-2009.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b4/f7/43/b4f743b8-9c81-ceca-fcb5-61ca0ae0a757/mzaf_7914489773972659449.plus.aac.p.m4a" },
-    { t:"Stupid Pop Song", a:"STUPID POP SONGS · 2025", c:"assets/cover-2025.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fb/eb/c1/fbebc11b-7d93-af92-30a9-7a096c217835/mzaf_15949599175010070612.plus.aac.p.m4a" }
-  ];
-
-  /* extra previews for albums/singles outside the fifteen */
-  QUEUE.push(
-    { t:"寂寞的季节", a:"乐之路 · 2003", c:"assets/cover-2003-yueluzhi.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0b/32/11/0b3211ab-a7e7-ffa8-b12e-716836bcc5f5/mzaf_16087280212447962050.plus.aac.p.m4a" },
-    { t:"爱，很简单 (Live)", a:"Soul Power 现场 · 2003", c:"assets/cover-2003-soulpower.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/19/d6/58/19d65846-a63c-ee90-147d-c3558648757a/mzaf_1701624844270213177.plus.aac.p.m4a" },
-    { t:"勿忘我", a:"再见你好吗 · 2013", c:"assets/cover-2013.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/d2/a6/91d2a608-46dd-ef6b-945c-d5acbfd06895/mzaf_14419662363062389316.plus.aac.p.m4a" },
-    { t:"黑色星期二", a:"黑色星期二 · 2017", c:"assets/single-2017-heise.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/28/b9/bd/28b9bd2c-ca8d-7708-3a83-51924824737a/mzaf_614876168486641500.plus.aac.p.m4a" },
-    { t:"Mars Baby", a:"Mars Baby · 2017", c:"assets/single-2017-marsbaby.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ad/83/d9/ad83d9bd-e2a5-ae8c-a2ef-54b9c325a6b7/mzaf_13730168683746428245.plus.aac.p.m4a" },
-    { t:"圣诞之吻", a:"圣诞之吻 · 2020", c:"assets/single-2020-shengdan.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8f/6e/a8/8f6ea8c5-c7bc-bf7a-9fdf-6645e00683e9/mzaf_1827044733746329625.plus.aac.p.m4a" },
-    { t:"流沙 (Reimagined)", a:"流沙 (Reimagined) · 2023", c:"assets/single-2023-liusha.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4c/ed/41/4ced41cf-ec2d-5fe5-627a-7958245d5603/mzaf_17004535619893248990.plus.aac.p.m4a" },
-    { t:"I'm OK (Reimagined)", a:"I'm OK (Reimagined) · 2023", c:"assets/single-2023-imok.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/75/40/5f/75405f70-8703-86d7-10c0-57196c81743b/mzaf_15204510317128990429.plus.aac.p.m4a" },
-    { t:"小子", a:"小子 · 2024", c:"assets/single-2024-xiaozi.jpg", u:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c9/21/ee/c921ee02-f6ac-9de5-41a4-99d2aa4f4640/mzaf_9240856936706567445.plus.aac.p.m4a" }
-  );
-  var COVER_TRACK = {
-    "cover-1997.jpg":0, "cover-1999.jpg":2, "cover-2002.jpg":6, "cover-2005.jpg":10,
-    "cover-2006.jpg":11, "cover-2009.jpg":13, "cover-2025.jpg":14,
-    "cover-2003-yueluzhi.jpg":15, "cover-2003-soulpower.jpg":16, "cover-2013.jpg":17,
-    "single-2017-heise.jpg":18, "single-2017-marsbaby.jpg":19, "single-2020-shengdan.jpg":20,
-    "single-2023-liusha.jpg":21, "single-2023-imok.jpg":22, "single-2024-xiaozi.jpg":23
+  var ALBUMS = {
+a1997:{title:"陶喆",year:"1997",cover:"assets/cover-1997.jpg",intro:"机场广播声开场，《飞机场的 10:30》《爱，很简单》《流沙》都在里面；《望春风》把闽南语老歌改成了 R&B。首张专辑在台湾卖了五十万张，隔年拿下金曲奖最佳新人与最佳唱片制作人。",tracks:[["Airport Take Off", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6e/2a/16/6e2a16dd-c1fa-8a14-9579-5da3aa650740/mzaf_6634114433111279623.plus.aac.p.m4a"],["飞机场的 10:30", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/c6/1d/54c61d61-5435-fd28-f14d-0b34bc69a007/mzaf_3131231682859367750.plus.aac.p.m4a"],["Airport Arrival", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e1/82/f8/e182f8ed-9f25-c195-2ee6-7382e8f031eb/mzaf_10864928674996015170.plus.aac.p.m4a"],["爱，很简单", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/41/71/fc/4171fc82-29c0-628c-1210-5aa772c24dd4/mzaf_15001781148470870809.plus.aac.p.m4a"],["沙滩", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ee/4d/07/ee4d07c0-7800-4c6b-def5-5bde27dbd8d5/mzaf_14281995872356426363.plus.aac.p.m4a"],["十七岁", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/aa/f8/6d/aaf86d39-4cd8-3391-d2d8-c8a08478b840/mzaf_10299573272704813089.plus.aac.p.m4a"],["望春风", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/be/32/e7/be32e76b-f0de-9f2f-0b39-ddc7778dad0c/mzaf_15343327382430430522.plus.aac.p.m4a"],["王八蛋", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5d/26/db/5d26db61-94cb-94c0-fb79-f09a857b991e/mzaf_12232662568392305027.plus.aac.p.m4a"],["是是非非", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9d/d1/0e/9dd10e1c-0e22-6fe2-345b-7f591cd954e7/mzaf_1211654712229090933.plus.aac.p.m4a"],["流沙", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5a/b2/b6/5ab2b625-9fd0-d42a-21b7-a98521b0be7a/mzaf_7229703037116237999.plus.aac.p.m4a"],["Take 6 Minus 3", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/76/81/cb/7681cbb9-7a8f-54a6-958b-2b8a5bad9690/mzaf_13762330655010648076.plus.aac.p.m4a"],["心乱飞", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/51/73/d0/5173d057-2375-2df7-b93f-7e403a61c9fa/mzaf_593713879936043041.plus.aac.p.m4a"],["再见以前先说再见", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/90/40/06/9040069d-7a9e-f334-9baf-17e4c9a9e7b1/mzaf_16374873695729242171.plus.aac.p.m4a"],["沙滩（钢琴版）", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/76/3f/da/763fda34-bae2-aefb-7c60-1a9402bf4539/mzaf_14299877062285482136.plus.aac.p.m4a"],["Answering Machine", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d8/e9/c9/d8e9c9a4-3063-fd61-3d21-ec55621751cd/mzaf_13121150910288079198.plus.aac.p.m4a"]]},
+a1999:{title:"I'm OK",year:"1999",cover:"assets/cover-1999.jpg",intro:"黄色封面，网点人像。《小镇姑娘》写离乡的年轻人，《普通朋友》把话说到朋友为止，《找自己》干脆出走。台湾 42.5 万张，全亚洲两百万张。",tracks:[["Doxology", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/eb/32/00/eb3200a0-89f3-e454-5044-ba10f1e62bc9/mzaf_5583742917846637795.plus.aac.p.m4a"],["找自己", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8d/8e/a0/8d8ea06f-43ab-594a-bd45-4707764cc56c/mzaf_8354408880393567480.plus.aac.p.m4a"],["小镇姑娘", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d6/43/04/d643044d-08f9-6a8b-e492-6991c4de42e3/mzaf_14007467303393948716.plus.aac.p.m4a"],["夜来香", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/48/2a/88/482a8800-8ecd-3386-aec1-5855363b6000/mzaf_12879310494376367926.plus.aac.p.m4a"],["普通朋友", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4c/02/8e/4c028e61-72a8-2711-f0e2-9ebe4ae72f62/mzaf_13507378831979637287.plus.aac.p.m4a"],["I'm O.K.", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/45/b9/3f/45b93f97-aa07-259f-a1ef-fe3f1dc7d049/mzaf_5007480240992244433.plus.aac.p.m4a"],["不一样", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d0/ff/30/d0ff30cd-6a13-f12c-5075-ffd5fba697e2/mzaf_574464954886719925.plus.aac.p.m4a"],["说走就走", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/34/c8/6e34c8bd-732f-b435-8575-18fb3b2f793c/mzaf_14227858845402602227.plus.aac.p.m4a"],["多谢你", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c9/d2/55/c9d2553e-fb72-a492-bfbe-bd352ba87ff5/mzaf_10870219594387360563.plus.aac.p.m4a"],["马戏团", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/62/77/1c/62771cd5-36d7-a890-8446-f0917724d451/mzaf_16514720519042391011.plus.aac.p.m4a"],["天天", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d7/9e/dd/d79eddef-d4a6-33ae-e731-2701000fffc6/mzaf_2080107737912672656.plus.aac.p.m4a"],["Angeline", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/10/9f/e2/109fe29a-554e-2eb4-de85-6f1f68419ddf/mzaf_12685740407854402182.plus.aac.p.m4a"],["Amen", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/04/ba/cb/04bacb8f-a6aa-5cf9-3d4c-ddf101605b6c/mzaf_7611298001308637138.plus.aac.p.m4a"]]},
+a2002:{title:"黑色柳丁",year:"2002",cover:"assets/cover-2002.jpg",intro:"柳丁象征台湾，也象征太阳和希望；涂黑，是因为 911 之后的世界让他觉得黑暗。《今天晚间新闻》《Dear God》火气很大，《Angel》《Melody》《二十二》又安静下来——爵士、电子、乡村、蓝调都往里放，是他编曲最密的一张。",tracks:[["黑色柳丁", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/12/c8/a5/12c8a5d7-4af8-0028-ebbc-a8554952330c/mzaf_15810752807673167380.plus.aac.p.m4a"],["今天晚间新闻", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/98/b5/20/98b52008-7e58-1649-8408-b9e99940c396/mzaf_4916428935022532563.plus.aac.p.m4a"],["Dear God", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c0/9e/3c/c09e3c7d-85ad-2c4f-e859-9ca3a63fd31c/mzaf_3596194946002084052.plus.aac.p.m4a"],["Angel", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8f/3f/20/8f3f208f-2088-877c-5e96-e2d4e316b164/mzaf_7445362846824882101.plus.aac.p.m4a"],["讨厌红楼梦", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/e6/1b/66e61bda-254d-60e0-efb0-542df05ba10e/mzaf_18168632639197546545.plus.aac.p.m4a"],["蝴蝶", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c1/e6/06/c1e606a0-840b-8282-45ee-99a59b6d3584/mzaf_8226647917272913601.plus.aac.p.m4a"],["宫保鸡丁", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d0/2c/e1/d02ce18e-0deb-fd9e-f88f-399bdaf50090/mzaf_994762340206349746.plus.aac.p.m4a"],["Melody", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/10/c9/e1/10c9e1e8-3b60-24ab-b66d-0304e547c979/mzaf_6531172121075294780.plus.aac.p.m4a"],["月亮代表谁的心", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/77/09/cf/7709cfed-4c24-42f0-04d4-df934dffeb64/mzaf_13325715617697996575.plus.aac.p.m4a"],["二十二", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e0/6e/94/e06e9412-c993-331c-ea1b-23f39e42950c/mzaf_5792743204545532972.plus.aac.p.m4a"],["My Anata", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/28/5f/0f/285f0f57-336a-60cf-499a-fe16f2de319f/mzaf_15302278929177372747.plus.aac.p.m4a"],["摇篮曲", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/1c/3d/541c3da2-9992-180c-ed9c-b6548f68509c/mzaf_7152900332238154565.plus.aac.p.m4a"],["Katrina", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/03/18/60/0318607f-d0c1-789b-3a55-c27a28b1974d/mzaf_5478644803562450873.plus.aac.p.m4a"]]},
+a2005:{title:"太平盛世",year:"2005",cover:"assets/cover-2005.jpg",intro:"《Susan 说》用中国小调的旋律走 R&B 的律动，《孙子兵法》把民族乐器和西洋乐队放在一起，《就是爱你》后来成了婚礼常用曲。《Catherine》是写给母亲的——她的英文名就叫 Catherine。",tracks:[["鬼 - Overture", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/53/9b/18/539b1882-cd26-af84-f0e9-cadeb9ad11c6/mzaf_10061236698670293083.plus.aac.p.m4a"],["鬼", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/09/09/ab/0909ab9a-8068-0702-8658-4d65c7467463/mzaf_7598820469973972864.plus.aac.p.m4a"],["Catherine", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f6/bf/44/f6bf445c-7d4c-3aac-e26d-04b04c8b7508/mzaf_14163685905220621695.plus.aac.p.m4a"],["就是爱你", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/48/bc/ba48bc57-3dff-1670-c025-b0f751dcb4ee/mzaf_5332294480655763216.plus.aac.p.m4a"],["孙子兵法", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/22/18/ca/2218ca9a-c1af-fd4f-8dc7-f50f0cb6fdc8/mzaf_15627288040422174078.plus.aac.p.m4a"],["爱我还是他", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/27/9d/91279d8c-7117-7ce7-c77b-4406b2712442/mzaf_18429253256854806937.plus.aac.p.m4a"],["Susan 说", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2b/8a/27/2b8a27b5-dbba-2aa2-c606-555c78a97bee/mzaf_15471296049830560015.plus.aac.p.m4a"],["无缘", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/10/ce/06/10ce0623-8ab9-5fa6-c877-f47c39e4f6a6/mzaf_5386802797971477641.plus.aac.p.m4a"],["Sula 与 Lampa 的寓言", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6c/ad/0a/6cad0a10-a0ed-271c-450b-762984939e6d/mzaf_15287015224280208261.plus.aac.p.m4a"],["2Night.藏爱", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4c/52/6e/4c526e25-4e85-a65d-74ee-3b10f49d3c4c/mzaf_4940969141688999766.plus.aac.p.m4a"],["她的歌", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d9/92/05/d9920547-4820-9472-2dd1-986c7e62ddde/mzaf_14556686271394609758.plus.aac.p.m4a"],["爱是个什么东西", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4d/e1/b0/4de1b0e1-198b-ba57-c45f-647f9ca402ff/mzaf_1300065219215676324.plus.aac.p.m4a"],["祷告良辰歌", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/df/bc/ad/dfbcadb8-3bb0-b321-974f-835cd134bb5a/mzaf_10130551727859159648.plus.aac.p.m4a"]]},
+a2006:{title:"太美丽",year:"2006",cover:"assets/cover-2006.jpg",intro:"旋律最顺口的一张。《忘不了》翻唱童安格，《追》翻唱张国荣；和蔡依林合唱的《今天你要嫁给我》传唱最广。封面上，他咬着一朵深红玫瑰。",tracks:[["太美丽广播电台", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d4/b7/cd/d4b7cd4f-fb31-67c7-d324-800ad6ab7890/mzaf_15105037679475206820.plus.aac.p.m4a"],["忘不了", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4d/2b/a0/4d2ba0c4-8909-5a52-e927-bfdab39dc0d3/mzaf_4807278480179954931.plus.aac.p.m4a"],["太美丽", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7e/2c/5a/7e2c5a92-d37e-8d54-9ac7-f3236b06ce31/mzaf_16578842365589158932.plus.aac.p.m4a"],["追", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f5/4f/d1/f54fd17f-081c-497b-fb48-91d9b1ef65ea/mzaf_13438923798909697158.plus.aac.p.m4a"],["那一瞬间", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9a/fd/9b/9afd9bf1-1624-7d04-a7bc-60fa35f027bc/mzaf_13523405254515515546.plus.aac.p.m4a"],["Walk On", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7c/18/e5/7c18e58c-1379-05d7-17e1-d83600869680/mzaf_16300981519967052830.plus.aac.p.m4a"],["自导自演的悲剧", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d5/17/53/d51753ed-a61c-f17e-029c-39cd2c69aafb/mzaf_2253288065913758535.plus.aac.p.m4a"],["祝你幸福", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0e/8b/a8/0e8ba867-fb55-84ab-ec17-a7917c9fc119/mzaf_2643451343029750429.plus.aac.p.m4a"],["似曾相识", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1a/2f/a0/1a2fa09e-e81b-25d3-6152-59b0a127fe7b/mzaf_16044825376049607198.plus.aac.p.m4a"],["今天你要嫁给我（与蔡依林）", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2d/ec/c6/2decc6a4-8784-9fca-fc1a-3e153308aba3/mzaf_5026520525821255410.plus.aac.p.m4a"],["每一面都美", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cd/b6/57/cdb6574b-d027-2549-4d9c-89d969b46b6a/mzaf_3727480294779444658.plus.aac.p.m4a"],["不爱", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/87/4f/9f/874f9fe7-c142-3b20-93be-cb93d5839611/mzaf_12925979161234061892.plus.aac.p.m4a"],["Olia", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/21/b4/9d/21b49d5a-3b0f-6a60-3b5c-994136764857/mzaf_12080346752502884788.plus.aac.p.m4a"]]},
+a2009:{title:"六九乐章",year:"2009",cover:"assets/cover-2009.jpg",intro:"摇滚比重最高的一张，吉他推得很前。《暗恋》他自编、自导、自演，拍成了一部音乐电影。隔年金曲奖，他拿下最佳国语男歌手——出道十二年后的第一个歌王。",tracks:[["愿主怜悯", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6d/6d/18/6d6d18fd-d1cf-e904-c9fe-cfac19c2eb12/mzaf_7324433057372125791.plus.aac.p.m4a"],["乱七∞糟", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ae/e4/0c/aee40cae-3b02-aac6-9cd9-08dcd4ca87fe/mzaf_800129661507158121.plus.aac.p.m4a"],["暗恋", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b4/f7/43/b4f743b8-9c81-ceca-fcb5-61ca0ae0a757/mzaf_7914489773972659449.plus.aac.p.m4a"],["Play", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/61/ef/8c/61ef8c98-dbb1-ca7a-255f-53b23e36a0b7/mzaf_10671043042274879207.plus.aac.p.m4a"],["火鸟功", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/99/bf/4a/99bf4a8a-3c1d-029f-3cfe-5316d0afc0ee/mzaf_1724060178078845940.plus.aac.p.m4a"],["雪豹", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/08/12/9b/08129b3a-39d0-e10b-ae70-11ecd237f816/mzaf_17388137564068131474.plus.aac.p.m4a"],["我太傻", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ca/72/33/ca7233e8-f8c3-e28d-0ab8-3cd46744eb22/mzaf_14990144906344457832.plus.aac.p.m4a"],["请继续，任性", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/89/0b/5c/890b5ce9-85ab-5b20-a912-d970e92a458d/mzaf_52971145572867996.plus.aac.p.m4a"],["中国姑娘", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6c/7c/f5/6c7cf56f-c891-f557-d983-e32f16c15d5c/mzaf_4283789730438722807.plus.aac.p.m4a"],["谁的奥斯卡？", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b7/9c/8b/b79c8b69-7754-a1ea-190e-2bf5129d1127/mzaf_1334282088155631024.plus.aac.p.m4a"],["应征爱", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ef/88/c0/ef88c08d-48b6-24ae-10c7-8a250e83dab9/mzaf_5675528977928955291.plus.aac.p.m4a"],["你的歌", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8a/a8/6a/8aa86acb-ce66-e807-fc1a-6a6da66a8a3c/mzaf_1607876200349033931.plus.aac.p.m4a"],["桂冠英雄", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2e/c5/58/2ec55870-b7fc-0815-a8e0-faf31388a871/mzaf_956221753038545216.plus.aac.p.m4a"]]},
+a2013:{title:"再见你好吗",year:"2013",cover:"assets/cover-2013.jpg",intro:"和卢广仲合作《逗阵兄弟》《那个女孩》，和蔡健雅合唱《真爱等一下》。此后十二年，没有新专辑——直到 2025 年。",tracks:[["Hello", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0a/4f/2c/0a4f2cd5-cb92-4f25-2920-78b606db5938/mzaf_5128350059864857828.plus.aac.p.m4a"],["勿忘我", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/d2/a6/91d2a608-46dd-ef6b-945c-d5acbfd06895/mzaf_14419662363062389316.plus.aac.p.m4a"],["一念之间", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/15/7c/32/157c328e-1716-531f-d5ca-a72098b9a8e0/mzaf_8361939708762635801.plus.aac.p.m4a"],["逗阵兄弟（与卢广仲）", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/11/bf/47/11bf47c6-2841-7dba-40ab-3ad4c8d42f86/mzaf_4598370408471005766.plus.aac.p.m4a"],["真爱等一下（与蔡健雅）", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/97/02/d3/9702d3c8-5e08-3445-48af-b1de33b86af9/mzaf_13006479229973694826.plus.aac.p.m4a"],["好好说再见（与关诗敏）", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/23/7e/dc/237edc9d-ebb3-6b42-4863-96dd33898b61/mzaf_15729516872923795317.plus.aac.p.m4a"],["上爱唱的歌", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/90/22/02/90220269-e46d-bc7a-461d-bd5c394fa86f/mzaf_10536382270548837646.plus.aac.p.m4a"],["那个女孩（与卢广仲）", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/3c/1a/a43c1a61-00bd-e327-08b3-ac4c0d8592c6/mzaf_3122756512020579123.plus.aac.p.m4a"],["The Promise", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/56/bf/4a/56bf4a47-998f-1bf6-bc14-49452076ec46/mzaf_376875867878752501.plus.aac.p.m4a"],["因为爱", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/aa/8c/cd/aa8ccd54-e1ea-9bce-a427-44e7e26388a8/mzaf_3490421796971466316.plus.aac.p.m4a"],["小小的你", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bb/fd/7e/bbfd7e3e-11a8-e88e-61ee-6011bc7fd8ce/mzaf_13579300024964791018.plus.aac.p.m4a"],["All for Joy（与关诗敏）", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/36/16/df/3616df56-04d2-5ad9-f031-8059603a872d/mzaf_14718465896178486650.plus.aac.p.m4a"],["逗阵兄弟（独唱版）", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/58/ac/ec58acef-7d1b-7344-5421-6306ee2685b3/mzaf_14022916295398508665.plus.aac.p.m4a"]]},
+a2025:{title:"STUPID POP SONGS",year:"2025",cover:"assets/cover-2025.jpg",intro:"隔了十二年的第八张，十五首歌。先行单曲《星心》《活该》《全世界会唱的歌》这次收齐，和 A-Lin 合唱《Lonely is the Night》。标题自嘲是「愚蠢的流行歌」——写了二十八年，他还是在写流行歌。",tracks:[["Stupid Pop Song", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fb/eb/c1/fbebc11b-7d93-af92-30a9-7a096c217835/mzaf_15949599175010070612.plus.aac.p.m4a"],["Moonchild", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0d/dc/46/0ddc46f3-5d50-d666-d411-843a48787282/mzaf_8343584532018823888.plus.aac.p.m4a"],["星心", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/10/17/98/101798be-8896-bb69-592d-b48a010b3772/mzaf_6843867016049899120.plus.aac.p.m4a"],["一点点", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/43/63/c6/4363c6b1-433c-8ccd-cb87-43755ee1c6a1/mzaf_11230909463388601713.plus.aac.p.m4a"],["路上", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/38/4f/04/384f0458-1c6c-29b0-efcc-debb637383aa/mzaf_3968299650761566034.plus.aac.p.m4a"],["半晴天", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/05/21/41/05214114-e41a-03ce-4155-563108e2de22/mzaf_2492102848662620638.plus.aac.p.m4a"],["活该", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0f/0e/c2/0f0ec2d3-1fd6-f801-6479-a682b213ddbd/mzaf_12639373392459588707.plus.aac.p.m4a"],["In the Morning", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/71/52/6f/71526f69-1963-504d-3917-d72e5c79adeb/mzaf_6414815425488586854.plus.aac.p.m4a"],["微尘", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/56/27/b5/5627b5ec-6859-65fc-1bb4-5004dcf64103/mzaf_1486501271806104960.plus.aac.p.m4a"],["千言万语", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bf/a4/cc/bfa4cc64-ec9f-a4c7-97ea-bf40ed510033/mzaf_1955663533217979000.plus.aac.p.m4a"],["Lonely is the Night（与 A-Lin）", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b3/bb/3f/b3bb3f52-a149-2759-a095-81caea3580ba/mzaf_17575812332460447540.plus.aac.p.m4a"],["陪你", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/80/4d/f0804d66-f298-221d-d058-91f1574a2f38/mzaf_16871783670057045591.plus.aac.p.m4a"],["让爱再继续", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/3b/8f/c03b8f9d-764e-970f-921c-51a876d3b92e/mzaf_1467388307278718017.plus.aac.p.m4a"],["全世界会唱的歌", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c0/56/22/c05622a4-661b-6159-6abd-3c7bcfcd3f24/mzaf_17705670419678828541.plus.aac.p.m4a"],["Do I Do I (reprise)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/69/22/58/69225897-aa5d-4b9d-ffe8-aa75ec461b5d/mzaf_13880169136058835237.plus.aac.p.m4a"]]},
+yuelu:{title:"乐之路",year:"2003",cover:"assets/cover-2003-yueluzhi.jpg",intro:"双 CD 精选，新歌《寂寞的季节》成了现场固定曲目；后半张收了 Demo 与不同版本，像把工作带也一起交出来。",tracks:[["今天没回家", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/56/f7/2f/56f72f17-b277-77be-e5be-dee2e816c039/mzaf_3856590412588976750.plus.aac.p.m4a"],["王八蛋", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/02/46/44024631-be47-3094-71aa-f5fac05b63c8/mzaf_9045088400896687510.plus.aac.p.m4a"],["普通朋友", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4a/26/8d/4a268d26-12a1-279b-9826-471ddfbe44de/mzaf_7621539899604236713.plus.aac.p.m4a"],["小镇姑娘", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5e/38/90/5e389007-0400-966e-1bed-888ebe61ffb3/mzaf_4892176349745453306.plus.aac.p.m4a"],["沙滩", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3d/fb/22/3dfb22a2-7772-197a-daff-8b6c746e3a0b/mzaf_15556756218264295500.plus.aac.p.m4a"],["飞机场的 10:30", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ce/0b/1f/ce0b1fd5-50aa-aed6-3913-22b48061e446/mzaf_9091378673628717773.plus.aac.p.m4a"],["My Anata", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1a/54/6e/1a546ed9-9e38-9f81-dfec-198778cf8c9c/mzaf_1225484751193043222.plus.aac.p.m4a"],["我喜欢", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5b/ed/4a/5bed4a69-8090-49e7-a37e-a7046c61d3eb/mzaf_9854509994967553384.plus.aac.p.m4a"],["天天", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9b/fc/b7/9bfcb7e2-7402-e188-efee-2a8eb6159634/mzaf_9205657703183132100.plus.aac.p.m4a"],["Melody", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/77/a3/ee/77a3eebc-a876-c185-442d-b593c164c5d2/mzaf_10101944616601671679.plus.aac.p.m4a"],["找自己", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/36/13/cb/3613cb75-9f16-730f-6f72-b9e444da1c16/mzaf_3564715707088548501.plus.aac.p.m4a"],["寂寞的季节", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0b/32/11/0b3211ab-a7e7-ffa8-b12e-716836bcc5f5/mzaf_16087280212447962050.plus.aac.p.m4a"],["黑色柳丁", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fa/01/a1/fa01a16b-09c2-df60-1764-e46c8b36573d/mzaf_11621494373269322446.plus.aac.p.m4a"],["爱，很简单", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e0/68/dc/e068dcdd-488b-7373-907c-ca411056c209/mzaf_4255946765340416764.plus.aac.p.m4a"],["Runaway", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4e/6b/7f/4e6b7fe5-cc4c-90c3-aa8a-80c21b9bb7a6/mzaf_16741274787955171206.plus.aac.p.m4a"],["天天 (2003 Version)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/df/cb/44/dfcb44c4-d8c8-979f-e20d-6f6698452d77/mzaf_12636629125649968873.plus.aac.p.m4a"],["飞机场的 10:30 (Demo Version)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d9/97/58/d99758ea-4d6f-0dd8-3a05-7e80c5ca3f46/mzaf_11347192887902188017.plus.aac.p.m4a"],["黑色柳丁 (Demo Version)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a5/dc/24/a5dc24a7-e0dc-3fc5-7f03-049b5fcfcb65/mzaf_17334466406828350646.plus.aac.p.m4a"],["沙滩 (Acappella Version)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2a/a6/81/2aa681bc-2dad-3b57-edf1-0d179aa5f244/mzaf_9171075924900730268.plus.aac.p.m4a"],["我喜欢 (Ballad Version)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d6/9f/6f/d69f6f3f-8fcc-0e64-e15b-a3ee60642d4f/mzaf_5210977455252466557.plus.aac.p.m4a"],["沙滩 (Guitar Version)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6f/d7/02/6fd7028e-6c66-fb20-30f9-eb1496dab634/mzaf_13513196284638286396.plus.aac.p.m4a"],["普通朋友 (with Bruce Watson)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/dd/54/4e/dd544e7d-2221-f2f3-fbd3-da2759228478/mzaf_3796826574789858872.plus.aac.p.m4a"],["爱，很简单 (Demo Version)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6a/cc/57/6acc579a-292b-7e5d-3ee3-0dac6a13ef08/mzaf_13249949227959961770.plus.aac.p.m4a"]]},
+soul:{title:"Soul Power 现场",year:"2003",cover:"assets/cover-2003-soulpower.jpg",intro:"第一次大型巡演的现场录音，Talking 完整保留。出道六年，第一次开个人巡演，唱进香港红馆。",tracks:[["Overture（找自己）(Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/26/30/b7/2630b7ce-6959-b2bb-c595-1d27d7d214f3/mzaf_16082265730787517147.plus.aac.p.m4a"],["王八蛋 (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7c/40/64/7c40646c-5cb0-6966-6e9f-9da75babf5ea/mzaf_14501963712591409651.plus.aac.p.m4a"],["飞机场的 10:30 (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d9/f5/41/d9f54121-f450-085e-c729-92c12fae4781/mzaf_1587995512941306700.plus.aac.p.m4a"],["流沙 (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/04/ff/62/04ff62a0-4741-8461-101c-cad69d8b7797/mzaf_15568670109820034285.plus.aac.p.m4a"],["二十二 (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/19/06/e5/1906e57b-b1f1-d3fc-0602-32b36d076a07/mzaf_7468925823314637281.plus.aac.p.m4a"],["讨厌红楼梦 (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ee/32/7b/ee327b20-55dd-81c2-ecfb-584931dfa603/mzaf_6961059016044964281.plus.aac.p.m4a"],["Talking (The Power of Soul Power) (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/98/a2/83/98a28336-cbca-5aac-1e89-928aae868481/mzaf_6917321129650522843.plus.aac.p.m4a"],["Runaway (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/10/cb/ed/10cbed59-2deb-3dcb-364b-5615acaf378d/mzaf_14152641983996220279.plus.aac.p.m4a"],["组曲：望春风 / 夜来香 (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ef/7d/2f/ef7d2f88-23dc-7f1a-98d5-be0b5f6b70c8/mzaf_17069884822248534288.plus.aac.p.m4a"],["I'm O.K. (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4e/3d/b3/4e3db3bb-0303-e9f3-2c18-b6ba5f6f80d8/mzaf_7495211684327399282.plus.aac.p.m4a"],["黑色柳丁 (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3a/66/71/3a6671f6-46a6-9656-244b-bca0a947341b/mzaf_8460844001702253432.plus.aac.p.m4a"],["Angel (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8c/91/8b/8c918b04-ca36-1b82-6d9a-493ed79d90b7/mzaf_5218568864478504745.plus.aac.p.m4a"],["沙滩 / Somewhere Over The Rainbow (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/50/c0/3e/50c03ed0-f624-70b9-dcc7-53bd1da8e8c4/mzaf_10767848189192421669.plus.aac.p.m4a"],["寂寞的季节 (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/16/ee/23/16ee237a-79b3-9839-d261-ba3b63860a7f/mzaf_18051268424249408094.plus.aac.p.m4a"],["普通朋友 (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/20/44/a4/2044a4f3-ea17-328b-d4d2-9c1e63ade52a/mzaf_11876820272798860784.plus.aac.p.m4a"],["今天没回家 (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b7/0a/98/b70a989b-ede0-22b7-b069-7821228cb6e0/mzaf_9804134691934969192.plus.aac.p.m4a"],["Melody (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ed/3d/2c/ed3d2cbc-a7a6-984f-8885-debb8d242d72/mzaf_5890554965045745113.plus.aac.p.m4a"],["月亮代表谁的心 (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e1/79/47/e17947c5-1164-b914-ef18-f35036053a5f/mzaf_1331891910225208305.plus.aac.p.m4a"],["Talking (My Lips Are Dry…) (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/41/dc/cc/41dccc2d-9e6e-29ab-50e9-323a5aadb045/mzaf_14169812038667531220.plus.aac.p.m4a"],["天天 (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/40/48/17/40481723-3736-0084-9962-07950f06e719/mzaf_16139389399184494011.plus.aac.p.m4a"],["小镇姑娘 (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/27/2a/6f/272a6f5d-949c-f472-e0ef-2f4d191a4862/mzaf_7570748754624826613.plus.aac.p.m4a"],["宫保鸡丁 (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/32/c4/d7/32c4d7fe-a1a6-56e9-91ee-cf99d31fbec3/mzaf_2359454392128841057.plus.aac.p.m4a"],["My Anata (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6a/36/1a/6a361a45-17b4-91b5-641d-4fba994342eb/mzaf_11446192441260420934.plus.aac.p.m4a"],["找自己 (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/20/60/d2/2060d28b-718b-114d-798b-0c641a59881a/mzaf_190220078344984244.plus.aac.p.m4a"],["Talking (Soul Power and You) (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ed/b3/ed/edb3ed5d-f295-4b27-d31a-d0bd9fc8d81a/mzaf_2172263810512094246.plus.aac.p.m4a"],["Dear God (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/30/2a/ff/302affa1-7975-2b63-54ab-e0ea03a3216f/mzaf_15466883984358555728.plus.aac.p.m4a"],["Talking (Epilogue) (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d0/6c/ea/d06cea14-385c-ed0b-8c2c-297ae83b6f14/mzaf_9983838228078707722.plus.aac.p.m4a"],["爱，很简单 (Live)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/19/d6/58/19d65846-a63c-ee90-147d-c3558648757a/mzaf_1701624844270213177.plus.aac.p.m4a"]]},
+s2017a:{title:"黑色星期二",year:"2017",cover:"assets/single-2017-heise.jpg",intro:"出道二十年的单曲。",tracks:[["黑色星期二", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/28/b9/bd/28b9bd2c-ca8d-7708-3a83-51924824737a/mzaf_614876168486641500.plus.aac.p.m4a"]]},
+s2017b:{title:"Mars Baby",year:"2017",cover:"assets/single-2017-marsbaby.jpg",intro:"同年的第二支单曲。",tracks:[["Mars Baby", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ad/83/d9/ad83d9bd-e2a5-ae8c-a2ef-54b9c325a6b7/mzaf_13730168683746428245.plus.aac.p.m4a"]]},
+s2020:{title:"圣诞之吻",year:"2020",cover:"assets/single-2020-shengdan.jpg",intro:"圣诞节前发行的单曲。",tracks:[["圣诞之吻", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8f/6e/a8/8f6ea8c5-c7bc-bf7a-9fdf-6645e00683e9/mzaf_1827044733746329625.plus.aac.p.m4a"]]},
+s2023a:{title:"流沙 (Reimagined)",year:"2023",cover:"assets/single-2023-liusha.jpg",intro:"重唱 1997 年的《流沙》，编曲和唱法都换成现在的样子。",tracks:[["流沙 (Reimagined)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4c/ed/41/4ced41cf-ec2d-5fe5-627a-7958245d5603/mzaf_17004535619893248990.plus.aac.p.m4a"]]},
+s2023b:{title:"I'm OK (Reimagined)",year:"2023",cover:"assets/single-2023-imok.jpg",intro:"同年重唱《I'm OK》；新歌《全世界会唱的歌》《活该》也先行发行。",tracks:[["I'm OK (Reimagined)", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/75/40/5f/75405f70-8703-86d7-10c0-57196c81743b/mzaf_15204510317128990429.plus.aac.p.m4a"]]},
+s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"《星心》同年先行发行，巡演也在这年开跑。",tracks:[["小子", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c9/21/ee/c921ee02-f6ac-9de5-41a4-99d2aa4f4640/mzaf_9240856936706567445.plus.aac.p.m4a"]]},
+};
+  var COVER_ALBUM = {
+    "cover-1997.jpg":"a1997", "cover-1999.jpg":"a1999", "cover-2002.jpg":"a2002",
+    "cover-2005.jpg":"a2005", "cover-2006.jpg":"a2006", "cover-2009.jpg":"a2009",
+    "cover-2013.jpg":"a2013", "cover-2025.jpg":"a2025",
+    "cover-2003-yueluzhi.jpg":"yuelu", "cover-2003-soulpower.jpg":"soul",
+    "single-2017-heise.jpg":"s2017a", "single-2017-marsbaby.jpg":"s2017b",
+    "single-2020-shengdan.jpg":"s2020", "single-2023-liusha.jpg":"s2023a",
+    "single-2023-imok.jpg":"s2023b", "single-2024-xiaozi.jpg":"s2024"
   };
+  var PLAYLIST = [["a1997",3],["a1997",9],["a1999",2],["a1999",4],["a1999",10],["a1999",1],
+    ["a2002",0],["a2002",3],["a2002",7],["a2002",9],["a2005",3],["a2006",2],["a2006",9],
+    ["a2009",2],["a2025",0]];
 
-  var audio = document.getElementById("audio");
+  var audio = document.getElementById("audio"), audioNext = document.getElementById("audioNext");
   var room = document.getElementById("room"), roomBg = document.getElementById("roomBg"),
       sleeve = document.getElementById("sleeve"), sleeveImg = document.getElementById("sleeveImg"),
+      sleeveCover = document.getElementById("sleeveCover"), foldShade = document.getElementById("foldShade"),
       vinyl = document.getElementById("vinyl"), vinylLabel = document.getElementById("vinylLabel"),
       platter = document.getElementById("platter"), tonearm = document.getElementById("tonearm"),
+      roomAlbum = document.getElementById("roomAlbum"), roomYear = document.getElementById("roomYear"),
+      roomIntro = document.getElementById("roomIntro"), roomList = document.getElementById("roomList"),
+      rpScroll = document.getElementById("rpScroll"),
       roomTitle = document.getElementById("roomTitle"), roomSub = document.getElementById("roomSub"),
       roomBar = document.getElementById("roomBar"), roomToggle = document.getElementById("roomToggle"),
-      spAlbum = document.getElementById("spAlbum"), spTrack = document.getElementById("spTrack"),
+      spAlbum = document.getElementById("spAlbum"), spAlbum2 = document.getElementById("spAlbum2"),
+      spIntro = document.getElementById("spIntro"), spTracks = document.getElementById("spTracks"),
       spYear = document.getElementById("spYear"), roomHint = document.getElementById("roomHint"),
       disc = vinyl.querySelector(".vinyl-disc"), turntable = document.getElementById("turntable");
-  var cur = 0, state = "closed", timers = [], savedScroll = 0, originRect = null, fadeTimer = null;
+  var curAlbum = "a2002", curIdx = 0, state = "closed", timers = [], savedScroll = 0, originRect = null, fadeTimer = null;
   var ARM_REST = -78, ARM_START = -60, ARM_END = -40;
+  var roomPhase = "", armDeg = ARM_REST, audioFailed = false, resumeTimer = null, lastFocus = null;
+
+  function album(){ return ALBUMS[curAlbum]; }
+  function track(){ return album().tracks[curIdx]; }
+  function trackCount(){ return album().tracks.length; }
 
   var playlistEl = document.getElementById("playlist");
-  QUEUE.slice(0, 15).forEach(function(q, idx){
+  PLAYLIST.forEach(function(pair){
+    var a = ALBUMS[pair[0]];
     var li = document.createElement("li");
     var btn = document.createElement("button");
-    btn.setAttribute("data-t", String(idx));
-    var pn = document.createElement("span"); pn.className = "pn"; pn.textContent = q.t;
-    var pa = document.createElement("span"); pa.className = "pa"; pa.textContent = q.a;
+    btn.setAttribute("data-album", pair[0]);
+    btn.setAttribute("data-idx", String(pair[1]));
+    var pn = document.createElement("span"); pn.className = "pn"; pn.textContent = a.tracks[pair[1]][0];
+    var pa = document.createElement("span"); pa.className = "pa"; pa.textContent = a.title + " · " + a.year;
     btn.appendChild(pn); btn.appendChild(pa); li.appendChild(btn);
     playlistEl.appendChild(li);
   });
 
-  var roomPhase = "", armDeg = ARM_REST, audioFailed = false, resumeTimer = null, lastFocus = null;
   var spinAngle = 0, spinSpeed = 0, spinTarget = 0, spinRaf = null, spinT = 0;
   function spinLoop(t){
     var dt = Math.min(50, t - spinT || 16); spinT = t;
@@ -942,8 +1096,7 @@
   }
   function setSpin(on){
     spinTarget = on && !reduced ? 200 : 0;
-    if (spinTarget > 0 && !spinRaf){ spinT = performance.now(); spinRaf = requestAnimationFrame(spinLoop); }
-    else if (!spinTarget && spinSpeed > .6 && !spinRaf){ spinT = performance.now(); spinRaf = requestAnimationFrame(spinLoop); }
+    if (!spinRaf && (spinTarget > 0 || spinSpeed > .6)){ spinT = performance.now(); spinRaf = requestAnimationFrame(spinLoop); }
   }
   function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
   function clearTimers(){ timers.forEach(clearTimeout); timers = []; if (fadeTimer){ clearInterval(fadeTimer); fadeTimer = null; } if (resumeTimer){ clearTimeout(resumeTimer); resumeTimer = null; } }
@@ -951,24 +1104,88 @@
     roomPhase = p;
     room.className = "room open" + (p ? " phase-" + p : "");
   }
-  function albumParts(q){
-    var parts = q.a.split(" · ");
-    return { album: parts[0], year: parts[1] || "" };
-  }
   function showHint(msg){ roomHint.textContent = msg; roomHint.hidden = false; }
   function hideHint(){ roomHint.hidden = true; roomHint.textContent = ""; }
-  function dress(idx){
-    cur = idx;
-    var q = QUEUE[cur], ap = albumParts(q);
-    roomBg.src = q.c; sleeveImg.src = q.c; vinylLabel.src = q.c;
-    spAlbum.textContent = ap.album;
-    spTrack.textContent = q.t;
-    spYear.textContent = ap.year;
-    roomTitle.textContent = q.t;
-    roomSub.textContent = q.a + " · 30 秒试听";
+
+  function openAngle(){ return window.innerWidth < 1024 ? -112 : -128; }
+  function flipCover(open){
+    var OA = openAngle();
+    sleeveCover.getAnimations().forEach(function(a){ a.cancel(); });
+    foldShade.getAnimations().forEach(function(a){ a.cancel(); });
+    if (reduced){
+      sleeveCover.style.transform = open ? "rotateY(" + OA + "deg)" : "";
+      foldShade.style.opacity = "0";
+      return;
+    }
+    if (open){
+      sleeveCover.animate([
+        { transform: "rotateY(0deg) skewY(0deg)", offset: 0 },
+        { transform: "rotateY(-58deg) skewY(-1.8deg)", offset: .42 },
+        { transform: "rotateY(" + (OA + 14) + "deg) skewY(-.7deg)", offset: .72 },
+        { transform: "rotateY(" + (OA - 4) + "deg) skewY(.6deg)", offset: .88 },
+        { transform: "rotateY(" + OA + "deg) skewY(0deg)", offset: 1 }
+      ], { duration: 1080, easing: "cubic-bezier(.34,.72,.22,1)", fill: "forwards" });
+      foldShade.animate([
+        { opacity: 0 }, { opacity: .85, offset: .45 }, { opacity: 0 }
+      ], { duration: 1080, easing: "ease-in-out", fill: "forwards" });
+    } else {
+      sleeveCover.animate([
+        { transform: "rotateY(" + OA + "deg) skewY(0deg)", offset: 0 },
+        { transform: "rotateY(-64deg) skewY(1.4deg)", offset: .5 },
+        { transform: "rotateY(-6deg) skewY(-.5deg)", offset: .86 },
+        { transform: "rotateY(0deg) skewY(0deg)", offset: 1 }
+      ], { duration: 860, easing: "cubic-bezier(.4,.7,.3,1)", fill: "forwards" });
+      foldShade.animate([
+        { opacity: 0 }, { opacity: .7, offset: .5 }, { opacity: 0 }
+      ], { duration: 860, easing: "ease-in-out", fill: "forwards" });
+    }
+  }
+
+  function dressAlbum(key){
+    curAlbum = key;
+    var a = album();
+    roomBg.src = a.cover; sleeveImg.src = a.cover; vinylLabel.src = a.cover;
+    spAlbum.textContent = a.title;
+    spAlbum2.textContent = a.title;
+    spIntro.textContent = a.intro;
+    spYear.textContent = a.year;
+    spTracks.className = "sp-tracks" + (a.tracks.length > 14 ? " many" : "");
+    spTracks.innerHTML = "";
+    a.tracks.forEach(function(t){
+      var li = document.createElement("li"); li.textContent = t[0];
+      spTracks.appendChild(li);
+    });
+    roomAlbum.textContent = a.title;
+    roomYear.textContent = a.year;
+    roomIntro.textContent = a.intro;
+    roomList.innerHTML = "";
+    a.tracks.forEach(function(t, i){
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.textContent = t[0];
+      btn.addEventListener("click", function(){ changeTrack(i); });
+      li.appendChild(btn);
+      roomList.appendChild(li);
+    });
+    hideHint();
+  }
+  function setTrack(idx){
+    curIdx = ((idx % trackCount()) + trackCount()) % trackCount();
+    var a = album();
+    roomTitle.textContent = track()[0];
+    roomSub.textContent = a.title + " · " + a.year + " · " + (curIdx + 1) + " / " + trackCount() + " · 30 秒试听";
     roomBar.style.width = "0%";
     roomToggle.textContent = "暂停";
-    hideHint();
+    Array.prototype.forEach.call(roomList.children, function(li, i){
+      li.classList.toggle("now", i === curIdx);
+    });
+    Array.prototype.forEach.call(spTracks.children, function(li, i){
+      li.classList.toggle("now", i === curIdx);
+    });
+    var nowLi = roomList.children[curIdx];
+    if (curIdx === 0) rpScroll.scrollTop = 0;
+    else if (nowLi && nowLi.scrollIntoView) nowLi.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+    syncRows();
   }
   function sleeveRect(){ return sleeve.getBoundingClientRect(); }
   function placeVinylAtSleeve(){
@@ -1000,8 +1217,13 @@
   function loadAudio(){
     audioFailed = false;
     audio.preload = "auto";
-    audio.src = QUEUE[cur].u;
+    audio.src = track()[1];
     audio.load();
+    var nxt = album().tracks[(curIdx + 1) % trackCount()];
+    if (nxt && nxt[1] !== track()[1]){
+      audioNext.preload = "auto";
+      if (audioNext.getAttribute("src") !== nxt[1]){ audioNext.src = nxt[1]; audioNext.load(); }
+    }
   }
   function failAudio(){
     if (state === "closed" || state === "closing") return;
@@ -1035,26 +1257,29 @@
     var d = audio.duration || 30;
     return ARM_START + (ARM_END - ARM_START) * Math.min(1, audio.currentTime / d);
   }
-  function dropNeedle(){
+  function dropNeedle(delay){
     if (audioFailed){ failAudio(); return; }
     tonearm.classList.remove("lifted");
     armSwing(progressDeg());
     setSpin(true);
-    later(startAudio, reduced ? 0 : 950);
+    later(startAudio, reduced ? 0 : (delay == null ? 880 : delay));
   }
 
-  function openRoom(idx, fromEl){
+  function openRoom(key, idx, fromEl){
     if (state !== "closed") return;
     state = "opening";
     savedScroll = window.scrollY;
     lastFocus = fromEl || null;
     originRect = fromEl ? fromEl.getBoundingClientRect() : null;
-    dress(idx);
+    dressAlbum(key);
+    setTrack(idx || 0);
     loadAudio();
     document.body.classList.add("locked");
     room.setAttribute("aria-hidden", "false");
     vinyl.className = "vinyl"; vinyl.style.opacity = "0"; vinyl.style.transform = "";
     vinyl.getAnimations().forEach(function(a){ a.cancel(); });
+    sleeveCover.getAnimations().forEach(function(a){ a.cancel(); });
+    sleeveCover.style.transform = "";
     tonearm.classList.remove("lifted");
     armSwing(ARM_REST);
     setPhase("");
@@ -1071,11 +1296,12 @@
     if (room.focus) room.focus({ preventScroll: true });
     requestAnimationFrame(function(){ requestAnimationFrame(function(){
       sleeve.style.transition = "transform .85s cubic-bezier(.24,1.14,.34,1),opacity 1.1s ease";
-      sleeve.style.transform = "rotateY(-7deg) rotateX(2deg)";
+      sleeve.style.transform = "rotateY(10deg) rotateX(2deg)";
       if (reduced){ finishOpen(); return; }
       later(function(){
         sleeve.style.opacity = "";
         setPhase("open");
+        flipCover(true);
         vinyl.style.transition = "opacity .5s ease .45s";
         vinyl.style.opacity = "1";
       }, 880);
@@ -1087,7 +1313,7 @@
           { transform: "translate(" + (out * .12) + "px," + (-out * .02) + "px) rotate(-1deg)", offset: .2 },
           { transform: "translate(" + out + "px," + (-out * .14) + "px) rotate(-7deg)", offset: 1 }
         ], { duration: 980, easing: "cubic-bezier(.45,.05,.3,1)", fill: "forwards" });
-      }, 1720);
+      }, 1980);
       later(function(){
         setPhase("extracted");
         var t = platterTarget(), out = outDist();
@@ -1096,7 +1322,7 @@
           { transform: "translate(" + (t.dx * .55) + "px," + (t.dy * .5 - 72) + "px) rotate(-16deg) scale(" + ((1 + t.scale) / 2) + ")", offset: .55 },
           { transform: "translate(" + t.dx + "px," + t.dy + "px) rotate(0deg) scale(" + t.scale + ") scaleY(.97)", offset: 1 }
         ], { duration: 1020, easing: "cubic-bezier(.32,.72,.24,1)", fill: "forwards" });
-      }, 2740);
+      }, 3000);
       later(function(){
         vinyl.classList.add("on-platter", "spinning");
         setPhase("playing");
@@ -1107,10 +1333,11 @@
         ], { duration: 540, easing: "ease-out" });
         state = "playing";
         dropNeedle();
-      }, 3800);
+      }, 4060);
     }); });
   }
   function finishOpen(){
+    flipCover(true);
     setPhase("playing");
     placeVinylAtSleeve();
     var t = platterTarget();
@@ -1148,9 +1375,9 @@
     if (phase === "" || phase === "open"){
       vinyl.style.transition = "opacity .3s ease";
       vinyl.style.opacity = "0";
-      later(function(){ setPhase(""); }, 140);
-      later(flySleeveBack, 820);
-      later(endClose, 1720);
+      later(function(){ setPhase(""); flipCover(false); }, 140);
+      later(flySleeveBack, 1080);
+      later(endClose, 1980);
       return;
     }
     var curT = window.getComputedStyle(vinyl).transform;
@@ -1177,9 +1404,10 @@
       vinyl.style.transition = "opacity .35s ease";
       vinyl.style.opacity = "0";
       setPhase("");
+      flipCover(false);
     }, 2060);
-    later(flySleeveBack, 2720);
-    later(endClose, 3620);
+    later(flySleeveBack, 2980);
+    later(endClose, 3880);
   }
   function endClose(){
     clearTimers();
@@ -1195,40 +1423,28 @@
     syncRows();
   }
 
-  function nextTrack(){
+  function changeTrack(idx){
     if (state !== "playing") return;
     state = "changing";
-    var nxt = cur < 14 ? cur + 1 : 0;
-    fadeAudio(0, function(){ audio.pause(); });
-    setSpin(false);
-    tonearm.classList.remove("lifted");
-    armSwing(ARM_REST);
     hideHint();
-    if (reduced){ dress(nxt); loadAudio(); state = "playing"; dropNeedle(); syncRows(); return; }
+    fadeAudio(0);
+    tonearm.classList.add("lifted");
+    armSwing(ARM_START);
+    setSpin(true);
+    if (reduced){
+      audio.pause(); setTrack(idx); loadAudio(); state = "playing"; dropNeedle(0); return;
+    }
     later(function(){
-      var t = platterTarget();
-      vinyl.animate([
-        { transform: "translate(" + t.dx + "px," + t.dy + "px) scale(" + t.scale + ") scaleY(.97)", opacity: 1 },
-        { transform: "translate(" + t.dx + "px," + (t.dy - 84) + "px) scale(" + (t.scale * 1.04) + ")", opacity: 0 }
-      ], { duration: 720, easing: "cubic-bezier(.34,.72,.24,1)", fill: "forwards" });
-    }, 620);
-    later(function(){
-      dress(nxt);
+      audio.pause();
+      setTrack(idx);
       loadAudio();
-      placeVinylAtSleeve();
-      var t = platterTarget();
-      vinyl.classList.remove("paused");
-      vinyl.animate([
-        { transform: "translate(" + t.dx + "px," + (t.dy - 84) + "px) scale(" + (t.scale * 1.04) + ")", opacity: 0 },
-        { transform: "translate(" + t.dx + "px," + t.dy + "px) scale(" + t.scale + ") scaleY(.97)", opacity: 1 }
-      ], { duration: 780, easing: "cubic-bezier(.3,.8,.3,1.12)", fill: "forwards" });
-    }, 1380);
-    later(function(){
       state = "playing";
-      dropNeedle();
+      dropNeedle(620);
       syncRows();
-    }, 2220);
+    }, 680);
   }
+  function nextTrack(){ changeTrack(curIdx + 1); }
+  function prevTrack(){ changeTrack(curIdx - 1); }
 
   function togglePlay(){
     if (state !== "playing") return;
@@ -1260,30 +1476,34 @@
   }
 
   function syncRows(){
-    document.querySelectorAll("[data-t]").forEach(function(btn){
+    document.querySelectorAll("[data-album]").forEach(function(btn){
       var li = btn.closest("li");
-      if (li) li.classList.toggle("playing", Number(btn.getAttribute("data-t")) === cur && state !== "closed" && !audio.paused);
+      if (li) li.classList.toggle("playing",
+        btn.getAttribute("data-album") === curAlbum &&
+        Number(btn.getAttribute("data-idx")) === curIdx &&
+        state !== "closed" && !audio.paused);
     });
   }
 
-  document.querySelectorAll("[data-t]").forEach(function(btn){
+  document.querySelectorAll("[data-album]").forEach(function(btn){
     btn.addEventListener("click", function(){
-      openRoom(Number(btn.getAttribute("data-t")), btn);
+      openRoom(btn.getAttribute("data-album"), Number(btn.getAttribute("data-idx")), btn);
     });
   });
   document.querySelectorAll("img.cover, .hero-eye, .finale .eye").forEach(function(img){
     var file = (img.getAttribute("src") || "").split("/").pop();
-    if (!(file in COVER_TRACK)) return;
+    if (!(file in COVER_ALBUM)) return;
     img.setAttribute("role", "button");
     img.setAttribute("tabindex", "0");
-    img.setAttribute("aria-label", "播放《" + albumParts(QUEUE[COVER_TRACK[file]]).album + "》");
-    img.addEventListener("click", function(){ openRoom(COVER_TRACK[file], img); });
+    img.setAttribute("aria-label", "播放《" + ALBUMS[COVER_ALBUM[file]].title + "》");
+    img.addEventListener("click", function(){ openRoom(COVER_ALBUM[file], 0, img); });
     img.addEventListener("keydown", function(e){
-      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openRoom(COVER_TRACK[file], img); }
+      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openRoom(COVER_ALBUM[file], 0, img); }
     });
   });
   document.getElementById("roomClose").addEventListener("click", closeRoom);
   document.getElementById("roomNext").addEventListener("click", nextTrack);
+  document.getElementById("roomPrev").addEventListener("click", prevTrack);
   roomToggle.addEventListener("click", togglePlay);
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape" && state !== "closed"){ closeRoom(); return; }
@@ -1313,6 +1533,7 @@
     }
   });
 })();
+
 </script>
 </body>
 </html>
