@@ -207,7 +207,9 @@
 
   /* ---------- listening room ---------- */
   body.locked{overflow:hidden}
-  .room{position:fixed;inset:0;z-index:90;visibility:hidden;opacity:0;transition:opacity .7s ease,visibility .7s}
+  .room{position:fixed;inset:0;z-index:90;visibility:hidden;opacity:0;transition:opacity .7s ease,visibility .7s;overscroll-behavior:none}
+  .flip-clone{position:fixed;left:0;top:0;z-index:95;pointer-events:none;transform-origin:0 0;will-change:transform,opacity;overflow:hidden}
+  .flip-clone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .room.open{visibility:visible;opacity:1}
   .room-bg{position:absolute;inset:-4%;overflow:hidden}
   .room-bg img{width:100%;height:100%;object-fit:cover;filter:blur(46px) saturate(.68) brightness(.5);transform:scale(1.15);transition:opacity .8s ease}
@@ -228,7 +230,7 @@
   .room.show-panel .room-panel{opacity:1;transform:none;pointer-events:auto}
   .rp-album{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.6vw,30px);line-height:1.3}
   .rp-year{font-family:var(--cond);letter-spacing:.34em;font-size:12px;color:var(--muted);margin-top:6px}
-  .rp-scroll{flex:1;overflow-y:auto;min-height:0;margin-top:16px;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(195,194,186,.35) transparent}
+  .rp-scroll{flex:1;overflow-y:auto;min-height:0;margin-top:16px;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(195,194,186,.35) transparent;overscroll-behavior:contain}
   .rp-intro{font-size:14px;line-height:1.95;color:var(--ink2);text-wrap:pretty}
   .rp-list{list-style:none;counter-reset:rp;margin-top:20px}
   .rp-list li{counter-increment:rp;border-bottom:1px solid rgba(195,194,186,.08)}
@@ -258,7 +260,7 @@
   .room-close:hover{color:var(--amber)}
 
   @media (max-width:1023px){
-    .room-panel{left:0;right:0;top:auto;bottom:0;width:auto;height:46svh;padding:14px 22px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    .room-panel{left:0;right:0;top:auto;bottom:0;width:auto;height:42svh;padding:14px 22px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
       background:linear-gradient(to top,rgba(6,16,15,.88),rgba(6,16,15,.62) 72%,transparent);
       transform:translateY(18px)}
     .rp-album{font-size:21px}
@@ -271,7 +273,9 @@
     .room-btns{margin-top:2px}
   }
   @media (max-height:540px) and (min-width:760px){
-    .room-panel{width:300px;padding-top:52px}
+    .room-panel{left:auto;right:0;top:0;bottom:0;width:300px;height:auto;padding:52px 22px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      background:linear-gradient(to left,rgba(6,16,15,.78),rgba(6,16,15,.45) 78%,transparent);
+      transform:translateX(18px)}
     .rp-album{font-size:20px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -843,7 +847,7 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
       rpScroll = document.getElementById("rpScroll"),
       roomTitle = document.getElementById("roomTitle"), roomSub = document.getElementById("roomSub"),
       roomBar = document.getElementById("roomBar"), roomToggle = document.getElementById("roomToggle"),
-      roomHint = document.getElementById("roomHint");
+      roomHint = document.getElementById("roomHint"), roomPanel = document.getElementById("roomPanel");
   var curAlbum = "a2002", curIdx = 0, state = "closed", timers = [], savedScroll = 0;
   var audioFailed = false, resumeTimer = null, lastFocus = null, fadeTimer = null;
 
@@ -881,8 +885,16 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
      One master timeline T (0..1) poses camera, sleeve, gatefold,
      paper, vinyl and tonearm. Closing plays T backwards, so a
      mid-animation close reverses from the exact current frame. */
-  var T = 0, Tdir = 0, TDUR = 5.4, rafId = null, lastNow = 0;
+  var T = 0, Tdir = 0, TDUR = 5.1, rafId = null, lastNow = 0;
   var G = null, threeState = "idle"; /* idle | loading | ready | failed */
+  var contextLost = false, dressedKey = null, dressFontsOk = false, fontsReady = false;
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){
+    fontsReady = true;
+    if (dressedKey && !dressFontsOk){
+      if (state !== "closed") dressSceneSteps(dressedKey, null, true);
+      else dressedKey = null;
+    }
+  }); else fontsReady = true;
   var spinAngle = 0, spinSpeed = 0, vinylAngle = 0;
   var armMode = "timeline"; /* timeline | play | manual */
   var armCur = { swing: 0, lift: 0 }, armTgt = { swing: 0, lift: 0 };
@@ -906,7 +918,7 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
   function tex(c, srgb){
     var t = new THREE.CanvasTexture(c);
     if (srgb !== false) t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = G ? Math.min(8, G.renderer.capabilities.getMaxAnisotropy()) : 4;
+    t.anisotropy = G ? Math.min(16, G.renderer.capabilities.getMaxAnisotropy()) : 4;
     return t;
   }
   function speckle(ctx, w, h, n, alpha){
@@ -1023,7 +1035,8 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     lines.slice(0, 9).forEach(function(ln, i){ x.fillText(ln, 92, ty + 92 + i * 74); });
     return c;
   }
-  function innerRightCanvas(a, nowIdx){
+  var innerDotPos = [];
+  function innerRightCanvas(a){
     var c = cnv(1024, 1024), x = c.getContext("2d");
     pageBg(x);
     var spine = x.createLinearGradient(0, 0, 150, 0);
@@ -1034,25 +1047,26 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     x.fillStyle = "#e0a23f"; x.fillRect(96, 156, 58, 4);
     var n = a.tracks.length, twoCol = n > 14;
     var rows = twoCol ? Math.ceil(n / 2) : n;
-    var lh = Math.min(64, 760 / rows), fs = lh > 52 ? 37 : 31;
+    var lh = Math.min(56, 680 / rows), fs = lh > 50 ? 37 : 31;
     x.font = "300 " + fs + "px 'Noto Sans SC', sans-serif";
+    innerDotPos = [];
     a.tracks.forEach(function(t, i){
       var col = twoCol && i >= rows ? 1 : 0, row = twoCol ? i % rows : i;
       var px = 92 + col * 452, py = 238 + row * lh;
-      var now = i === nowIdx;
-      x.fillStyle = now ? "#e0a23f" : "#7d8078";
+      x.fillStyle = "#7d8078";
       x.font = "500 " + (fs - 9) + "px Oswald, sans-serif";
       x.fillText((i + 1 < 10 ? "0" : "") + (i + 1), px, py);
-      x.fillStyle = now ? "#e0a23f" : "#c9c6ba";
-      x.font = (now ? "500 " : "300 ") + fs + "px 'Noto Sans SC', sans-serif";
+      x.fillStyle = "#c9c6ba";
+      x.font = "300 " + fs + "px 'Noto Sans SC', sans-serif";
       var name = t[0], maxW = twoCol ? 352 : 760;
       while (name.length > 2 && x.measureText(name).width > maxW) name = name.slice(0, -1);
       if (name !== t[0]) name += "…";
       x.fillText(name, px + 56, py);
-      if (now){
-        x.beginPath(); x.arc(px + 56 + x.measureText(name).width + 26, py - fs * .34, 7, 0, Math.PI * 2);
-        x.fillStyle = "#e0a23f"; x.fill();
-      }
+      /* now-playing dot is a separate mesh; record where it belongs */
+      innerDotPos.push([
+        ((px + 56 + x.measureText(name).width + 26) / 1024 - .5) * 0.315,
+        (.5 - (py - fs * .34) / 1024) * 0.315
+      ]);
     });
     x.fillStyle = "#8b8d84"; x.font = "500 27px Oswald, sans-serif";
     x.fillText(a.year, 92, 952);
@@ -1072,15 +1086,15 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
   function paperCanvas(){
     var c = cnv(768, 768), x = c.getContext("2d");
     var g = x.createLinearGradient(0, 0, 768, 768);
-    g.addColorStop(0, "#c9b995"); g.addColorStop(.55, "#b7a37e"); g.addColorStop(1, "#97835f");
+    g.addColorStop(0, "#8f7a58"); g.addColorStop(.55, "#7d6a4c"); g.addColorStop(1, "#66553c");
     x.fillStyle = g; x.fillRect(0, 0, 768, 768);
     speckle(x, 768, 768, 7000, .06);
     x.strokeStyle = "rgba(110,96,66,.35)"; x.lineWidth = 2;
     x.strokeRect(14, 14, 740, 740);
-    var hole = x.createRadialGradient(384, 384, 90, 384, 384, 150);
-    hole.addColorStop(0, "#17191a"); hole.addColorStop(.82, "#1d1f20"); hole.addColorStop(1, "rgba(60,52,36,.0)");
-    x.fillStyle = hole;
+    /* real die-cut hole (alpha cutout) so the label shows through */
+    x.globalCompositeOperation = "destination-out";
     x.beginPath(); x.arc(384, 384, 148, 0, Math.PI * 2); x.fill();
+    x.globalCompositeOperation = "source-over";
     x.strokeStyle = "rgba(90,78,52,.55)"; x.lineWidth = 3;
     x.beginPath(); x.arc(384, 384, 148, 0, Math.PI * 2); x.stroke();
     x.fillStyle = "rgba(70,60,40,.75)";
@@ -1120,6 +1134,7 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
 
   /* ---------- scene build (real dimensions, meters) ---------- */
   var DECK_POS = null, SPINDLE_L = null, PIVOT_L = null, ARM_L = 0.242;
+  var LAYOUT = { sleeveX: -0.275, sleeveZ: -0.17, deckX: 0.17, deckZ: 0.05, targetX: -0.07, targetZ: -0.01 };
   var PLATE_Y = 0.083, VINYL_Y = 0.1075, ARM_Y = 0.136;
 
   function std(o){ return new THREE.MeshStandardMaterial(o); }
@@ -1141,15 +1156,41 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
   function buildScene(){
     var mobile = Math.min(window.innerWidth, window.innerHeight) < 760;
     var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.75 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.75 : 1.5));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.14;
     room3d.appendChild(renderer.domElement);
+    renderer.domElement.addEventListener("webglcontextlost", function(e){
+      e.preventDefault();
+      contextLost = true;
+      removeClone();
+      flipMode = 0;
+      room3d.style.opacity = "0";
+      if (state !== "closed"){
+        room.classList.add("show-panel");
+        room.style.transition = ""; room.style.opacity = "";
+        showHint("画面中断了，音乐继续。");
+        if (state === "opening"){ state = "playing"; Tdir = 0; startAudio(); }
+      }
+    });
+    renderer.domElement.addEventListener("webglcontextrestored", function(){
+      contextLost = false;
+      var old = G && G.renderer.domElement;
+      G = null; dressedKey = null;
+      try { buildScene(); } catch (err){ G = null; }
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      if (G){
+        hideHint();
+        dressSceneSteps(curAlbum, null, true);
+        resizeScene();
+        if (state !== "closed"){ room3d.style.opacity = "1"; startLoop(); }
+      }
+    });
 
     var scene = new THREE.Scene();
-    var camera = new THREE.PerspectiveCamera(36, 1, 0.05, 12);
+    var camera = new THREE.PerspectiveCamera(36, 1, 0.1, 9);
     var pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
     if ("environmentIntensity" in scene) scene.environmentIntensity = 0.5;
@@ -1163,7 +1204,7 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     key.shadow.camera.left = -0.95; key.shadow.camera.right = 0.95;
     key.shadow.camera.top = 0.95; key.shadow.camera.bottom = -0.95;
     key.shadow.camera.near = 0.2; key.shadow.camera.far = 4.5;
-    key.shadow.bias = -0.0002; key.shadow.normalBias = 0.008; key.shadow.radius = 5;
+    key.shadow.bias = -0.00015; key.shadow.normalBias = 0.0035; key.shadow.radius = 4;
     key.target.position.set(-0.05, 0.05, 0);
     scene.add(key); scene.add(key.target);
     var rim = new THREE.DirectionalLight(0xffab52, 1.5);
@@ -1173,6 +1214,9 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     var glow = new THREE.PointLight(0xffc37a, 0.55, 1.6, 1.8);
     glow.position.set(-0.55, 0.5, 0.42); scene.add(glow);
 
+    LAYOUT = mobile
+      ? { sleeveX: -0.20, sleeveZ: -0.19, deckX: 0.09, deckZ: 0.10, targetX: -0.02, targetZ: 0.0 }
+      : { sleeveX: -0.275, sleeveZ: -0.17, deckX: 0.17, deckZ: 0.05, targetX: -0.07, targetZ: -0.01 };
     G = { renderer: renderer, scene: scene, camera: camera, mobile: mobile,
           coverTex: {}, coverImg: {}, mats: {} };
     var M = G.mats;
@@ -1205,7 +1249,7 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
   function buildDeck(){
     var M = G.mats;
     var deck = new THREE.Group();
-    deck.position.set(0.17, 0, 0.05);
+    deck.position.set(LAYOUT.deckX, 0, LAYOUT.deckZ);
     deck.rotation.y = -0.055;
     G.scene.add(deck); G.deck = deck;
     DECK_POS = deck.position;
@@ -1313,9 +1357,10 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     var cart = mesh(rbox(0.017, 0.015, 0.016, 0.003),
       std({ color: 0x3d1512, roughness: .42, metalness: .3, envMapIntensity: .7 }),
       -0.0464, -0.011, -0.0186, hs);
-    var cant = mesh(cyl(0.0009, 0.0009, 0.02, 10), M.chrome, -0.0485, -drop + 0.009, -0.0195, hs);
+    var cant = mesh(cyl(0.0009, 0.0009, 0.02, 10), M.chrome, -0.0485, -drop + 0.0125, -0.0195, hs);
     cant.rotation.z = 0.5;
-    var needle = mesh(new THREE.ConeGeometry(0.0016, 0.007, 12), M.chrome, -0.0464, -drop + 0.002, -0.0186, hs);
+    /* cone apex (tip) lands exactly on the groove surface: hs sits 2mm below pivot */
+    var needle = mesh(new THREE.ConeGeometry(0.0016, 0.007, 12), M.chrome, -0.0464, -drop + 0.0055, -0.0186, hs);
     needle.rotation.x = Math.PI;
     needle.castShadow = false;
   }
@@ -1346,20 +1391,21 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
   function buildSleeve(){
     var M = G.mats;
     var outer = new THREE.Group();
-    outer.position.set(-0.30, 0, -0.17);
+    outer.position.set(LAYOUT.sleeveX + 0.025, 0, LAYOUT.sleeveZ);
     G.scene.add(outer); G.sleeveOuter = outer;
     var tilt = new THREE.Group();
-    tilt.position.y = 0.167;
+    tilt.position.y = 0.1688;
     tilt.rotation.x = -0.105;
     outer.add(tilt); G.sleeveTilt = tilt;
 
-    /* now-playing rail stand */
-    var rail = mesh(cyl(0.004, 0.004, 0.36, 20), M.brass, 0, 0.014, 0.028, outer);
-    rail.rotation.z = Math.PI / 2;
-    [-0.15, 0.15].forEach(function(fx){
-      tube([[fx, 0.004, 0.085], [fx, 0.012, 0.028], [fx, 0.004, -0.055]], 0.0035, M.blackMetal, outer);
-      mesh(cyl(0.0032, 0.0032, 0.05, 16), M.blackMetal, fx, 0.026, -0.045, outer)
-        .rotation.x = 0.5;
+    /* low plinth slab + rear easel posts: sleeve bottom edge rests on the
+       slab (y≈0.0134 on slab top 0.012), posts support the back. Nothing
+       stands in front, so the gatefold page sweep never crosses the stand. */
+    mesh(rbox(0.36, 0.012, 0.17, 0.004), M.walnut, 0, 0.006, -0.065, outer);
+    [-0.12, 0.12].forEach(function(fx){
+      tube([[fx, 0.014, -0.128], [fx, 0.1, -0.05], [fx, 0.185, -0.0085]], 0.0035, M.blackMetal, outer);
+      mesh(new THREE.SphereGeometry(0.005, 16, 12), M.brass, fx, 0.187, -0.0085, outer);
+      mesh(cyl(0.009, 0.011, 0.005, 24), M.blackMetal, fx, 0.0145, -0.128, outer);
     });
 
     /* back page: inner-right face (+z), back cover (-z) */
@@ -1367,15 +1413,23 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     M.backCover = std({ roughness: .7, envMapIntensity: .3 });
     var backPage = mesh(new THREE.BoxGeometry(0.315, 0.315, 0.004),
       [M.pageEdge, M.pageEdge, M.pageEdge, M.pageEdge, M.innerRight, M.backCover], 0, 0, 0, tilt);
+    /* now-playing dot floating 1.6mm in front of the inner-right page */
+    var dot = new THREE.Mesh(new THREE.CircleGeometry(0.0026, 24),
+      std({ color: 0x3a2408, emissive: 0xe0a23f, emissiveIntensity: 2.2, roughness: .4 }));
+    dot.position.set(0, 0, 0.0036);
+    dot.visible = false;
+    tilt.add(dot); G.nowDot = dot;
 
     /* paper inner sleeve */
     var paperTex = tex(paperCanvas());
-    M.paperFront = std({ map: paperTex, roughness: .92, envMapIntensity: .2, transparent: true });
-    M.paperBack = std({ color: 0xcabfa2, roughness: .92, envMapIntensity: .2, transparent: true });
-    M.paperEdge = std({ color: 0xb3a586, roughness: .95, envMapIntensity: .15, transparent: true });
+    M.paperFront = std({ map: paperTex, roughness: .92, envMapIntensity: .2, alphaTest: .5 });
+    M.paperBack = std({ color: 0x8a7554, roughness: .92, envMapIntensity: .2 });
+    M.paperEdge = std({ color: 0x8f7a58, roughness: .95, envMapIntensity: .15 });
     var paper = mesh(new THREE.BoxGeometry(0.308, 0.308, 0.003),
       [M.paperEdge, M.paperEdge, M.paperEdge, M.paperEdge, M.paperFront, M.paperBack],
       0.004, 0, 0.0075, tilt);
+    paper.customDepthMaterial = new THREE.MeshDepthMaterial({
+      depthPacking: THREE.RGBADepthPacking, map: paperTex, alphaTest: .5 });
     G.paper = paper;
 
     /* front page on spine hinge, bendable planes */
@@ -1429,10 +1483,10 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     var disc = mesh(cyl(0.151, 0.151, 0.0018, 160), [M.vinylEdge, M.groove, M.groove], 0, 0, 0, vinyl);
     var edge = mesh(new THREE.TorusGeometry(0.1506, 0.0011, 10, 160), M.vinylEdge, 0, 0, 0, vinyl);
     edge.rotation.x = Math.PI / 2;
-    M.label = std({ roughness: .52, envMapIntensity: .5 });
-    var labelTop = mesh(new THREE.CircleGeometry(0.0505, 96), M.label, 0, 0.00105, 0, vinyl);
+    M.label = std({ roughness: .52, envMapIntensity: .5, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+    var labelTop = mesh(new THREE.CircleGeometry(0.0505, 96), M.label, 0, 0.0013, 0, vinyl);
     labelTop.rotation.x = -Math.PI / 2;
-    var labelBot = mesh(new THREE.CircleGeometry(0.0505, 96), M.label, 0, -0.00105, 0, vinyl);
+    var labelBot = mesh(new THREE.CircleGeometry(0.0505, 96), M.label, 0, -0.0013, 0, vinyl);
     labelBot.rotation.x = Math.PI / 2;
     labelTop.castShadow = labelBot.castShadow = false;
   }
@@ -1458,7 +1512,7 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
 
   function computeAnchors(){
     /* pose sleeve at final state to anchor the vinyl path */
-    G.sleeveOuter.position.set(-0.275, 0, -0.17);
+    G.sleeveOuter.position.set(LAYOUT.sleeveX, 0, LAYOUT.sleeveZ);
     G.sleeveOuter.rotation.y = 0.14;
     G.scene.updateMatrixWorld(true);
     var tilt = G.sleeveTilt;
@@ -1467,19 +1521,22 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     var up = new THREE.Vector3(0, 1, 0).applyQuaternion(tilt.getWorldQuaternion(new THREE.Quaternion()));
     var fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(tilt.getWorldQuaternion(new THREE.Quaternion()));
     var spindleW = G.deck.localToWorld(new THREE.Vector3(SPINDLE_L.x, VINYL_Y, SPINDLE_L.z));
-    var P1 = P0.clone().add(right.clone().multiplyScalar(0.135)).add(up.clone().multiplyScalar(0.02));
-    var P2 = P0.clone().add(right.clone().multiplyScalar(0.09)).add(up.clone().multiplyScalar(0.35))
-               .add(fwd.clone().multiplyScalar(0.11));
-    var P4 = spindleW.clone(); P4.y += 0.175;
-    var P3 = P2.clone().add(P4).multiplyScalar(0.5); P3.y += 0.13;
+    /* extraction with clearance: rise parallel to the sleeve first (disc
+       plane stays in the sleeve plane, sliding up out of the pocket),
+       only tip toward flat once the whole disc is above/behind nothing */
+    var P1 = P0.clone().add(right.clone().multiplyScalar(0.03)).add(up.clone().multiplyScalar(0.145));
+    var P2 = P0.clone().add(right.clone().multiplyScalar(0.17)).add(up.clone().multiplyScalar(0.30))
+               .add(fwd.clone().multiplyScalar(0.075));
+    var P4 = spindleW.clone(); P4.y += 0.16;
+    var P3 = P2.clone().add(P4).multiplyScalar(0.5); P3.y += 0.085;
     G.vinylCurve = new THREE.CatmullRomCurve3([P0, P1, P2, P3, P4, spindleW], false, "centripetal");
     var tiltQ = tilt.getWorldQuaternion(new THREE.Quaternion());
     function qx(deg){ return new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), deg * Math.PI / 180); }
     G.vinylQuats = [
       [0, tiltQ.clone().multiply(qx(90))],
-      [0.12, tiltQ.clone().multiply(qx(70))],
-      [0.36, qx(46)],
-      [0.64, qx(19)],
+      [0.20, tiltQ.clone().multiply(qx(87))],
+      [0.44, qx(54)],
+      [0.68, qx(22)],
       [0.88, new THREE.Quaternion()],
       [1, new THREE.Quaternion()]
     ];
@@ -1499,48 +1556,109 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
   }
 
   /* ---------- dress album into the scene ---------- */
+  var coverImgLoading = {};
   function coverImage(url, cb){
     if (G.coverImg[url]){ cb(G.coverImg[url]); return; }
+    if (coverImgLoading[url]){ coverImgLoading[url].push(cb); return; }
+    coverImgLoading[url] = [cb];
     var img = new Image();
-    img.onload = function(){ G.coverImg[url] = img; cb(img); };
-    img.onerror = function(){ cb(null); };
+    img.onload = function(){
+      G.coverImg[url] = img;
+      var cbs = coverImgLoading[url]; delete coverImgLoading[url];
+      cbs.forEach(function(f){ f(img); });
+    };
+    img.onerror = function(){
+      var cbs = coverImgLoading[url]; delete coverImgLoading[url];
+      cbs.forEach(function(f){ f(null); });
+    };
     img.src = url;
   }
-  function dressScene(){
-    if (!G) return;
-    var a = album(), M = G.mats;
-    var key = curAlbum;
-    if (!G.coverTex[a.cover]){
-      var t = new THREE.TextureLoader().load(a.cover);
-      t.colorSpace = THREE.SRGBColorSpace;
-      t.anisotropy = Math.min(8, G.renderer.capabilities.getMaxAnisotropy());
-      G.coverTex[a.cover] = t;
-    }
-    M.cover.map = G.coverTex[a.cover]; M.cover.needsUpdate = true;
-    var groove = grooveCanvas(a.tracks.length);
-    if (M.groove.map) M.groove.map.dispose();
-    if (M.groove.bumpMap) M.groove.bumpMap.dispose();
-    M.groove.map = tex(groove);
-    M.groove.bumpMap = tex(groove, false);
-    M.groove.needsUpdate = true;
-    coverImage(a.cover, function(img){
-      if (curAlbum !== key || !G) return;
-      if (M.label.map) M.label.map.dispose();
-      M.label.map = tex(labelCanvas(img, a));
-      M.label.needsUpdate = true;
-    });
-    if (M.innerLeft.map) M.innerLeft.map.dispose();
-    M.innerLeft.map = tex(innerLeftCanvas(a)); M.innerLeft.needsUpdate = true;
-    if (M.backCover.map) M.backCover.map.dispose();
-    M.backCover.map = tex(backCanvas(a)); M.backCover.needsUpdate = true;
-    dressInnerRight();
+  /* Dressing (canvas textures) runs as a step queue, one step per frame,
+     so clicking a cover never blocks on texture generation: the FLIP
+     clone flies while the sleeve is dressed underneath it. */
+  var dressQueue = null;
+  function updateDot(){
+    if (!G || !G.nowDot) return;
+    var p = G.dotPos && G.dotPos[curIdx];
+    if (p){ G.nowDot.position.x = p[0]; G.nowDot.position.y = p[1]; G.nowDot.visible = true; }
+    else G.nowDot.visible = false;
   }
-  function dressInnerRight(){
-    if (!G) return;
-    var M = G.mats;
-    if (M.innerRight.map) M.innerRight.map.dispose();
-    M.innerRight.map = tex(innerRightCanvas(album(), curIdx));
-    M.innerRight.needsUpdate = true;
+  function dressSceneSteps(key, done, force){
+    if (!G){ if (done) done(); return; }
+    if (!force && dressedKey === key && dressFontsOk){ updateDot(); if (done) done(); return; }
+    var a = ALBUMS[key], M = G.mats, t0 = Date.now();
+    var steps = [
+      function(){ /* cover texture; wait for decode so it never pops in */
+        if (!G.coverTex[a.cover]){
+          var t = new THREE.TextureLoader().load(a.cover);
+          t.colorSpace = THREE.SRGBColorSpace;
+          t.anisotropy = Math.min(16, G.renderer.capabilities.getMaxAnisotropy());
+          G.coverTex[a.cover] = t;
+        }
+        M.cover.map = G.coverTex[a.cover]; M.cover.needsUpdate = true;
+        var im = G.coverTex[a.cover].image;
+        if (im && !im.complete && Date.now() - t0 < 900) return false;
+        return true;
+      },
+      function(){
+        var groove = grooveCanvas(a.tracks.length);
+        if (M.groove.map) M.groove.map.dispose();
+        if (M.groove.bumpMap) M.groove.bumpMap.dispose();
+        M.groove.map = tex(groove);
+        M.groove.bumpMap = tex(groove, false);
+        M.groove.needsUpdate = true;
+        return true;
+      },
+      function(){
+        if (M.innerLeft.map) M.innerLeft.map.dispose();
+        M.innerLeft.map = tex(innerLeftCanvas(a)); M.innerLeft.needsUpdate = true;
+        return true;
+      },
+      function(){
+        if (M.backCover.map) M.backCover.map.dispose();
+        M.backCover.map = tex(backCanvas(a)); M.backCover.needsUpdate = true;
+        return true;
+      },
+      function(){
+        if (M.innerRight.map) M.innerRight.map.dispose();
+        M.innerRight.map = tex(innerRightCanvas(a));
+        M.innerRight.needsUpdate = true;
+        G.dotPos = innerDotPos;
+        updateDot();
+        return true;
+      },
+      function(){
+        var img = G.coverImg[a.cover];
+        if (!img){
+          if (Date.now() - t0 < 900){ coverImage(a.cover, function(){}); return false; }
+          img = null;
+        }
+        if (M.label.map) M.label.map.dispose();
+        M.label.map = tex(labelCanvas(img, a));
+        M.label.needsUpdate = true;
+        return true;
+      }
+    ];
+    dressQueue = { key: key, steps: steps, idx: 0, done: done };
+  }
+  function processDress(){
+    if (!dressQueue || !G) return;
+    var q = dressQueue;
+    if (q.idx >= q.steps.length){
+      dressQueue = null;
+      dressedKey = q.key;
+      dressFontsOk = fontsReady;
+      updateDot();
+      if (q.done) q.done();
+      return;
+    }
+    var ok = true;
+    try { ok = q.steps[q.idx](); } catch (e){ ok = true; }
+    if (ok !== false) q.idx++;
+    if (q.idx >= q.steps.length) processDress();
+  }
+  function dressDoneFor(key){
+    return dressedKey === key && !dressQueue;
   }
 
   /* ---------- camera framing ---------- */
@@ -1549,10 +1667,10 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     var panelSide = 0, panelBottom = 0;
     if (w >= 1024) panelSide = 340;
     else if (h <= 540 && w >= 760) panelSide = 300;
-    else panelBottom = h * 0.46;
+    else panelBottom = h * 0.42;
     var effW = w - panelSide, effH = h - panelBottom;
     var tanF = Math.tan(18 * Math.PI / 180);
-    var needW = w < 760 ? 0.94 : 1.05, needH = 0.48;
+    var needW = w < 760 ? 0.84 : 1.06, needH = 0.50;
     var dist = Math.max((needH / 2) / (tanF * effH / h),
                         (needW / 2) / (tanF * effW / h)) * 1.0;
     return { dist: dist, aspect: w / h, shiftX: panelSide / w, shiftY: panelBottom / h };
@@ -1582,43 +1700,275 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     el.addEventListener("pointercancel", up);
   }
 
+  /* ---------- shared-element transition (FLIP) + preload ----------
+     Clicking a cover clones it and flies the clone, corner by corner,
+     onto the 3D sleeve's projected quad; the clone then crossfades
+     into the real sleeve while the timeline starts moving, so the
+     hand-off is invisible. Closing runs the same path backwards.
+     three.js, the scene and cover textures are preloaded at idle so
+     the click itself never waits on loading or texture generation. */
+  var flipMode = 0; /* 0 none | 1 entering | 2 leaving */
+  var flipP = 0, crossK = 0, room3dK = 0;
+  var cloneEl = null, cloneTop = null, cloneW = 0, cloneH = 0;
+  var srcQuad = null, quadFrom = null, estQuad = null;
+  var flipSrcEl = null, flipSrcOffscreen = false, flipSrcHero = false;
+  var threeReady = false, buildFailed = false, preloadStarted = false;
+
+  function idle(fn, timeout){
+    if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: timeout || 2500 });
+    else setTimeout(fn, 60);
+  }
+  function quadFromRect(r){
+    return [[r.left, r.top], [r.right, r.top], [r.right, r.bottom], [r.left, r.bottom]];
+  }
+  function lerpQuad(a, b, k){
+    return a.map(function(p, i){ return [lerp(p[0], b[i][0], k), lerp(p[1], b[i][1], k)]; });
+  }
+  function estSleeveQuad(){
+    var fp = frameParams(), w = window.innerWidth, h = window.innerHeight;
+    var effW = w * (1 - fp.shiftX), effH = h * (1 - fp.shiftY);
+    var dist0 = fp.dist * 1.34;
+    var ppm = h / (2 * dist0 * Math.tan(18 * Math.PI / 180));
+    var sw = 0.315 * ppm * 0.95, sh = 0.315 * ppm * 0.87;
+    var cx = effW / 2, cy = effH / 2;
+    return [[cx - sw / 2, cy - sh / 2], [cx + sw / 2, cy - sh / 2],
+            [cx + sw / 2, cy + sh / 2], [cx - sw / 2, cy + sh / 2]];
+  }
+  function projectSleeveQuad(){
+    if (!G) return estQuad;
+    G.scene.updateMatrixWorld(true);
+    var pts = [[-0.1575, 0.1575], [0.1575, 0.1575], [0.1575, -0.1575], [-0.1575, -0.1575]];
+    return pts.map(function(p){
+      var v = G.sleeveTilt.localToWorld(new THREE.Vector3(p[0], p[1], 0.011));
+      v.project(G.camera);
+      return [(v.x * .5 + .5) * window.innerWidth, (-v.y * .5 + .5) * window.innerHeight];
+    });
+  }
+  function homography(w, h, dst){
+    /* solve H mapping (0,0)(w,0)(w,h)(0,h) -> dst corners, h33 = 1 */
+    var src = [[0, 0], [w, 0], [w, h], [0, h]], A = [], b = [], i, j, k;
+    for (i = 0; i < 4; i++){
+      var x = src[i][0], y = src[i][1], X = dst[i][0], Y = dst[i][1];
+      A.push([x, y, 1, 0, 0, 0, -x * X, -y * X]); b.push(X);
+      A.push([0, 0, 0, x, y, 1, -x * Y, -y * Y]); b.push(Y);
+    }
+    for (i = 0; i < 8; i++){
+      var piv = i;
+      for (j = i + 1; j < 8; j++) if (Math.abs(A[j][i]) > Math.abs(A[piv][i])) piv = j;
+      if (piv !== i){ var ta = A[i]; A[i] = A[piv]; A[piv] = ta; var tb = b[i]; b[i] = b[piv]; b[piv] = tb; }
+      var d = A[i][i] || 1e-9;
+      for (j = i + 1; j < 8; j++){
+        var f = A[j][i] / d;
+        for (k = i; k < 8; k++) A[j][k] -= f * A[i][k];
+        b[j] -= f * b[i];
+      }
+    }
+    var H = new Array(8);
+    for (i = 7; i >= 0; i--){
+      var s = b[i];
+      for (j = i + 1; j < 8; j++) s -= A[i][j] * H[j];
+      H[i] = s / (A[i][i] || 1e-9);
+    }
+    return "matrix3d(" + H[0] + "," + H[3] + ",0," + H[6] + "," +
+      H[1] + "," + H[4] + ",0," + H[7] + ",0,0,1,0," + H[2] + "," + H[5] + ",0,1)";
+  }
+  function sourceCoverEl(fromEl){
+    if (fromEl && fromEl.tagName === "IMG") return fromEl;
+    var sc = fromEl && fromEl.closest && fromEl.closest(".scene");
+    var img = sc && sc.querySelector("img.cover, .eye, .hero-eye");
+    return img || fromEl;
+  }
+  function srcRectFor(el){
+    var r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+    var off = !r || r.width < 10 || r.bottom < 0 || r.top > window.innerHeight ||
+              r.right < 0 || r.left > window.innerWidth;
+    if (off){
+      var s = Math.min(window.innerWidth, window.innerHeight) * 0.62;
+      var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+      return { rect: { left: cx - s / 2, top: cy - s / 2, right: cx + s / 2, bottom: cy + s / 2,
+                       width: s, height: s }, offscreen: true };
+    }
+    return { rect: r, offscreen: false };
+  }
+  function quadSquareFromRect(r, srcEl){
+    /* clone box is always square (album covers are square); a wide
+       source like the hero eye maps to the square its crop came from,
+       so the image never squeezes during the flight */
+    var side = Math.max(40, r.width, r.height);
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    if (srcEl && srcEl.getBoundingClientRect){
+      try {
+        var pos = getComputedStyle(srcEl).objectPosition.split(" ");
+        var px = parseFloat(pos[0]) / 100, py = parseFloat(pos[1]) / 100;
+        if (isFinite(px)) cx += (0.5 - px) * (side - r.width);
+        if (isFinite(py)) cy += (0.5 - py) * (side - r.height);
+      } catch (e){}
+    }
+    return { quad: [[cx - side / 2, cy - side / 2], [cx + side / 2, cy - side / 2],
+                    [cx + side / 2, cy + side / 2], [cx - side / 2, cy + side / 2]],
+             side: side };
+  }
+  function makeClone(srcEl, key, leaving){
+    removeClone();
+    var got = srcRectFor(srcEl), r = got.rect;
+    flipSrcOffscreen = got.offscreen;
+    flipSrcHero = !!(srcEl && srcEl.classList && srcEl.classList.contains("hero-eye"));
+    var sq = quadSquareFromRect(r, srcEl);
+    cloneW = cloneH = sq.side;
+    srcQuad = sq.quad;
+    estQuad = estSleeveQuad();
+    quadFrom = estQuad;
+    cloneEl = document.createElement("div");
+    cloneEl.className = "flip-clone";
+    cloneEl.setAttribute("aria-hidden", "true");
+    cloneEl.style.width = cloneW + "px";
+    cloneEl.style.height = cloneH + "px";
+    var base = document.createElement("img");
+    base.alt = "";
+    base.src = ALBUMS[key].cover;
+    cloneEl.appendChild(base);
+    cloneTop = null;
+    var srcFile = srcEl && srcEl.getAttribute ? (srcEl.getAttribute("src") || "") : "";
+    if (srcFile && srcFile !== ALBUMS[key].cover && !flipSrcOffscreen){
+      cloneTop = document.createElement("img");
+      cloneTop.alt = "";
+      cloneTop.src = srcFile;
+      try { cloneTop.style.objectPosition = getComputedStyle(srcEl).objectPosition; } catch (e){}
+      cloneEl.appendChild(cloneTop);
+    }
+    document.body.appendChild(cloneEl);
+    flipP = leaving ? 1 : 0;
+    crossK = leaving ? 1 : 0;
+    updateCloneVisual();
+  }
+  function removeClone(){
+    if (cloneEl && cloneEl.parentNode) cloneEl.parentNode.removeChild(cloneEl);
+    cloneEl = null; cloneTop = null;
+  }
+  function updateCloneVisual(){
+    if (!cloneEl) return;
+    var corners, opacity;
+    if (crossK > 0){
+      corners = lerpQuad(quadFrom, projectSleeveQuad(), eio(Math.min(1, crossK * 1.5)));
+      opacity = 1 - eio(clamp01((crossK - 0.3) / 0.7));
+    } else {
+      corners = lerpQuad(srcQuad, quadFrom, eio(flipP));
+      opacity = flipSrcOffscreen ? eio(Math.min(1, flipP * 3)) : 1;
+      if (flipMode === 2 && flipSrcOffscreen) opacity = eio(flipP);
+    }
+    cloneEl.style.transform = homography(cloneW, cloneH, corners);
+    cloneEl.style.opacity = String(opacity);
+    if (cloneTop) cloneTop.style.opacity = String(1 - eio(clamp01(flipP * 1.7)));
+    if (!flipSrcHero){
+      var mIn = lerp(58, 97, eio(flipP)), mOut = lerp(97, 100, eio(flipP));
+      var mask = "radial-gradient(ellipse 92% 92% at 50% 50%, #000 " +
+        mIn.toFixed(1) + "%, transparent " + mOut.toFixed(1) + "%)";
+      cloneEl.style.webkitMaskImage = mask;
+      cloneEl.style.maskImage = mask;
+    }
+    cloneEl.style.filter = "brightness(" + lerp(1, 0.95, eio(flipP)).toFixed(3) + ")";
+  }
+  function flipReady(){
+    return (G && dressDoneFor(curAlbum)) || threeState === "failed" || buildFailed;
+  }
+  function warmRender(){
+    if (!G || contextLost || state !== "closed") return;
+    try {
+      applyPose(0, performance.now());
+      G.renderer.render(G.scene, G.camera);
+    } catch (e){}
+  }
+  function preloadCovers(){
+    if (!G || state !== "closed") return;
+    var keys = Object.keys(ALBUMS), i = 0;
+    function next(){
+      if (!G || state !== "closed" || i >= keys.length) return;
+      var a = ALBUMS[keys[i++]];
+      if (!G.coverTex[a.cover]){
+        var t = new THREE.TextureLoader().load(a.cover);
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = Math.min(16, G.renderer.capabilities.getMaxAnisotropy());
+        G.coverTex[a.cover] = t;
+      }
+      coverImage(a.cover, function(){});
+      setTimeout(next, 140);
+    }
+    next();
+  }
+  function pumpDressIdle(){
+    if (!dressQueue) return;
+    processDress();
+    if (dressQueue) idle(pumpDressIdle, 1200);
+  }
+  function preloadRoom(){
+    if (preloadStarted) return;
+    preloadStarted = true;
+    loadThree(function(ok){
+      threeReady = ok;
+      if (!ok) return;
+      idle(function(){
+        if (!G){ try { buildScene(); } catch (e){ G = null; buildFailed = true; } }
+        if (!G) return;
+        idle(function(){
+          if (state !== "closed") return;
+          dressSceneSteps(curAlbum, function(){ warmRender(); preloadCovers(); });
+          pumpDressIdle();
+        });
+      });
+    });
+  }
+
   /* ---------- master timeline pose ---------- */
-  var _v1 = null, _q1 = null, _q2 = null;
+  var _v1 = null, _v2 = null, _q1 = null, _q2 = null, _qx90 = null;
+  var _right = null, _upv = null, _shift = null, _target = null, _yAxis = null;
   function applyPose(t, now){
     if (!G) return;
-    if (!_v1){ _v1 = new THREE.Vector3(); _q1 = new THREE.Quaternion(); _q2 = new THREE.Quaternion(); }
+    if (!_v1){
+      _v1 = new THREE.Vector3(); _v2 = new THREE.Vector3();
+      _q1 = new THREE.Quaternion(); _q2 = new THREE.Quaternion();
+      _qx90 = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2);
+      _right = new THREE.Vector3(); _upv = new THREE.Vector3();
+      _shift = new THREE.Vector3(); _target = new THREE.Vector3();
+      _yAxis = new THREE.Vector3(0, 1, 0);
+    }
     /* sleeve turns to present, gatefold opens with paper bend */
-    var present = eio(seg(t, 0, 0.30));
+    var present = eio(seg(t, 0, 0.26));
     G.sleeveOuter.rotation.y = lerp(0.36, 0.14, present);
-    G.sleeveOuter.position.x = lerp(-0.25, -0.275, eio(seg(t, 0.16, 0.46)));
-    var gateK = eio(seg(t, 0.16, 0.47));
+    G.sleeveOuter.position.x = lerp(LAYOUT.sleeveX + 0.025, LAYOUT.sleeveX, eio(seg(t, 0.14, 0.44)));
+    var gateK = eio(seg(t, 0.13, 0.42));
     G.gatePivot.rotation.y = -1.98 * gateK;
     setBend(Math.sin(Math.PI * gateK) * 0.03 + gateK * 0.005);
-    /* paper sleeve slides out, then retreats */
-    var paperOut = eio(seg(t, 0.40, 0.58)) * (1 - eio(seg(t, 0.62, 0.80)));
-    var paperDown = eio(seg(t, 0.66, 0.84));
-    G.paper.position.set(0.004 + paperOut * 0.135,
-      paperOut * 0.02 - paperDown * 0.205,
-      0.0075 + paperOut * 0.004 - paperDown * 0.014);
-    G.paper.rotation.z = -paperOut * 0.035 + paperDown * 0.02;
-    var paperOpacity = Math.max(0, 1 - paperDown * 1.05);
-    G.mats.paperFront.opacity = paperOpacity;
-    G.mats.paperBack.opacity = paperOpacity;
-    G.mats.paperEdge.opacity = paperOpacity;
-    G.paper.castShadow = paperDown < 0.5;
-    /* vinyl along bezier-ish arc, posture slerps to flat */
-    var u = eioQ(seg(t, 0.44, 0.94));
-    G.vinylCurve.getPointAt(u, _v1);
-    G.vinyl.position.copy(_v1);
-    vinylQuatAt(u, _q1);
+    /* paper sleeve slides right out of the gatefold, then settles down
+       to lean on the table beside the deck — it never sinks or fades */
+    var paperRight = eio(seg(t, 0.36, 0.55));
+    var paperDown = eio(seg(t, 0.57, 0.73));
+    G.paper.position.set(
+      0.004 + paperRight * 0.246,
+      0.02 * paperRight - paperDown * 0.0376,
+      0.0075 + paperRight * 0.0105);
+    G.paper.rotation.z = -paperRight * 0.02 + paperDown * 0.01;
+    /* vinyl: glued inside the sleeve until extraction starts (so the
+       presenting turn can never push its edge through the pages),
+       then along the clearance arc, posture slerping to flat */
+    var u = eioQ(seg(t, 0.50, 0.93));
+    var dip = Math.sin(Math.PI * seg(t, 0.925, 0.98)) * 0.0016;
+    if (u <= 0){
+      G.scene.updateMatrixWorld(true);
+      G.sleeveTilt.localToWorld(_v1.set(0.004, 0, 0.0045));
+      G.vinyl.position.copy(_v1);
+      G.sleeveTilt.getWorldQuaternion(_q1).multiply(_qx90);
+    } else {
+      G.vinylCurve.getPointAt(u, _v1);
+      G.vinyl.position.copy(_v1);
+      if (u >= 1) G.vinyl.position.y -= dip;
+      vinylQuatAt(u, _q1);
+    }
     var flightSpin = u * 1.35;
     var syncK = eio(seg(u, 0.86, 1));
-    var spinVis = lerp(flightSpin, spinAngle, syncK);
-    if (t >= 0.94 || state === "playing" || state === "changing") spinVis = spinAngle;
-    _q2.setFromAxisAngle(new THREE.Vector3(0, 1, 0), spinVis);
+    var spinVis = lerp(flightSpin, 1.35 + spinAngle, syncK);
+    _q2.setFromAxisAngle(_yAxis, spinVis);
     G.vinyl.quaternion.copy(_q1).multiply(_q2);
-    /* platter dip as the record lands */
-    var dip = Math.sin(Math.PI * seg(t, 0.935, 0.985)) * 0.0016;
+    /* platter dips as the record lands, record dips with it */
     G.platter.position.y = PLATE_Y - dip;
     G.platter.rotation.y = spinAngle;
     /* tonearm from timeline while opening/closing */
@@ -1634,29 +1984,32 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     var fp = frameParams();
     var dolly = eio(seg(t, 0, 0.42));
     var drift = (reduced || state !== "playing") ? 0 : Math.sin(now * 0.000045) * 0.016;
-    var az = lerp(-0.58, window.innerWidth < 760 ? -0.48 : -0.27, dolly) + drift + dragAz;
-    var el = lerp(0.52, window.innerWidth < 760 ? 0.32 : 0.37, dolly) + dragEl + (drift ? Math.cos(now * 0.000038) * 0.008 : 0);
+    var az = lerp(-0.58, window.innerWidth < 760 ? -0.55 : -0.27, dolly) + drift + dragAz;
+    var el = lerp(0.52, window.innerWidth < 760 ? 0.40 : 0.37, dolly) + dragEl + (drift ? Math.cos(now * 0.000038) * 0.008 : 0);
     var dist = fp.dist * lerp(1.34, 1, dolly);
-    var target = _v1.set(lerp(-0.27, -0.12, dolly), lerp(0.175, 0.14, dolly), lerp(-0.10, -0.02, dolly));
+    _target.set(lerp(LAYOUT.sleeveX + 0.013, LAYOUT.targetX, dolly), lerp(0.169, 0.145, dolly), lerp(LAYOUT.sleeveZ + 0.004, LAYOUT.targetZ, dolly));
     var cam = G.camera;
     cam.position.set(
-      target.x + Math.sin(az) * Math.cos(el) * dist,
-      target.y + Math.sin(el) * dist,
-      target.z + Math.cos(az) * Math.cos(el) * dist);
-    cam.lookAt(target);
+      _target.x + Math.sin(az) * Math.cos(el) * dist,
+      _target.y + Math.sin(el) * dist,
+      _target.z + Math.cos(az) * Math.cos(el) * dist);
+    cam.lookAt(_target);
     /* shift subject clear of the panel */
     if (fp.shiftX || fp.shiftY){
       var tanF = Math.tan(18 * Math.PI / 180);
       var visH = 2 * dist * tanF, visW = visH * cam.aspect;
-      var right = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion);
-      var upv = new THREE.Vector3(0, 1, 0).applyQuaternion(cam.quaternion);
-      var shift = right.multiplyScalar(fp.shiftX * visW / 2)
-        .add(upv.multiplyScalar(-fp.shiftY * visH / 2));
-      cam.position.add(shift);
-      cam.lookAt(target.clone().add(shift));
+      _right.set(1, 0, 0).applyQuaternion(cam.quaternion);
+      _upv.set(0, 1, 0).applyQuaternion(cam.quaternion);
+      _shift.copy(_right).multiplyScalar(fp.shiftX * visW / 2)
+        .addScaledVector(_upv, -fp.shiftY * visH / 2);
+      cam.position.add(_shift);
+      _v2.copy(_target).add(_shift);
+      cam.lookAt(_v2);
     }
-    room3d.style.opacity = String(clamp01(t / 0.13));
-    room.classList.toggle("show-panel", t > 0.52);
+    if (!flipMode) room3d.style.opacity = String(clamp01(t / 0.13));
+    var showPanel = t > 0.52;
+    room.classList.toggle("show-panel", showPanel);
+    if ("inert" in roomPanel && roomPanel.inert === showPanel) roomPanel.inert = !showPanel;
     if (G.dust && !reduced) G.dust.rotation.y = now * 0.000006;
   }
 
@@ -1667,20 +2020,92 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     if (state === "playing" && !audio.paused && !audioFailed) return 3.0;
     return 0;
   }
+  function advanceTimeline(dt){
+    if (settleUntil && performance.now() < settleUntil) return;
+    if (settleUntil){ settleUntil = 0; T = Math.min(T, settleT); armMode = "timeline"; }
+    T = clamp01(T + Tdir * dt / TDUR);
+    if (Tdir > 0 && T >= 1){ Tdir = 0; onTimelineDone(); }
+  }
+  function startLeave(){
+    flipMode = 2;
+    makeClone(flipSrcEl, curAlbum, true);
+    quadFrom = projectSleeveQuad();
+    room.style.transition = "none";
+    room.style.opacity = "1";
+    room3d.style.opacity = "1";
+  }
   function loop(now){
     rafId = null;
     if (state === "closed") return;
     var dt = Math.min(0.1, (now - lastNow) / 1000 || 0.016);
     lastNow = now;
-    /* timeline advance / reverse */
-    if (Tdir !== 0){
-      if (settleUntil && now < settleUntil){
-        /* arm settles to the reverse-start pose first */
-      } else {
-        if (settleUntil){ settleUntil = 0; T = Math.min(T, settleT); armMode = "timeline"; }
-        T = clamp01(T + Tdir * dt / TDUR);
-        if (Tdir > 0 && T >= 1){ Tdir = 0; onTimelineDone(); }
-        if (Tdir < 0 && T <= 0){ endClose(); return; }
+    processDress();
+    /* three.js arrived after the click: build under the held clone */
+    if (flipMode === 1 && flipP >= 1 && threeReady && !G && !contextLost && !buildFailed){
+      try { buildScene(); } catch (e){ G = null; buildFailed = true; }
+      if (G){ dressSceneSteps(curAlbum, null); resizeScene(); }
+    }
+    if (state === "opening"){
+      if (flipMode === 1){
+        if (crossK > 0 || (flipP >= 1 && flipReady())){
+          crossK = Math.min(1, crossK + dt / 0.30);
+          T = crossK * 0.055;
+          room3dK = 1;
+          if (crossK >= 1){
+            removeClone();
+            flipMode = 0;
+            room.style.transition = ""; room.style.opacity = "";
+            if (!G){
+              room.classList.add("show-panel");
+              room3d.style.opacity = "0";
+              state = "playing";
+              startAudio();
+            } else Tdir = 1;
+          }
+        } else if (flipP < 1){
+          flipP = Math.min(1, flipP + dt / 0.62);
+        }
+        if (flipMode === 1){
+          room.style.opacity = String(eio(flipP));
+          var target3d = (G && dressDoneFor(curAlbum)) ? 1 : 0;
+          room3dK += (target3d - room3dK) * Math.min(1, dt * 5);
+          if (crossK > 0) room3dK = 1;
+          room3d.style.opacity = String(room3dK);
+        }
+      } else if (Tdir !== 0){
+        advanceTimeline(dt);
+      }
+    } else if (state === "closing"){
+      if (flipMode === 1){
+        /* reverse the entry from the exact current frame */
+        if (crossK > 0){ crossK = Math.max(0, crossK - dt / 0.30); T = crossK * 0.055; }
+        else if (flipP > 0) flipP = Math.max(0, flipP - dt / 0.52);
+        room.style.opacity = String(eio(flipP));
+        room3dK += ((crossK > 0 ? 1 : 0) - room3dK) * Math.min(1, dt * 5);
+        room3d.style.opacity = String(room3dK * eio(flipP));
+        if (flipP <= 0 && crossK <= 0){ endClose(); return; }
+      } else if (flipMode === 2){
+        if (crossK > 0){
+          crossK = Math.max(0, crossK - dt / 0.28);
+          if (crossK <= 0){
+            quadFrom = projectSleeveQuad();
+            var got = srcRectFor(flipSrcEl);
+            flipSrcOffscreen = got.offscreen;
+            srcQuad = quadSquareFromRect(got.rect, flipSrcEl).quad;
+          }
+        } else if (flipP > 0){
+          flipP = Math.max(0, flipP - dt / 0.58);
+          room.style.opacity = String(eio(flipP));
+          room3d.style.opacity = String(eio(flipP));
+        }
+        if (flipP <= 0 && crossK <= 0){ endClose(); return; }
+      } else if (Tdir !== 0){
+        advanceTimeline(dt);
+        if (T <= 0 && Tdir < 0){
+          Tdir = 0;
+          if (G && !reduced && !contextLost) startLeave();
+          else { endClose(); return; }
+        }
       }
     }
     /* arm damping outside timeline */
@@ -1701,9 +2126,12 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     if (Math.abs(target - spinSpeed) < 0.01) spinSpeed = target;
     spinAngle = (spinAngle + spinSpeed * dt) % (Math.PI * 2);
     if (!dragging){ dragAz *= Math.exp(-dt * 1.6); dragEl *= Math.exp(-dt * 1.6); }
-    if (G){
+    if (G && !contextLost){
       applyPose(T, now);
+      if (cloneEl) updateCloneVisual();
       G.renderer.render(G.scene, G.camera);
+    } else if (cloneEl){
+      updateCloneVisual();
     }
     rafId = requestAnimationFrame(loop);
   }
@@ -1713,7 +2141,16 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
   document.addEventListener("visibilitychange", function(){
     if (!document.hidden && state !== "closed") startLoop();
   });
-  window.addEventListener("resize", function(){ resizeScene(); });
+  window.addEventListener("resize", function(){
+    resizeScene();
+    if (G && state === "closed" && (window.innerWidth < 760) !== G.mobile && !contextLost){
+      var old = G.renderer.domElement;
+      G = null; dressedKey = null;
+      try { buildScene(); } catch (e){ G = null; buildFailed = true; }
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      if (G) idle(function(){ dressSceneSteps(curAlbum, function(){ warmRender(); preloadCovers(); }); pumpDressIdle(); });
+    }
+  });
 
   /* ---------- audio ---------- */
   function fadeAudio(to, done){
@@ -1758,12 +2195,12 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     armMode = "manual";
     armTgt.lift = 1;
     armTgt.swing = grooveSwing(0.144);
-    later(function(){ armTgt.lift = 0; }, 420);
+    later(function(){ armTgt.lift = 0; }, 340);
     later(function(){
       if (state !== "playing" && state !== "changing") return;
       state = "playing"; armMode = "play"; armTgt.lift = 0;
       startAudio();
-    }, delayMs == null ? 880 : delayMs);
+    }, delayMs == null ? 780 : delayMs);
   }
 
   /* ---------- panel / track state ---------- */
@@ -1784,7 +2221,7 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
       roomList.appendChild(li);
     });
     hideHint();
-    dressScene();
+    if (G) dressSceneSteps(key, null);
   }
   function setTrack(idx){
     curIdx = ((idx % trackCount()) + trackCount()) % trackCount();
@@ -1799,7 +2236,7 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     var nowLi = roomList.children[curIdx];
     if (curIdx === 0) rpScroll.scrollTop = 0;
     else if (nowLi && nowLi.scrollIntoView) nowLi.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
-    dressInnerRight();
+    updateDot();
     syncRows();
   }
   function syncRows(){
@@ -1826,44 +2263,62 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     state = "opening";
     savedScroll = window.scrollY;
     lastFocus = fromEl || null;
+    flipSrcEl = sourceCoverEl(fromEl);
+    buildFailed = false;
     document.body.classList.add("locked");
     room.className = "room open";
-    room.style.opacity = "";
     room.setAttribute("aria-hidden", "false");
     if (room.focus) room.focus({ preventScroll: true });
-    loadThree(function(ok){
-      if (state !== "opening") return;
-      if (ok && !G){
-        try { buildScene(); }
-        catch (e){ G = null; }
-      }
-      dressAlbum(key);
-      setTrack(idx || 0);
-      loadAudio();
-      T = 0; spinAngle = 0; spinSpeed = 0; dragAz = 0; dragEl = 0;
-      armMode = "timeline";
-      armCur.swing = G ? restSwing() : 0; armCur.lift = 0;
-      settleUntil = 0;
-      if (!G){
-        /* WebGL unavailable: panel + audio only */
-        room.classList.add("show-panel");
-        room3d.style.opacity = "0";
-        state = "playing";
-        startAudio();
-        return;
-      }
-      resizeScene();
-      if (reduced){
+    dressAlbum(key);
+    setTrack(idx || 0);
+    loadAudio();
+    T = 0; Tdir = 0; spinAngle = 0; spinSpeed = 0; dragAz = 0; dragEl = 0;
+    armMode = "timeline";
+    armCur.swing = G ? restSwing() : 0; armCur.lift = 0;
+    settleUntil = 0;
+    if (reduced){
+      room.style.transition = ""; room.style.opacity = "";
+      loadThree(function(ok){
+        threeReady = ok;
+        if (state !== "opening") return;
+        if (ok && !G){ try { buildScene(); } catch (e){ G = null; buildFailed = true; } }
+        if (G) dressSceneSteps(key, null);
+        if (!G){
+          room.classList.add("show-panel");
+          room3d.style.opacity = "0";
+          state = "playing";
+          startAudio();
+          return;
+        }
+        resizeScene();
         T = 1; Tdir = 0;
-        applyPose(1, performance.now());
-        G.renderer.render(G.scene, G.camera);
-        onTimelineDone();
-        startLoop();
-        return;
-      }
-      Tdir = 1;
-      startLoop();
-    });
+        var finish = function(){
+          if (state !== "opening") return;
+          applyPose(1, performance.now());
+          G.renderer.render(G.scene, G.camera);
+          onTimelineDone();
+          startLoop();
+        };
+        if (dressDoneFor(key)) finish();
+        else dressSceneSteps(key, finish);
+        pumpDressIdle();
+      });
+      return;
+    }
+    /* clone flies from the clicked cover while the room dissolves in;
+       scene building / dressing finish underneath it if needed */
+    room.style.transition = "none";
+    room.style.opacity = "0";
+    makeClone(flipSrcEl, key, false);
+    flipMode = 1; flipP = 0; crossK = 0; room3dK = 0;
+    room3d.style.opacity = "0";
+    if (G){
+      dressSceneSteps(key, null);
+      resizeScene();
+    } else {
+      loadThree(function(ok){ threeReady = ok; });
+    }
+    startLoop();
   }
   function closeRoom(){
     if (state === "closed" || state === "closing") return;
@@ -1872,7 +2327,9 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     clearTimers();
     fadeAudio(0, function(){ audio.pause(); });
     hideHint();
-    if (reduced || !G){ endClose(); return; }
+    if (reduced){ endClose(); return; }
+    if (flipMode === 1){ startLoop(); return; }
+    if (!G){ endClose(); return; }
     if (wasOpening){
       Tdir = -1; armMode = "timeline"; settleUntil = 0;
     } else {
@@ -1890,7 +2347,10 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     clearTimers();
     audio.pause();
     T = 0; Tdir = 0; spinSpeed = 0; settleUntil = 0;
-    room.className = "room"; room.style.opacity = "";
+    removeClone();
+    flipMode = 0; flipP = 0; crossK = 0; room3dK = 0;
+    room.className = "room";
+    room.style.transition = ""; room.style.opacity = "";
     room3d.style.opacity = "0";
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
     room.setAttribute("aria-hidden", "true");
@@ -1898,6 +2358,7 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     window.scrollTo(0, savedScroll);
     state = "closed";
     syncRows();
+    idle(preloadCovers, 3000);
   }
 
   function changeTrack(idx){
@@ -1970,6 +2431,15 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     img.addEventListener("keydown", function(e){
       if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openRoom(COVER_ALBUM[file], 0, img); }
     });
+  });
+  /* preload the listening room at idle, or on first cover intent */
+  if (document.fonts && document.fonts.ready)
+    document.fonts.ready.then(function(){ idle(preloadRoom, 3500); });
+  setTimeout(preloadRoom, 4500);
+  document.querySelectorAll("img.cover, .hero-eye, .finale .eye, [data-album]").forEach(function(el){
+    el.addEventListener("pointerenter", preloadRoom, { passive: true });
+    el.addEventListener("touchstart", preloadRoom, { passive: true });
+    el.addEventListener("focus", preloadRoom);
   });
   document.getElementById("roomClose").addEventListener("click", closeRoom);
   document.getElementById("roomNext").addEventListener("click", nextTrack);
