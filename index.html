@@ -243,18 +243,72 @@
   .rp-list li.now button::after{content:"";margin-left:auto;width:7px;height:7px;border-radius:50%;flex:none;
     background:radial-gradient(circle at 42% 40%,#f6d08a,var(--amber) 62%,#b5845c);
     box-shadow:0 0 12px rgba(224,162,63,.85),0 0 30px rgba(224,162,63,.4)}
-  .rp-foot{flex:none;padding-top:14px}
-  .room-hint{font-size:13.5px;color:var(--ink2);letter-spacing:.04em;margin-bottom:12px}
+  /* control deck: printed on the table between scene and panel, no card */
+  .deck{position:absolute;left:0;right:340px;bottom:20px;z-index:8;padding:12px 28px 2px;
+    opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease;pointer-events:none}
+  .deck::before{content:"";position:absolute;inset:-30px 0 -20px;pointer-events:none;
+    background:radial-gradient(58% 115% at 50% 62%,rgba(5,14,13,.60),rgba(5,14,13,.28) 55%,transparent 76%)}
+  .room.show-panel .deck{opacity:1;transform:none;pointer-events:auto}
+  .deck-inner{position:relative;max-width:600px;margin:0 auto}
+  .deck-now{display:flex;align-items:baseline;gap:14px;min-width:0}
+  .deck-title{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.35;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 16px rgba(4,10,9,.8)}
+  .deck-sub{font-size:12px;color:var(--muted);letter-spacing:.06em;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+  .room-hint{font-size:13px;color:var(--amber);letter-spacing:.04em;margin-top:6px;text-align:center}
   .room-hint[hidden]{display:none}
-  .room-progress{height:1px;background:rgba(245,243,241,.16);margin-bottom:14px;position:relative}
-  .room-progress i{position:absolute;left:0;top:0;height:1px;width:0;background:var(--amber);
+  .deck-seek{display:flex;align-items:center;gap:12px;margin-top:8px}
+  .deck-time{font-family:var(--cond);font-size:11.5px;letter-spacing:.1em;color:var(--muted);
+    font-variant-numeric:tabular-nums;width:34px;flex:none}
+  .deck-time:last-child{text-align:right}
+  .seek{flex:1;height:30px;display:flex;align-items:center;cursor:pointer;touch-action:none;
+    -webkit-tap-highlight-color:transparent}
+  .seek-track{position:relative;width:100%;height:1px;background:rgba(245,243,241,.18)}
+  .seek-buf{position:absolute;left:0;top:0;height:1px;width:0;background:rgba(245,243,241,.34)}
+  .seek-fill{position:absolute;left:0;top:0;height:1px;width:0;background:var(--amber);
     box-shadow:0 0 10px rgba(224,162,63,.75)}
-  .room-title{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.35}
-  .room-sub{font-size:12.5px;color:var(--muted);letter-spacing:.05em;margin-top:2px}
-  .room-btns{display:flex;gap:8px;align-items:baseline;margin-top:8px}
-  .room-btns button{font-size:14px;color:var(--ink2);letter-spacing:.2em;padding:10px 8px 10px 2px;min-height:44px;transition:color .25s}
-  .room-btns button:hover{color:var(--amber)}
-  .room-btns button:first-child{padding-left:0}
+  .seek-dot{position:absolute;left:0;top:50%;width:9px;height:9px;border-radius:50%;
+    transform:translate(-50%,-50%);transition:width .2s ease,height .2s ease;
+    background:radial-gradient(circle at 42% 40%,#f6d08a,var(--amber) 62%,#b5845c);
+    box-shadow:0 0 12px rgba(224,162,63,.85),0 0 30px rgba(224,162,63,.4)}
+  .seek:hover .seek-dot,.seek.dragging .seek-dot{width:13px;height:13px}
+  .deck.loading .seek-dot{animation:seekPulse 1.1s ease-in-out infinite}
+  @keyframes seekPulse{0%,100%{opacity:.45}50%{opacity:1}}
+  .deck-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:0}
+  .deck-btns{display:flex;align-items:center;gap:6px}
+  .deck-btns button{width:48px;height:48px;display:grid;place-items:center;color:var(--ink2);
+    transition:color .25s,transform .15s ease,border-color .25s}
+  .deck-btns button svg{width:22px;height:22px;display:block}
+  .deck-btns button:hover{color:var(--amber)}
+  .deck-btns button:active{transform:scale(.92)}
+  .deck-btns #roomPrev:hover{transform:translateX(-2px)}
+  .deck-btns #roomNext:hover{transform:translateX(2px)}
+  .deck-btns #roomPrev:active,.deck-btns #roomNext:active{transform:scale(.92)}
+  .deck-btns #roomToggle{width:56px;height:56px;border:1px solid rgba(224,162,63,.42);border-radius:50%}
+  .deck-btns #roomToggle svg{width:24px;height:24px}
+  .deck-btns #roomToggle:hover{border-color:rgba(224,162,63,.85)}
+  .deck-mini{display:flex;align-items:center;gap:7px;min-height:44px;padding:8px 6px 8px 0;
+    font-size:12.5px;letter-spacing:.18em;color:var(--muted);transition:color .25s;justify-self:start}
+  .deck-mini svg{width:16px;height:16px;display:block;flex:none}
+  .deck-mini:hover{color:var(--ink)}
+  .deck-mini.on{color:var(--amber)}
+  .deck-vol{display:flex;align-items:center;gap:2px;justify-self:end}
+  .deck-vol button{width:44px;height:44px;display:grid;place-items:center;color:var(--muted);transition:color .25s}
+  .deck-vol button svg{width:20px;height:20px;display:block}
+  .deck-vol button:hover{color:var(--amber)}
+  .deck-vol button.on{color:var(--amber)}
+  #volSlider{-webkit-appearance:none;appearance:none;width:84px;height:30px;background:transparent;cursor:pointer}
+  #volSlider::-webkit-slider-runnable-track{height:1px;background:rgba(245,243,241,.28)}
+  #volSlider::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:9px;border-radius:50%;margin-top:-4px;
+    background:radial-gradient(circle at 42% 40%,#f6d08a,var(--amber) 62%,#b5845c);
+    box-shadow:0 0 10px rgba(224,162,63,.8)}
+  #volSlider::-moz-range-track{height:1px;background:rgba(245,243,241,.28)}
+  #volSlider::-moz-range-thumb{width:9px;height:9px;border:0;border-radius:50%;background:var(--amber);
+    box-shadow:0 0 10px rgba(224,162,63,.8)}
+  .deck.busy .deck-btns,.deck.busy .seek{opacity:.38;pointer-events:none}
+  .deck.failed .seek{opacity:.32;pointer-events:none}
+  .deck .deck-btns,.deck .seek{transition:opacity .35s ease}
+  @media (hover:none){#volSlider{display:none}}
   .room-close{position:absolute;right:18px;top:calc(14px + env(safe-area-inset-top,0px));z-index:9;
     font-size:13px;letter-spacing:.3em;color:var(--ink2);padding:12px 6px;min-height:44px;transition:color .25s}
   .room-close:hover{color:var(--amber)}
@@ -268,18 +322,28 @@
     .rp-scroll{margin-top:10px}
     .rp-intro{font-size:13px;line-height:1.78}
     .rp-list{margin-top:14px}
-    .rp-foot{padding-top:10px}
-    .room-title{font-size:17px}
-    .room-btns{margin-top:2px}
+    .deck{right:0;bottom:calc(42svh + 2px);padding:8px 22px 0}
+    .deck-title{font-size:17px}
+    .deck-sub{font-size:11.5px}
+    .deck-seek{margin-top:4px}
+    .deck-btns button{width:46px;height:46px}
+    .deck-btns #roomToggle{width:52px;height:52px}
   }
   @media (max-height:540px) and (min-width:760px){
     .room-panel{left:auto;right:0;top:0;bottom:0;width:300px;height:auto;padding:52px 22px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
       background:linear-gradient(to left,rgba(6,16,15,.78),rgba(6,16,15,.45) 78%,transparent);
       transform:translateX(18px)}
     .rp-album{font-size:20px}
+    .deck{right:300px;bottom:8px;padding:6px 20px 0}
+    .deck-title{font-size:16px}
+    .deck-seek{margin-top:2px}
+    .seek{height:24px}
+    .deck-btns button{width:42px;height:42px}
+    .deck-btns #roomToggle{width:48px;height:48px}
   }
   @media (prefers-reduced-motion:reduce){
-    .room,.room-panel{transition:none}
+    .room,.room-panel,.deck{transition:none}
+    .deck.loading .seek-dot{animation:none}
   }
 </style>
 </head>
@@ -696,18 +760,43 @@
       <p class="rp-intro" id="roomIntro"></p>
       <ol class="rp-list" id="roomList"></ol>
     </div>
-    <div class="rp-foot">
-      <div class="room-hint" id="roomHint" role="status" hidden></div>
-      <div class="room-progress"><i id="roomBar"></i></div>
-      <div class="room-title" id="roomTitle"></div>
-      <div class="room-sub" id="roomSub"></div>
-      <div class="room-btns">
-        <button id="roomPrev">上一首</button>
-        <button id="roomToggle">暂停</button>
-        <button id="roomNext">下一首</button>
-      </div>
-    </div>
   </aside>
+  <div class="deck" id="roomDeck">
+    <div class="deck-inner">
+      <div class="deck-now">
+        <div class="deck-title" id="roomTitle"></div>
+        <div class="deck-sub" id="roomSub"></div>
+      </div>
+      <div class="deck-seek">
+        <span class="deck-time" id="timeCur">0:00</span>
+        <div class="seek" id="seekBar" role="slider" tabindex="0" aria-label="播放进度"
+             aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" aria-valuetext="0:00 / 0:30">
+          <div class="seek-track">
+            <div class="seek-buf" id="seekBuf"></div>
+            <div class="seek-fill" id="roomBar"></div>
+            <div class="seek-dot" id="seekDot"></div>
+          </div>
+        </div>
+        <span class="deck-time" id="timeDur">0:30</span>
+      </div>
+      <div class="deck-row">
+        <button class="deck-mini" id="loopBtn" aria-pressed="false" aria-label="切换为单曲循环">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3.5 20.5 7 17 10.5"/><path d="M20.5 7H8a4.5 4.5 0 0 0-4.5 4.5v1"/><path d="M7 20.5 3.5 17 7 13.5"/><path d="M3.5 17H16a4.5 4.5 0 0 0 4.5-4.5v-1"/></svg>
+          <span id="loopLabel">顺序循环</span>
+        </button>
+        <div class="deck-btns">
+          <button id="roomPrev" aria-label="上一首"></button>
+          <button id="roomToggle" aria-label="暂停"></button>
+          <button id="roomNext" aria-label="下一首"></button>
+        </div>
+        <div class="deck-vol">
+          <button id="muteBtn" aria-pressed="false" aria-label="静音"></button>
+          <input type="range" id="volSlider" min="0" max="1" step="0.01" value="1" aria-label="音量" />
+        </div>
+      </div>
+      <div class="room-hint" id="roomHint" role="status" hidden></div>
+    </div>
+  </div>
 </div>
 <audio id="audio" preload="none"></audio>
 <audio id="audioNext" preload="none" aria-hidden="true"></audio>
@@ -847,9 +936,17 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
       rpScroll = document.getElementById("rpScroll"),
       roomTitle = document.getElementById("roomTitle"), roomSub = document.getElementById("roomSub"),
       roomBar = document.getElementById("roomBar"), roomToggle = document.getElementById("roomToggle"),
-      roomHint = document.getElementById("roomHint"), roomPanel = document.getElementById("roomPanel");
+      roomHint = document.getElementById("roomHint"), roomPanel = document.getElementById("roomPanel"),
+      deck = document.getElementById("roomDeck"), seekBar = document.getElementById("seekBar"),
+      seekBuf = document.getElementById("seekBuf"), seekDot = document.getElementById("seekDot"),
+      timeCur = document.getElementById("timeCur"), timeDur = document.getElementById("timeDur"),
+      loopBtn = document.getElementById("loopBtn"), loopLabel = document.getElementById("loopLabel"),
+      muteBtn = document.getElementById("muteBtn"), volSlider = document.getElementById("volSlider");
   var curAlbum = "a2002", curIdx = 0, state = "closed", timers = [], savedScroll = 0;
   var audioFailed = false, resumeTimer = null, lastFocus = null, fadeTimer = null;
+  var repeatOne = false, userVol = 1, seeking = false, seekWasPlaying = false, seekFrac = 0;
+  var seekPlayTimer = null, lastCurSec = -1, lastDurSec = -1, lastBufPct = -1;
+  if ("inert" in deck) deck.inert = true;
 
   function album(){ return ALBUMS[curAlbum]; }
   function track(){ return album().tracks[curIdx]; }
@@ -867,6 +964,72 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
   }
   function showHint(msg){ roomHint.textContent = msg; roomHint.hidden = false; }
   function hideHint(){ roomHint.hidden = true; roomHint.textContent = ""; }
+
+  /* ---------- control deck ---------- */
+  function svgIcon(paths){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
+  }
+  var ICON = {
+    prev: svgIcon('<path d="M6 5v14"/><path d="M18.5 6.2v11.6L9 12z"/>'),
+    next: svgIcon('<path d="M18 5v14"/><path d="M5.5 6.2v11.6L15 12z"/>'),
+    play: svgIcon('<path d="M9 5.8v12.4L19 12z"/>'),
+    pause: svgIcon('<path d="M8.5 5.5v13"/><path d="M15.5 5.5v13"/>'),
+    retry: svgIcon('<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20.2 3.8v4.4h-4.4"/>'),
+    vol: svgIcon('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/>'),
+    mute: svgIcon('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9.5l5 5"/><path d="M20.5 9.5l-5 5"/>')
+  };
+  document.getElementById("roomPrev").innerHTML = ICON.prev;
+  document.getElementById("roomNext").innerHTML = ICON.next;
+  muteBtn.innerHTML = ICON.vol;
+  function setToggleIcon(mode){
+    roomToggle.innerHTML = ICON[mode];
+    roomToggle.setAttribute("aria-label",
+      mode === "pause" ? "暂停" : mode === "retry" ? "重试加载" : "继续播放");
+  }
+  setToggleIcon("pause");
+  function fmtTime(s){
+    s = Math.max(0, Math.round(s || 0));
+    return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+  }
+  function paintProgress(frac, cur, dur){
+    frac = clamp01(frac);
+    var pct = (frac * 100).toFixed(2) + "%";
+    roomBar.style.width = pct;
+    seekDot.style.left = pct;
+    dur = (dur && isFinite(dur)) ? dur : 30;
+    cur = Math.min(cur || 0, dur);
+    var cs = Math.round(cur), ds = Math.round(dur);
+    if (cs !== lastCurSec){ lastCurSec = cs; timeCur.textContent = fmtTime(cur); }
+    if (ds !== lastDurSec){ lastDurSec = ds; timeDur.textContent = fmtTime(dur); }
+    seekBar.setAttribute("aria-valuemax", String(ds));
+    seekBar.setAttribute("aria-valuenow", String(cs));
+    seekBar.setAttribute("aria-valuetext", fmtTime(cur) + " / " + fmtTime(dur));
+    /* buffered range, as a paler hairline under the amber progress */
+    var bufPct = 0;
+    try {
+      if (audio.buffered && audio.buffered.length)
+        bufPct = clamp01(audio.buffered.end(audio.buffered.length - 1) / dur) * 100;
+    } catch (e){}
+    if (Math.abs(bufPct - lastBufPct) > 0.2){
+      lastBufPct = bufPct;
+      seekBuf.style.width = bufPct.toFixed(2) + "%";
+    }
+  }
+  function paintFromAudio(){
+    var d = audio.duration || 30;
+    paintProgress(audio.currentTime / d, audio.currentTime, audio.duration);
+  }
+  function syncDeckState(){
+    deck.classList.toggle("busy", state !== "playing");
+    deck.classList.toggle("failed", audioFailed);
+  }
+  function setDeckLoading(on){
+    deck.classList.toggle("loading", !!on && state !== "closed" && state !== "closing");
+  }
+  function swingForFrac(frac){
+    return window.THREE ? grooveSwing(lerp(0.144, 0.062, clamp01(frac))) : armTgt.swing;
+  }
 
   var playlistEl = document.getElementById("playlist");
   PLAYLIST.forEach(function(pair){
@@ -1169,7 +1332,7 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
       flipMode = 0;
       room3d.style.opacity = "0";
       if (state !== "closed"){
-        room.classList.add("show-panel");
+        room.classList.add("show-panel"); if ("inert" in deck) deck.inert = false;
         room.style.transition = ""; room.style.opacity = "";
         showHint("画面中断了，音乐继续。");
         if (state === "opening"){ state = "playing"; Tdir = 0; startAudio(); }
@@ -1667,7 +1830,7 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     var panelSide = 0, panelBottom = 0;
     if (w >= 1024) panelSide = 340;
     else if (h <= 540 && w >= 760) panelSide = 300;
-    else panelBottom = h * 0.42;
+    else panelBottom = h * 0.42 + 88; /* panel + control deck band */
     var effW = w - panelSide, effH = h - panelBottom;
     var tanF = Math.tan(18 * Math.PI / 180);
     var needW = w < 760 ? 0.84 : 1.06, needH = 0.50;
@@ -2010,6 +2173,7 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     var showPanel = t > 0.52;
     room.classList.toggle("show-panel", showPanel);
     if ("inert" in roomPanel && roomPanel.inert === showPanel) roomPanel.inert = !showPanel;
+    if ("inert" in deck && deck.inert === showPanel) deck.inert = !showPanel;
     if (G.dust && !reduced) G.dust.rotation.y = now * 0.000006;
   }
 
@@ -2056,7 +2220,7 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
             flipMode = 0;
             room.style.transition = ""; room.style.opacity = "";
             if (!G){
-              room.classList.add("show-panel");
+              room.classList.add("show-panel"); if ("inert" in deck) deck.inert = false;
               room3d.style.opacity = "0";
               state = "playing";
               startAudio();
@@ -2114,10 +2278,10 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
       armCur.swing += (armTgt.swing - armCur.swing) * ks;
       armCur.lift += (armTgt.lift - armCur.lift) * kl;
     }
-    if (armMode === "play" && state === "playing" && !audio.paused && !audioFailed){
+    if (armMode === "play" && state === "playing" && !audio.paused && !audioFailed && !seeking){
       var d = audio.duration || 30;
-      armTgt.swing = grooveSwing(lerp(0.144, 0.062, clamp01(audio.currentTime / d)));
-      roomBar.style.width = (clamp01(audio.currentTime / d) * 100).toFixed(2) + "%";
+      armTgt.swing = swingForFrac(audio.currentTime / d);
+      paintFromAudio();
     }
     /* spin inertia */
     var target = spinTargetSpeed();
@@ -2153,9 +2317,9 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
   });
 
   /* ---------- audio ---------- */
-  function fadeAudio(to, done){
+  function fadeAudio(to, done, durMs){
     if (fadeTimer) clearInterval(fadeTimer);
-    var from = audio.volume, t0 = Date.now(), dur = 600;
+    var from = audio.volume, t0 = Date.now(), dur = durMs || 600;
     fadeTimer = setInterval(function(){
       var k = Math.min(1, (Date.now() - t0) / dur);
       audio.volume = from + (to - from) * k;
@@ -2173,21 +2337,22 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
       if (audioNext.getAttribute("src") !== nxt[1]){ audioNext.src = nxt[1]; audioNext.load(); }
     }
   }
-  function startAudio(){
+  function startAudio(fadeMs){
     if (audioFailed){ failAudio(); return; }
     audio.volume = 0;
     var pr = audio.play();
     if (pr && pr.catch) pr.catch(function(e){ if (!e || e.name !== "AbortError") failAudio(); });
-    fadeAudio(1);
+    fadeAudio(userVol, null, fadeMs);
   }
   function failAudio(){
     if (state === "closed" || state === "closing") return;
     audioFailed = true;
     if (resumeTimer){ clearTimeout(resumeTimer); resumeTimer = null; }
     armMode = "manual";
-    armTgt.swing = restSwing(); armTgt.lift = 0.4;
-    roomToggle.textContent = "重试";
-    showHint("试听没能加载，点「重试」再试一次。");
+    armTgt.swing = window.THREE ? restSwing() : armTgt.swing; armTgt.lift = 0.4;
+    setToggleIcon("retry");
+    setDeckLoading(false);
+    showHint("试听没能加载，点重试再试一次。");
     syncRows();
   }
   function dropNeedle(delayMs){
@@ -2227,9 +2392,10 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     curIdx = ((idx % trackCount()) + trackCount()) % trackCount();
     var a = album();
     roomTitle.textContent = track()[0];
-    roomSub.textContent = a.title + " · " + a.year + " · " + (curIdx + 1) + " / " + trackCount() + " · 30 秒试听";
-    roomBar.style.width = "0%";
-    roomToggle.textContent = "暂停";
+    roomSub.textContent = a.title + " · " + a.year + " · " + (curIdx + 1) + " / " + trackCount();
+    lastBufPct = -1;
+    paintProgress(0, 0, audio.duration);
+    setToggleIcon("pause");
     Array.prototype.forEach.call(roomList.children, function(li, i){
       li.classList.toggle("now", i === curIdx);
     });
@@ -2240,7 +2406,147 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     syncRows();
   }
   function syncRows(){
-    document.querySelectorAll("[data-album]").forEach(function(btn){
+    syncDeckState();
+  
+  /* ---------- seek: drag the amber dot, the arm follows the groove ---------- */
+  function seekFracFromEvent(e){
+    var r = seekBar.getBoundingClientRect();
+    return clamp01((e.clientX - r.left) / Math.max(1, r.width));
+  }
+  function paintSeek(frac){
+    var d = audio.duration || 30;
+    paintProgress(frac, frac * d, audio.duration);
+    armTgt.swing = swingForFrac(frac);
+    armCur.swing = armTgt.swing; /* glued to the finger, no damping lag */
+  }
+  function cancelSeek(){
+    if (!seeking) return;
+    seeking = false;
+    seekBar.classList.remove("dragging");
+    if (seekPlayTimer){ clearTimeout(seekPlayTimer); seekPlayTimer = null; }
+  }
+  function commitSeek(frac){
+    var d = audio.duration;
+    if (d && isFinite(d)){
+      audio.currentTime = Math.min(frac * d, Math.max(0, d - 0.05));
+    }
+    paintSeek(frac);
+  }
+  seekBar.addEventListener("pointerdown", function(e){
+    if (state !== "playing" || audioFailed) return;
+    e.preventDefault();
+    seeking = true;
+    seekWasPlaying = !audio.paused;
+    if (seekPlayTimer){ clearTimeout(seekPlayTimer); seekPlayTimer = null; }
+    if (resumeTimer){ clearTimeout(resumeTimer); resumeTimer = null; }
+    if (fadeTimer){ clearInterval(fadeTimer); fadeTimer = null; }
+    audio.pause(); /* needle lifts: silence while scrubbing */
+    armMode = "manual";
+    armTgt.lift = 0.85;
+    seekBar.classList.add("dragging");
+    if (seekBar.setPointerCapture) seekBar.setPointerCapture(e.pointerId);
+    seekFrac = seekFracFromEvent(e);
+    paintSeek(seekFrac);
+  });
+  seekBar.addEventListener("pointermove", function(e){
+    if (!seeking) return;
+    seekFrac = seekFracFromEvent(e);
+    paintSeek(seekFrac);
+  });
+  function endSeek(commit){
+    if (!seeking) return;
+    seeking = false;
+    seekBar.classList.remove("dragging");
+    if (state !== "playing") return;
+    if (commit) commitSeek(seekFrac);
+    if (seekWasPlaying){
+      /* drop the needle at the new groove, then sound fades in */
+      armMode = "play";
+      armTgt.lift = 0;
+      setToggleIcon("pause");
+      seekPlayTimer = setTimeout(function(){
+        seekPlayTimer = null;
+        if (state === "playing" && !seeking && audio.paused) startAudio(380);
+      }, reduced ? 0 : 210);
+    } else {
+      armMode = "manual";
+      armTgt.lift = 0.55;
+      armTgt.swing = swingForFrac(seekFrac);
+      setToggleIcon("play");
+    }
+    syncRows();
+  }
+  seekBar.addEventListener("pointerup", function(){ endSeek(true); });
+  seekBar.addEventListener("pointercancel", function(){ endSeek(false); });
+  function seekBy(sec){
+    if (state !== "playing" || audioFailed || seeking) return;
+    var d = audio.duration || 30;
+    var t = Math.max(0, Math.min(audio.currentTime + sec, Math.max(0, d - 0.1)));
+    audio.currentTime = t;
+    paintProgress(t / d, t, audio.duration);
+    armTgt.swing = swingForFrac(t / d);
+    if (audio.paused){ armMode = "manual"; armTgt.lift = 0.55; armCur.swing = armTgt.swing; }
+  }
+  seekBar.addEventListener("keydown", function(e){
+    if (e.key === "ArrowRight"){ e.preventDefault(); seekBy(5); }
+    else if (e.key === "ArrowLeft"){ e.preventDefault(); seekBy(-5); }
+    else if (e.key === "Home"){ e.preventDefault(); seekBy(-1e9); }
+    else if (e.key === "End"){ e.preventDefault(); seekBy(1e9); }
+  });
+
+  /* ---------- loop mode + volume ---------- */
+  loopBtn.addEventListener("click", function(){
+    repeatOne = !repeatOne;
+    loopLabel.textContent = repeatOne ? "单曲循环" : "顺序循环";
+    loopBtn.classList.toggle("on", repeatOne);
+    loopBtn.setAttribute("aria-pressed", String(repeatOne));
+    loopBtn.setAttribute("aria-label", repeatOne ? "切换为顺序循环" : "切换为单曲循环");
+  });
+  function syncMute(){
+    muteBtn.innerHTML = audio.muted ? ICON.mute : ICON.vol;
+    muteBtn.classList.toggle("on", audio.muted);
+    muteBtn.setAttribute("aria-pressed", String(audio.muted));
+    muteBtn.setAttribute("aria-label", audio.muted ? "取消静音" : "静音");
+  }
+  muteBtn.addEventListener("click", function(){
+    audio.muted = !audio.muted;
+    syncMute();
+  });
+  volSlider.addEventListener("input", function(){
+    userVol = Number(volSlider.value);
+    if (userVol > 0 && audio.muted){ audio.muted = false; syncMute(); }
+    if (fadeTimer){ clearInterval(fadeTimer); fadeTimer = null; }
+    audio.volume = userVol;
+  });
+  function restartTrack(){
+    /* single-track loop: lift, swing back to the outer groove, drop again */
+    state = "changing";
+    setDeckLoading(true);
+    syncDeckState();
+    paintProgress(0, 0, audio.duration);
+    if (reduced){
+      audio.currentTime = 0;
+      state = "playing"; armMode = "play";
+      syncDeckState();
+      startAudio();
+      return;
+    }
+    armMode = "manual";
+    armTgt.lift = 1;
+    later(function(){
+      audio.currentTime = 0;
+      armTgt.swing = swingForFrac(0);
+    }, 460);
+    later(function(){ armTgt.lift = 0; }, 900);
+    later(function(){
+      if (state !== "changing") return;
+      state = "playing"; armMode = "play";
+      if (audioFailed){ failAudio(); return; }
+      startAudio(); syncRows();
+    }, 1160);
+  }
+
+  document.querySelectorAll("[data-album]").forEach(function(btn){
       var li = btn.closest("li");
       if (li) li.classList.toggle("playing",
         btn.getAttribute("data-album") === curAlbum &&
@@ -2272,6 +2578,8 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     dressAlbum(key);
     setTrack(idx || 0);
     loadAudio();
+    setDeckLoading(true);
+    syncDeckState();
     T = 0; Tdir = 0; spinAngle = 0; spinSpeed = 0; dragAz = 0; dragEl = 0;
     armMode = "timeline";
     armCur.swing = G ? restSwing() : 0; armCur.lift = 0;
@@ -2284,7 +2592,7 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
         if (ok && !G){ try { buildScene(); } catch (e){ G = null; buildFailed = true; } }
         if (G) dressSceneSteps(key, null);
         if (!G){
-          room.classList.add("show-panel");
+          room.classList.add("show-panel"); if ("inert" in deck) deck.inert = false;
           room3d.style.opacity = "0";
           state = "playing";
           startAudio();
@@ -2324,7 +2632,10 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     if (state === "closed" || state === "closing") return;
     var wasOpening = state === "opening";
     state = "closing";
+    cancelSeek();
     clearTimers();
+    setDeckLoading(false);
+    syncDeckState();
     fadeAudio(0, function(){ audio.pause(); });
     hideHint();
     if (reduced){ endClose(); return; }
@@ -2350,6 +2661,8 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     removeClone();
     flipMode = 0; flipP = 0; crossK = 0; room3dK = 0;
     room.className = "room";
+    if ("inert" in deck) deck.inert = true;
+    setDeckLoading(false);
     room.style.transition = ""; room.style.opacity = "";
     room3d.style.opacity = "0";
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
@@ -2364,6 +2677,9 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
   function changeTrack(idx){
     if (state !== "playing") return;
     state = "changing";
+    cancelSeek();
+    setDeckLoading(true);
+    syncDeckState();
     hideHint();
     fadeAudio(0);
     armMode = "manual";
@@ -2371,6 +2687,7 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
     if (reduced){
       audio.pause(); setTrack(idx); loadAudio(); state = "playing";
       armMode = "play"; armTgt.lift = 0; armCur.lift = 0;
+      syncDeckState();
       startAudio(); return;
     }
     later(function(){
@@ -2391,17 +2708,19 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
   function prevTrack(){ changeTrack(curIdx - 1); }
 
   function togglePlay(){
-    if (state !== "playing") return;
+    if (state !== "playing" || seeking) return;
+    if (seekPlayTimer){ clearTimeout(seekPlayTimer); seekPlayTimer = null; }
     if (audioFailed){
       hideHint();
-      roomToggle.textContent = "暂停";
+      setToggleIcon("pause");
+      setDeckLoading(true);
       loadAudio();
       dropNeedle();
       return;
     }
     if (audio.paused){
       armMode = "play"; armTgt.lift = 0;
-      roomToggle.textContent = "暂停";
+      setToggleIcon("pause");
       resumeTimer = setTimeout(function(){
         resumeTimer = null;
         if (state === "playing" && audio.paused) startAudio();
@@ -2411,7 +2730,7 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
       fadeAudio(0, function(){ audio.pause(); });
       armMode = "manual"; armTgt.lift = 0.55;
       armTgt.swing = armCur.swing;
-      roomToggle.textContent = "继续";
+      setToggleIcon("play");
     }
     syncRows();
   }
@@ -2451,18 +2770,33 @@ s2024:{title:"小子",year:"2024",cover:"assets/single-2024-xiaozi.jpg",intro:"�
         !(e.target && e.target.closest && e.target.closest("button"))){
       e.preventDefault();
       togglePlay();
+      return;
+    }
+    if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && state === "playing" &&
+        !(e.target && e.target.closest && e.target.closest("input, [role=slider]"))){
+      e.preventDefault();
+      seekBy(e.key === "ArrowRight" ? 5 : -5);
     }
   });
   audio.addEventListener("error", function(){
     if (audio.getAttribute("src") && state !== "closed" && state !== "opening") failAudio();
     else if (audio.getAttribute("src") && state === "opening") audioFailed = true;
   }, true);
-  audio.addEventListener("play", syncRows);
+  audio.addEventListener("play", function(){ setDeckLoading(false); syncRows(); });
   audio.addEventListener("pause", syncRows);
-  audio.addEventListener("ended", function(){ if (state === "playing") nextTrack(); });
+  audio.addEventListener("waiting", function(){ if (state === "playing") setDeckLoading(true); });
+  audio.addEventListener("seeking", function(){ if (state === "playing" && !seeking) setDeckLoading(true); });
+  audio.addEventListener("seeked", function(){ setDeckLoading(false); if (!seeking) paintFromAudio(); });
+  audio.addEventListener("canplay", function(){ if (!audio.paused) setDeckLoading(false); });
+  audio.addEventListener("loadedmetadata", function(){ if (!seeking) paintFromAudio(); });
+  audio.addEventListener("durationchange", function(){ if (!seeking) paintFromAudio(); });
+  audio.addEventListener("progress", function(){ if (!seeking) paintFromAudio(); });
+  audio.addEventListener("ended", function(){
+    if (state !== "playing") return;
+    if (repeatOne) restartTrack(); else nextTrack();
+  });
   audio.addEventListener("timeupdate", function(){
-    var d = audio.duration || 30;
-    roomBar.style.width = (clamp01(audio.currentTime / d) * 100).toFixed(2) + "%";
+    if (!seeking) paintFromAudio();
   });
 })();
 
